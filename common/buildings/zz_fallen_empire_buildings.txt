@@ -1,0 +1,263 @@
+building_fe_sky_dome = {
+	base_buildtime = @b2_time
+	can_build = yes
+	can_demolish = yes
+
+	category = amenity
+
+	building_sets = {
+		fallen_empire
+		urban
+    unity
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			OR = {
+				is_fallen_empire = yes
+				has_technology = tech_fe_dome_1
+				has_country_flag = fe_sky_dome_can_build
+			}
+		}
+		NOT = {
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = ancrel.10004.failtext
+			owner = {
+				OR = {
+					check_variable = { which = fe_sky_dome_build_count value >= 1 }
+					is_fallen_empire = yes
+					has_technology = tech_fe_dome_1
+				}
+			}
+		}
+	}
+
+	destroy_trigger = {
+		always = no
+	}
+
+	planet_modifier = {
+		planet_housing_add = 2500
+		planet_amenities_add = 5000
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_valid_civic = civic_machine_servitor
+			}
+		}
+		job_bio_trophy_add = 3750
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			alloys = @b2_minerals
+		}
+		upkeep = {
+			alloys = @b1_alloy_upkeep
+			energy = 10
+		}
+		cost = {
+			trigger = {
+				owner = { is_wilderness_empire = yes }
+			}
+			biomass = @b3_biomass
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_wilderness_empire = yes
+				has_tradition = tr_purity_finish
+			}
+		}
+		planet_building_build_speed_mult = 0.03
+		planet_decision_enact_speed_mult = 0.03
+	}
+
+	on_queued = {
+		if = { # kill on the same planet
+			limit = {
+				is_variable_set = local_spent_biomass
+				any_owned_pop_group = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+			}
+			random_owned_pop_group = {
+				limit = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+				kill_pop_group = {
+					pop_group = this
+					amount = local_spent_biomass
+				}
+			}
+		}
+		else_if = {
+			limit = { is_variable_set = local_spent_biomass }
+			owner = {
+				global_biomass_spender = yes
+			}
+		}
+		owner = {
+			subtract_variable = { which = fe_sky_dome_build_count value = 1 }
+		}
+	}
+
+	on_unqueued = {
+		unqueue_biomass_effect = yes
+		owner = {
+			change_variable = { which = fe_sky_dome_build_count value = 1 }
+		}
+	}
+
+	upgrades = {
+		building_fe_dome
+	}
+
+	show_in_tech = tech_fe_dome_1
+}
+
+building_fe_dome = {
+	base_buildtime = @b2_time
+	can_build = no
+
+	category = amenity
+
+	building_sets = {
+		fallen_empire
+		urban
+    unity
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			OR = {
+				is_fallen_empire = yes
+				has_technology = tech_fe_dome_2
+				has_country_flag = fe_sky_dome_can_build
+			}
+		}
+		NOT = {
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = ancrel.10004.failtext
+			exists = owner
+			owner = {
+				OR = {
+					check_variable = { which = fe_sky_dome_upgrade_count value >= 1 }
+					is_fallen_empire = yes
+					has_technology = tech_fe_dome_2
+				}
+			}
+		}
+	}
+
+	destroy_trigger = {
+		always = no
+	}
+
+	planet_modifier = {
+		planet_housing_add = 5000
+		planet_amenities_add = 10000
+		planet_pops_upkeep_mult = -0.05
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_valid_civic = civic_machine_servitor
+			}
+		}
+		job_bio_trophy_add = 7500
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			alloys = @b2_minerals
+		}
+		upkeep = {
+			alloys = @b1_alloy_upkeep
+			energy = 10
+		}
+		cost = {
+			trigger = {
+				owner = { is_wilderness_empire = yes }
+			}
+			biomass = @b3_biomass
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_wilderness_empire = yes
+				has_tradition = tr_purity_finish
+			}
+		}
+		planet_building_build_speed_mult = 0.03
+		planet_decision_enact_speed_mult = 0.03
+	}
+
+	on_queued = {
+		if = { # kill on the same planet
+			limit = {
+				is_variable_set = local_spent_biomass
+				any_owned_pop_group = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+			}
+			random_owned_pop_group = {
+				limit = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+				kill_pop_group = {
+					pop_group = this
+					amount = local_spent_biomass
+				}
+			}
+		}
+		else_if = {
+			limit = { is_variable_set = local_spent_biomass }
+			owner = {
+				global_biomass_spender = yes
+			}
+		}
+		owner = {
+			subtract_variable = { which = fe_sky_dome_upgrade_count value = 1 }
+		}
+	}
+
+	on_unqueued = {
+		unqueue_biomass_effect = yes
+		owner = {
+			change_variable = { which = fe_sky_dome_upgrade_count value = 1 }
+		}
+	}
+
+	show_in_tech = tech_fe_dome_2
+}

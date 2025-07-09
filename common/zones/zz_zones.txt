@@ -1,0 +1,20 @@
+zone_unity_bio_trophy = {
+	inline_script = {
+		script = zones/zz_shared_unity_bio_trophy_zone
+		AMOUNT = @scaling_district_1_job
+	}
+
+	zone_sets = {
+		urban
+		habitat_urban
+	}
+
+	triggered_district_planet_modifier = {
+		planet_housing_add = -500
+	}
+
+	convert_to = {
+		zone_unity
+		zone_unity_spiritualist
+	}
+}

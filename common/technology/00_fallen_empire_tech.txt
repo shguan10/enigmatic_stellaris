@@ -207,7 +207,14 @@ tech_fe_affluence_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		modifier = {
 			factor = 0
@@ -298,7 +305,14 @@ tech_fe_nourishment_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		modifier = {
 			factor = 0
@@ -389,7 +403,14 @@ tech_fe_fabricator_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -472,7 +493,14 @@ tech_fe_singularity_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -555,7 +583,14 @@ tech_fe_forge_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -638,7 +673,14 @@ tech_fe_dome_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -721,7 +763,14 @@ tech_fe_fortress_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -804,7 +853,14 @@ tech_fe_administration_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -895,7 +951,14 @@ tech_fe_assembly_2 = { #Not for Hives
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -982,7 +1045,14 @@ tech_fe_clinic_2 = { #Not for Machines
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -1065,7 +1135,14 @@ tech_fe_security_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -1152,7 +1229,14 @@ tech_fe_market_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -1235,7 +1319,14 @@ tech_fe_silo_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -1320,9 +1411,16 @@ tech_fe_entertainment_2 = { # Not for gestalt
 	prerequisites = { "tech_fe_entertainment_1" }
 
 	weight_modifier = {
-		modifier = {
+    modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -1403,9 +1501,16 @@ tech_fe_lab_2 = {
 	prerequisites = { "tech_fe_lab_1" }
 
 	weight_modifier = {
-		modifier = {
+    modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
@@ -1488,7 +1593,14 @@ tech_fe_mine_2 = {
 	weight_modifier = {
 		modifier = {
 			factor = 0
-			NOT = { has_ascension_perk = ap_cosmogenesis }
+      NOR = {
+				has_ascension_perk = ap_cosmogenesis
+				has_ascension_perk = ap_enigmatic_engineering
+			}
+		}
+		modifier = {
+			factor = 1.5
+			has_ascension_perk = ap_enigmatic_engineering
 		}
 		inline_script = {
 			script = technologies/rare_technologies_weight_modifiers
