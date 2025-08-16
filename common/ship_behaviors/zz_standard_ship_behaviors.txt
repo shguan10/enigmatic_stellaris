@@ -1,5 +1,5 @@
 ship_behavior = {
-	name = "artillery"
+	name = "corwardly_artillery"
 	preferred_attack_range = 1500
 	formation_distance = max
 	return_to_formation_distance = max

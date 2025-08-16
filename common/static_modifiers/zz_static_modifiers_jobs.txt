@@ -1,0 +1,17 @@
+industrial_jobs_exotic_gases_produces_add = {
+	custom_tooltip = industrial_jobs_exotic_gases_produces_add_tt
+	planet_metallurgists_exotic_gases_produces_add = 1
+	planet_artisans_exotic_gases_produces_add = 1
+}
+
+industrial_jobs_rare_crystals_produces_add = {
+	custom_tooltip = industrial_jobs_rare_crystals_produces_add_tt
+	planet_metallurgists_rare_crystals_produces_add = 1
+	planet_artisans_rare_crystals_produces_add = 1
+}
+
+industrial_jobs_volatile_motes_produces_add = {
+	custom_tooltip = industrial_jobs_volatile_motes_produces_add_tt
+	planet_metallurgists_volatile_motes_produces_add = 1
+	planet_artisans_volatile_motes_produces_add = 1
+}

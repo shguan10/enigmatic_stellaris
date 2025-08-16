@@ -1,0 +1,20 @@
+tactical_algorithms_scaling_mult = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = count_country
+		parameters = {
+			limit = {
+				is_country_type = default
+				has_communications = ROOT
+				any_owned_leader = {
+					leader_class = commander
+          # removing the following line because in practice it's unlikely that multiple empires with tactical algorithms spawn
+					# is_same_species = ROOT.owner_main_species
+					has_trait = leader_trait_tactical_algorithms
+				}
+			}
+		}
+		mode = add
+	}
+	max = 10
+}
