@@ -85,7 +85,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 4
+		weight = 2
 	}
 }
 
@@ -125,7 +125,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 6
+		weight = 3
 	}
 }
 
@@ -164,7 +164,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 10
+		weight = 5
 		modifier = {
 			factor = 0
 			OR = {
@@ -215,7 +215,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 10
+		weight = 5
 	}
 }
 
@@ -255,7 +255,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 8
+		weight = 4
 	}
 }
 
@@ -309,7 +309,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 4
+		weight = 2
 	}
 }
 
@@ -350,7 +350,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 6
+		weight = 3
 	}
 }
 
@@ -390,7 +390,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 10
+		weight = 5
 		modifier = {
 			factor = 0
 			OR = {
@@ -442,7 +442,7 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 10
+		weight = 5
 	}
 }
 
@@ -483,6 +483,6 @@ utility_component_template = {
 	}
 
 	ai_weight = {
-		weight = 8
+		weight = 4
 	}
 }

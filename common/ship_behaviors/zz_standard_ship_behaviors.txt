@@ -1,10 +1,10 @@
 ship_behavior = {
-	name = "corwardly_artillery"
+	name = "cowardly_artillery"
 	preferred_attack_range = 1500
 	formation_distance = max
 	return_to_formation_distance = max
 	source_target_anchor_factor = 1.0
-	combat_target_anchor = root
+	combat_target_anchor = parent
 
 	collision_awareness = 0
 	collision_radius = 2.0							#collision_radius is a multiplier on the radius specified in the ship size
