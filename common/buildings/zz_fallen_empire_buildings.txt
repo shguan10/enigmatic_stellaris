@@ -1,3 +1,655 @@
+# building_automation_1 = {
+# 	base_buildtime = @b1_time
+# 	district_limit = 1
+# 	category = pop_assembly
+
+# 	building_sets = {
+# 		automation
+# 	}
+
+# 	potential = {
+# 		always = no
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		exists = owner
+# 		owner = { is_wilderness_empire = yes }
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.25
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b2_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b3_upkeep
+# 			mult = value:count_any_districts
+# 		}
+# 		upkeep = {
+# 			energy = @b3_upkeep
+# 			mult = value:count_any_building
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_assembly_pattern
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		is_wilderness_empire = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_tooltip
+# 	}
+
+#   upgrades = {
+#     building_automation_2
+#   }
+# }
+
+# building_automation_2 = {
+# 	base_buildtime = @b2_time
+# 	district_limit = 1
+# 	can_build = no
+# 	category = pop_assembly
+
+# 	building_sets = {
+# 		government
+# 		urban
+# 		farming
+# 		mining
+# 		generator
+# 	}
+
+# 	potential = {
+# 		always = no
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.5
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b3_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b4_upkeep
+# 			mult = value:count_any_districts
+# 		}
+# 		upkeep = {
+# 			energy = @b4_upkeep
+# 			mult = value:count_any_building
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_construction_templates
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		is_wilderness_empire = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_2_tooltip
+# 	}
+# }
+
+# building_automation_city_1 = {
+# 	base_buildtime = @b1_time
+# 	district_limit = 1
+# 	category = pop_assembly
+# 	icon = building_automation_1
+
+# 	building_sets = {
+# 		government
+# 		urban
+# 	}
+
+# 	potential = {
+# 		owner = { is_wilderness_empire = no }
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		owner = {
+# 			is_wilderness_empire = yes
+# 		}
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.25
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b2_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b4_upkeep
+# 			mult = value:city_districts_value
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_assembly_pattern
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		always = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_city_tooltip
+# 	}
+
+#   upgrades = {
+#     building_automation_city_2
+#   }
+# }
+
+# building_automation_city_2 = {
+# 	base_buildtime = @b2_time
+# 	district_limit = 1
+# 	can_build = no
+# 	category = pop_assembly
+# 	icon = building_automation_2
+
+# 	building_sets = {
+# 		government
+# 		urban
+# 	}
+
+# 	potential = {
+# 		owner = { is_wilderness_empire = no }
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		owner = {
+# 			is_wilderness_empire = yes
+# 		}
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.5
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b3_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b5_upkeep
+# 			mult = value:city_districts_value
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_construction_templates
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		always = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_city_2_tooltip
+# 	}
+# }
+
+# building_automation_generator_1 = {
+# 	base_buildtime = @b1_time
+# 	district_limit = 1
+# 	category = pop_assembly
+# 	icon = building_automation_1
+
+# 	building_sets = {
+# 		generator
+# 	}
+
+# 	potential = {
+# 		owner = { is_wilderness_empire = no }
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		owner = {
+# 			is_wilderness_empire = yes
+# 		}
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.25
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b2_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b3_upkeep
+# 			mult = value:generator_districts_value
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_assembly_pattern
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		always = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_tooltip
+# 	}
+
+#   upgrades = {
+#     building_automation_generator_2
+#   }
+# }
+
+# building_automation_generator_2 = {
+# 	base_buildtime = @b2_time
+# 	district_limit = 1
+# 	can_build = no
+# 	category = pop_assembly
+# 	icon = building_automation_2
+
+# 	building_sets = {
+# 		generator
+# 	}
+
+# 	potential = {
+# 		owner = { is_wilderness_empire = no }
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		owner = {
+# 			is_wilderness_empire = yes
+# 		}
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.5
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b3_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b4_upkeep
+# 			mult = value:generator_districts_value
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_construction_templates
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		always = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_2_tooltip
+# 	}
+# }
+
+# building_automation_mining_1 = {
+# 	base_buildtime = @b1_time
+# 	district_limit = 1
+# 	category = pop_assembly
+# 	icon = building_automation_1
+
+# 	building_sets = {
+# 		mining
+# 	}
+
+# 	potential = {
+# 		owner = { is_wilderness_empire = no }
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		owner = {
+# 			is_wilderness_empire = yes
+# 		}
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.25
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b2_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b3_upkeep
+# 			mult = value:mining_districts_value
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_assembly_pattern
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		always = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_tooltip
+# 	}
+
+#   upgrades = {
+# 		building_automation_mining_2
+# 	}
+# }
+
+# building_automation_mining_2 = {
+# 	base_buildtime = @b2_time
+# 	district_limit = 1
+# 	can_build = no
+# 	category = pop_assembly
+# 	icon = building_automation_2
+
+# 	building_sets = {
+# 		mining
+# 	}
+
+# 	potential = {
+# 		owner = { is_wilderness_empire = no }
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		owner = {
+# 			is_wilderness_empire = yes
+# 		}
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.5
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b3_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b4_upkeep
+# 			mult = value:mining_districts_value
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_construction_templates
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		always = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_2_tooltip
+# 	}
+# }
+
+# building_automation_farming_1 = {
+# 	base_buildtime = @b1_time
+# 	district_limit = 1
+# 	category = pop_assembly
+# 	icon = building_automation_1
+
+# 	building_sets = {
+# 		farming
+# 	}
+
+# 	potential = {
+# 		owner = { is_wilderness_empire = no }
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		owner = {
+# 			is_wilderness_empire = yes
+# 		}
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.25
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b2_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b3_upkeep
+# 			mult = value:farming_districts_value
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_assembly_pattern
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		always = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_tooltip
+# 	}
+  
+#   upgrades = {
+# 		building_automation_farming_2
+# 	}
+# }
+
+# building_automation_farming_2 = {
+# 	base_buildtime = @b2_time
+# 	district_limit = 1
+# 	can_build = no
+# 	category = pop_assembly
+# 	icon = building_automation_2
+
+# 	building_sets = {
+# 		farming
+# 	}
+
+# 	potential = {
+# 		owner = { is_wilderness_empire = no }
+# 	}
+
+# 	allow = {
+# 		hidden_trigger = {
+# 			OR = {
+# 				owner = { is_ai = no }
+# 				NAND = {
+# 					free_district_slots = 0
+# 					free_building_slots <= 1
+# 					free_housing <= 0
+# 					free_jobs <= 0
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	destroy_trigger = {
+# 		owner = {
+# 			is_wilderness_empire = yes
+# 		}
+# 	}
+
+# 	planet_modifier = {
+# 		district_automated_workforce = 0.5
+# 	}
+
+# 	resources = {
+# 		category = planet_buildings
+# 		cost = {
+# 			minerals = @b3_minerals
+# 		}
+# 		upkeep = {
+# 			energy = @b4_upkeep
+# 			mult = value:farming_districts_value
+# 		}
+# 	}
+
+# 	prerequisites = {
+# 		tech_construction_templates
+# 	}
+
+# 	show_tech_unlock_if = {
+# 		always = no
+# 	}
+
+# 	triggered_desc = {
+# 		text = automation_2_tooltip
+# 	}
+# }
+
 building_fe_sky_dome = {
 	base_buildtime = @b2_time
 	can_build = yes
@@ -260,4 +912,353 @@ building_fe_dome = {
 	}
 
 	show_in_tech = tech_fe_dome_2
+}
+
+building_fe_security_1 = {
+	base_buildtime = @b2_time
+	can_build = yes
+	can_demolish = yes
+
+	category = government
+
+	building_sets = {
+		fallen_empire
+		urban
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			OR = {
+				is_fallen_empire = yes
+				has_technology = tech_fe_security_1
+				has_country_flag = fe_security_1_can_build
+			}
+		}
+		NOR = {
+			has_modifier = resort_colony
+			# has_modifier = slave_colony
+			# has_modifier = penal_colony
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = ancrel.10004.failtext
+			exists = owner
+			owner = {
+				OR = {
+					check_variable = { which = fe_security_1_build_count value >= 1 }
+					is_fallen_empire = yes
+					has_technology = tech_fe_security_1
+				}
+			}
+		}
+	}
+
+	destroy_trigger = {
+		always = no
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			alloys = @b3_minerals
+			rare_crystals = @fe_sr_cost
+		}
+		upkeep = {
+			rare_crystals = 2
+			alloys = @b2_alloy_upkeep
+			energy = 15
+		}
+		cost = {
+			trigger = {
+				owner = { is_wilderness_empire = yes }
+			}
+			biomass = @b3_biomass
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_wilderness_empire = yes
+				has_tradition = tr_purity_finish
+			}
+		}
+		planet_building_build_speed_mult = 0.03
+		planet_decision_enact_speed_mult = 0.03
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+			}
+		}
+		modifier = {
+			job_enforcer_add = @fe_jobs
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				NOT = { has_valid_civic = civic_civil_education }
+			}
+		}
+		text = job_enforcer_desc
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = yes
+			}
+		}
+		modifier = {
+			job_patrol_drone_add = @fe_jobs
+		}
+	}
+
+	upgrades = {
+		building_fe_security_2
+	}
+
+	on_queued = {
+		if = { # kill on the same planet
+			limit = {
+				is_variable_set = local_spent_biomass
+				any_owned_pop_group = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+			}
+			random_owned_pop_group = {
+				limit = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+				kill_pop_group = {
+					pop_group = this
+					amount = local_spent_biomass
+				}
+			}
+		}
+		else_if = {
+			limit = { is_variable_set = local_spent_biomass }
+			owner = {
+				global_biomass_spender = yes
+			}
+		}
+		owner = {
+			subtract_variable = { which = fe_security_1_build_count value = 1 }
+		}
+	}
+
+	on_unqueued = {
+		unqueue_biomass_effect = yes
+		owner = {
+			change_variable = { which = fe_security_1_build_count value = 1 }
+		}
+	}
+
+	show_in_tech = tech_fe_security_1
+}
+
+building_fe_security_2 = {
+	base_buildtime = @b2_time
+	can_build = no
+
+	category = government
+
+	building_sets = {
+		fallen_empire
+		urban
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			OR = {
+				is_fallen_empire = yes
+				has_technology = tech_fe_security_2
+				has_country_flag = fe_security_1_can_build
+			}
+		}
+		NOR = {
+			has_modifier = resort_colony
+			# has_modifier = slave_colony
+			# has_modifier = penal_colony
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = ancrel.10004.failtext
+			exists = owner
+			owner = {
+				OR = {
+					check_variable = { which = fe_security_1_upgrade_count value >= 1 }
+					is_fallen_empire = yes
+					has_technology = tech_fe_security_2
+				}
+			}
+		}
+	}
+
+	destroy_trigger = {
+		always = no
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			alloys = @b3_minerals
+		}
+		upkeep = {
+			rare_crystals = 2
+			alloys = @b2_alloy_upkeep
+			energy = 15
+		}
+		cost = {
+			trigger = {
+				owner = { is_wilderness_empire = yes }
+			}
+			biomass = @b3_biomass
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_wilderness_empire = yes
+				has_tradition = tr_purity_finish
+			}
+		}
+		planet_building_build_speed_mult = 0.03
+		planet_decision_enact_speed_mult = 0.03
+	}
+
+	country_modifier = {
+		country_edict_fund_add = 10
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+			}
+		}
+		modifier = {
+			planet_crime_add = -40
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = yes
+			}
+		}
+		modifier = {
+			planet_crime_no_happiness_add = -40
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = no
+				is_fallen_empire = yes
+			}
+		}
+		modifier = {
+			job_fe_protector_add = @fe_jobs
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+			}
+		}
+		modifier = {
+			job_enforcer_add = @fe_jobs
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				NOT = { has_valid_civic = civic_civil_education }
+			}
+		}
+		text = job_enforcer_desc
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_gestalt = yes
+			}
+		}
+		modifier = {
+			job_patrol_drone_add = @fe_jobs
+		}
+	}
+
+	on_queued = {
+		if = { # kill on the same planet
+			limit = {
+				is_variable_set = local_spent_biomass
+				any_owned_pop_group = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+			}
+			random_owned_pop_group = {
+				limit = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+				kill_pop_group = {
+					pop_group = this
+					amount = local_spent_biomass
+				}
+			}
+		}
+		else_if = {
+			limit = { is_variable_set = local_spent_biomass }
+			owner = {
+				global_biomass_spender = yes
+			}
+		}
+		owner = {
+			subtract_variable = { which = fe_security_1_upgrade_count value = 1 }
+		}
+	}
+
+	on_unqueued = {
+		unqueue_biomass_effect = yes
+		owner = {
+			change_variable = { which = fe_security_1_upgrade_count value = 1 }
+		}
+	}
+
+	show_in_tech = tech_fe_security_2
 }
