@@ -7,6 +7,12 @@ enigmatic_human_commander = {
 	owner = { is_ai = no }
 }
 
+# The same, with the admiral subclass (picked at level 4).
+enigmatic_human_admiral = {
+	enigmatic_human_commander = yes
+	has_trait = subclass_commander_admiral
+}
+
 # Basic traits are forced one at a time, in order: Politician, Cautious, Skirmisher.
 # A step counts as done when the leader has the trait or vanilla rules it out for them.
 
@@ -40,4 +46,16 @@ enigmatic_force_skirmisher = {
 	enigmatic_human_commander = yes
 	enigmatic_politician_done = yes
 	enigmatic_cautious_done = yes
+}
+
+# Veteran traits for admirals. The _2 upgrade replaces tier 1, so a leader holding it
+# no longer has tier 1; the forcing must not offer tier 1 again.
+enigmatic_force_scout = {
+	enigmatic_human_admiral = yes
+	NOT = { has_trait = leader_trait_scout_2 }
+}
+
+enigmatic_force_artillerist = {
+	enigmatic_human_admiral = yes
+	NOT = { has_trait = leader_trait_artillerist_2 }
 }

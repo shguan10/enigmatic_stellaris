@@ -16,6 +16,8 @@ TRAITS = {  # trait -> (vanilla file, trigger that forces it)
     "leader_trait_politician": (G, "enigmatic_force_politician"),
     "leader_trait_cautious": (A, "enigmatic_force_cautious"),
     "leader_trait_skirmisher": (A, "enigmatic_force_skirmisher"),
+    "leader_trait_scout": (A, "enigmatic_force_scout"),
+    "leader_trait_artillerist": (A, "enigmatic_force_artillerist"),
     "leader_trait_armorer": (A, "enigmatic_human_commander"),
     "leader_trait_master_gunner": (A, "enigmatic_human_commander"),
 }
