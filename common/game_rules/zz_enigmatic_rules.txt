@@ -1,0 +1,54 @@
+# Vanilla vassal-release rules (common/game_rules/00_rules.txt) with the edits marked ENIGMATIC:
+#  - hive minds may release any non-hive species (hive species stay Progenitor-Hive-only, as in vanilla);
+#  - machine intelligences may release any species except hive minds;
+#  - Driven Assimilators may release machine species (machine-unit or mechanical) only.
+can_release_vassal = {
+	custom_tooltip = {
+		fail_text = default
+		NOT = { has_valid_civic = civic_fanatic_purifiers }
+	}
+	custom_tooltip = {
+		fail_text = default
+		NOT = { has_valid_civic = civic_machine_terminator }
+	}
+	# ENIGMATIC: Driven Assimilators are no longer blocked here; can_release_vassal_from_species
+	# limits them to machine species.
+	custom_tooltip = {
+		fail_text = default
+		NOT = { has_valid_civic = civic_hive_devouring_swarm }
+	}
+}
+
+can_release_vassal_from_species = {
+	root = {
+		is_sapient = yes
+		NOR = {
+			AND = {
+				has_trait = trait_machine_unit
+				prev.this = {
+					is_individual_machine = no
+					is_gestalt = no	# ENIGMATIC: hive minds and machine intelligences may release machine species
+				}
+			}
+			AND = {
+				has_trait = trait_hive_mind
+				NOT = { prev.this = { has_origin = origin_progenitor_hive } }
+			}
+			# ENIGMATIC: removed vanilla's block on hive empires releasing non-hive species
+			AND = {	# ENIGMATIC: was a block for every country; gestalts may now release mechanical species
+				has_trait = trait_mechanical
+				prev.this = { is_gestalt = no }
+			}
+			AND = {	# ENIGMATIC: Driven Assimilators may release machine species only
+				prev.this = { has_valid_civic = civic_machine_assimilator }
+				NOR = {
+					has_trait = trait_machine_unit
+					has_trait = trait_mechanical
+				}
+			}
+			can_think = no
+			has_trait = trait_clone_soldier_infertile
+			has_trait = trait_clone_soldier_infertile_full_potential
+		}
+	}
+}
