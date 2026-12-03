@@ -1,302 +1,381 @@
-civic_memory_vault = {
-	playable = { host_has_dlc = "Galactic Paragons" }
-	ai_playable = { host_has_dlc = "Galactic Paragons" }
-	random_weight = {
-		base = 3
-	}
-	description = "civic_tooltip_memory_vault_effects"
-	potential = {
-		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		authority = { NOT = { value = auth_corporate } }
-	}
-	possible = {
-		civics = {
-			NOT = {
-				value = civic_memory_vault_corporate
-			}
-		}
-	}
-	modifier = {
-		councilor_skill_add = 1
-		leader_initial_skill = 1
-    # leader_trait_selection_options_add = 20
-    num_tech_alternatives_add = 20
-	}
-}
+# civic_memory_vault = {
+# 	playable = { host_has_dlc = "Galactic Paragons" }
+# 	ai_playable = { host_has_dlc = "Galactic Paragons" }
+# 	random_weight = {
+# 		base = 3
+# 	}
+# 	description = "civic_tooltip_memory_vault_effects"
+# 	potential = {
+# 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+# 		authority = { NOT = { value = auth_corporate } }
+# 	}
+# 	possible = {
+# 		civics = {
+# 			NOT = {
+# 				value = civic_memory_vault_corporate
+# 			}
+# 		}
+# 	}
+# 	modifier = {
+# 		councilor_skill_add = 1
+# 		leader_initial_skill = 1
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# }
 
-civic_memory_vault_corporate = {
-	playable = { host_has_dlc = "Galactic Paragons" }
-	ai_playable = { host_has_dlc = "Galactic Paragons" }
-	random_weight = {
-		base = 4
-	}
-	description = "civic_tooltip_memory_vault_corporate_effects"
-	potential = {
-		OR = {
-			authority = { value = auth_corporate }
-			civics = { value = civic_galactic_sovereign_megacorp }
-		}
-		ethics = {
-			NOT = {
-				value = ethic_gestalt_consciousness
-			}
-		}
-	}
-	possible = {
-		civics = {
-			NOT = {
-				value = civic_memory_vault
-			}
-		}
-	}
-	modifier = {
-		councilor_skill_add = 1
-		leader_initial_skill = 1
-    # leader_trait_selection_options_add = 20
-    num_tech_alternatives_add = 20
-	}
-}
+# civic_memory_vault_corporate = {
+# 	playable = { host_has_dlc = "Galactic Paragons" }
+# 	ai_playable = { host_has_dlc = "Galactic Paragons" }
+# 	random_weight = {
+# 		base = 4
+# 	}
+# 	description = "civic_tooltip_memory_vault_corporate_effects"
+# 	potential = {
+# 		OR = {
+# 			authority = { value = auth_corporate }
+# 			civics = { value = civic_galactic_sovereign_megacorp }
+# 		}
+# 		ethics = {
+# 			NOT = {
+# 				value = ethic_gestalt_consciousness
+# 			}
+# 		}
+# 	}
+# 	possible = {
+# 		civics = {
+# 			NOT = {
+# 				value = civic_memory_vault
+# 			}
+# 		}
+# 	}
+# 	modifier = {
+# 		councilor_skill_add = 1
+# 		leader_initial_skill = 1
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# }
 
-civic_memory_vault_hive = {
-	playable = { host_has_dlc = "Galactic Paragons" }
-	ai_playable = { host_has_dlc = "Galactic Paragons" }
-	random_weight = {
-		base = 4
-	}
-	description = "civic_tooltip_memory_vault_hive_effects"
-	potential = {
-		authority = { value = auth_hive_mind }
-	}
-	modifier = {
-		restored_node_bonus_skill = 1
-		councilor_gestalt_cognitive_exp_gain = @gestalt_civic_node_xp_rate
-		councilor_skill_add = 1
-		leader_initial_skill = 1
-    # leader_trait_selection_options_add = 20
-    num_tech_alternatives_add = 20
-	}
-	swap_type = {
-		name = civic_memory_vault_wilderness
-		trigger = { is_wilderness_empire = yes }
-		description = "civic_tooltip_memory_vault_hive_effects"
-	}
-}
+# civic_memory_vault_hive = {
+# 	playable = { host_has_dlc = "Galactic Paragons" }
+# 	ai_playable = { host_has_dlc = "Galactic Paragons" }
+# 	random_weight = {
+# 		base = 4
+# 	}
+# 	description = "civic_tooltip_memory_vault_hive_effects"
+# 	potential = {
+# 		authority = { value = auth_hive_mind }
+# 	}
+# 	modifier = {
+# 		restored_node_bonus_skill = 1
+# 		councilor_gestalt_cognitive_exp_gain = @gestalt_civic_node_xp_rate
+# 		councilor_skill_add = 1
+# 		leader_initial_skill = 1
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# 	swap_type = {
+# 		name = civic_memory_vault_wilderness
+# 		trigger = { is_wilderness_empire = yes }
+# 		description = "civic_tooltip_memory_vault_hive_effects"
+# 	}
+# }
 
-civic_memory_vault_machine = {
-	playable = { host_has_dlc = "Galactic Paragons" }
-	ai_playable = { host_has_dlc = "Galactic Paragons" }
-	random_weight = {
-		base = 4
-	}
-	description = "civic_tooltip_memory_vault_machine_effects"
-	potential = { authority = { value = auth_machine_intelligence } }
-	possible = {
-	}
-	modifier = {
-		restored_node_bonus_skill = 1
-		councilor_gestalt_cognitive_exp_gain = @gestalt_civic_node_xp_rate
-		councilor_skill_add = 1
-		leader_initial_skill = 1
-    # leader_trait_selection_options_add = 20
-    num_tech_alternatives_add = 20
-	}
-}
+# civic_memory_vault_machine = {
+# 	playable = { host_has_dlc = "Galactic Paragons" }
+# 	ai_playable = { host_has_dlc = "Galactic Paragons" }
+# 	random_weight = {
+# 		base = 4
+# 	}
+# 	description = "civic_tooltip_memory_vault_machine_effects"
+# 	potential = { authority = { value = auth_machine_intelligence } }
+# 	possible = {
+# 	}
+# 	modifier = {
+# 		restored_node_bonus_skill = 1
+# 		councilor_gestalt_cognitive_exp_gain = @gestalt_civic_node_xp_rate
+# 		councilor_skill_add = 1
+# 		leader_initial_skill = 1
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# }
 
-# Distinguished admiralty
+# # Distinguished admiralty
 
-civic_distinguished_admiralty = {
-#	description = civic_tooltip_distinguished_admiralty_effects
-	potential = {
-		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		authority = { NOT = { value = auth_corporate } }
-	}
-	possible = {
-		ethics = {
-			OR = {
-				text = civic_tooltip_militarist
-				value = ethic_militarist
-				value = ethic_fanatic_militarist
-			}
-		}
-	}
-	random_weight = { base = @civic_default_random_weight }
-	ai_weight = {
-		base = @ai_civic_default_base_weight
-		modifier = {
-			factor = @ai_civic_personality_match_factor
-			OR = {
-				has_ai_personality = honorbound_warriors
-				has_ai_personality = hegemonic_imperialists
-				has_ai_personality = democratic_crusaders
-				has_ai_personality = fanatic_purifiers
-			}
-		}
-		modifier = {
-			factor = @ai_civic_personality_mismatch_factor
-			OR = {
-				has_ai_personality = ruthless_capitalists
-				has_ai_personality = erudite_explorers
-				has_ai_personality = harmonious_hierarchy
-				has_ai_personality = fanatic_befrienders
-			}
-		}
-		modifier = {
-			factor = @ai_civic_personality_forbid_factor
-			OR = {
-				has_ai_personality = peaceful_traders
-				has_ai_personality = spiritual_seekers
-			}
-		}
-	}
-	modifier = {
-		ship_fire_rate_mult = 0.10
-		commander_exp_gain = 0.2
-		command_limit_add = 20
-		commander_initial_skill = 2
-    # leader_trait_selection_options_add = 20
-    num_tech_alternatives_add = 20
-	}
-}
+# civic_distinguished_admiralty = {
+# #	description = civic_tooltip_distinguished_admiralty_effects
+# 	potential = {
+# 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+# 		authority = { NOT = { value = auth_corporate } }
+# 	}
+# 	possible = {
+# 		ethics = {
+# 			OR = {
+# 				text = civic_tooltip_militarist
+# 				value = ethic_militarist
+# 				value = ethic_fanatic_militarist
+# 			}
+# 		}
+# 	}
+# 	random_weight = { base = @civic_default_random_weight }
+# 	ai_weight = {
+# 		base = @ai_civic_default_base_weight
+# 		modifier = {
+# 			factor = @ai_civic_personality_match_factor
+# 			OR = {
+# 				has_ai_personality = honorbound_warriors
+# 				has_ai_personality = hegemonic_imperialists
+# 				has_ai_personality = democratic_crusaders
+# 				has_ai_personality = fanatic_purifiers
+# 			}
+# 		}
+# 		modifier = {
+# 			factor = @ai_civic_personality_mismatch_factor
+# 			OR = {
+# 				has_ai_personality = ruthless_capitalists
+# 				has_ai_personality = erudite_explorers
+# 				has_ai_personality = harmonious_hierarchy
+# 				has_ai_personality = fanatic_befrienders
+# 			}
+# 		}
+# 		modifier = {
+# 			factor = @ai_civic_personality_forbid_factor
+# 			OR = {
+# 				has_ai_personality = peaceful_traders
+# 				has_ai_personality = spiritual_seekers
+# 			}
+# 		}
+# 	}
+# 	modifier = {
+# 		ship_fire_rate_mult = 0.10
+# 		commander_exp_gain = 0.2
+# 		command_limit_add = 20
+# 		commander_initial_skill = 2
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# }
 
-civic_individual_machine_warbots = {
-	potential = {
-		species_archetype = {
-			value = MACHINE
-		}
-		authority = { NOT = { value = auth_corporate } }
-		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-	}
-	possible = {
-		civics = {
-			NOT = {
-				value = civic_machine_obsessional_directive
-			}
-		}
-	}
-	random_weight = { base = @civic_default_random_weight }
-	ai_weight = {
-		base = @ai_civic_default_base_weight
-		modifier = {
-			factor = @ai_civic_personality_match_factor
-		}
-		modifier = {
-			factor = @ai_civic_personality_mismatch_factor
-		}
-	}
-#	description = civic_tooltip_machine_warbots_effects
-	modifier = {
-		army_damage_mult = 0.2
-		armies_upkeep_mult = -0.2
-		commander_initial_skill = 2
-    # leader_trait_selection_options_add = 20
-    num_tech_alternatives_add = 20
-	}
-}
+# civic_individual_machine_warbots = {
+# 	potential = {
+# 		species_archetype = {
+# 			value = MACHINE
+# 		}
+# 		authority = { NOT = { value = auth_corporate } }
+# 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+# 	}
+# 	possible = {
+# 		civics = {
+# 			NOT = {
+# 				value = civic_machine_obsessional_directive
+# 			}
+# 		}
+# 	}
+# 	random_weight = { base = @civic_default_random_weight }
+# 	ai_weight = {
+# 		base = @ai_civic_default_base_weight
+# 		modifier = {
+# 			factor = @ai_civic_personality_match_factor
+# 		}
+# 		modifier = {
+# 			factor = @ai_civic_personality_mismatch_factor
+# 		}
+# 	}
+# #	description = civic_tooltip_machine_warbots_effects
+# 	modifier = {
+# 		army_damage_mult = 0.2
+# 		armies_upkeep_mult = -0.2
+# 		commander_initial_skill = 2
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# }
 
-civic_machine_warbots = {
-	potential = {
-		authority = { value = auth_machine_intelligence }
-	}
-	possible = {
-		civics = {
-			NOT = {
-				value = civic_machine_obsessional_directive
-			}
-		}
-	}
-	random_weight = { base = @civic_default_random_weight }
-	ai_weight = {
-		base = @ai_civic_default_base_weight
-		modifier = {
-			factor = @ai_civic_personality_match_factor
-			OR = {
-				has_ai_personality = exterminators
-			}
-		}
-		modifier = {
-			factor = @ai_civic_personality_mismatch_factor
-			OR = {
-				has_ai_personality = servitors
-			}
-		}
-	}
-#	description = civic_tooltip_machine_warbots_effects
-	modifier = {
-		councilor_gestalt_legion_exp_gain = @gestalt_civic_node_xp_rate
-		army_damage_mult = 0.2
-		armies_upkeep_mult = -0.2
-		commander_initial_skill = 2
-    # leader_trait_selection_options_add = 20
-    num_tech_alternatives_add = 20
-	}
-}
+# civic_machine_warbots = {
+# 	potential = {
+# 		authority = { value = auth_machine_intelligence }
+# 	}
+# 	possible = {
+# 		civics = {
+# 			NOT = {
+# 				value = civic_machine_obsessional_directive
+# 			}
+# 		}
+# 	}
+# 	random_weight = { base = @civic_default_random_weight }
+# 	ai_weight = {
+# 		base = @ai_civic_default_base_weight
+# 		modifier = {
+# 			factor = @ai_civic_personality_match_factor
+# 			OR = {
+# 				has_ai_personality = exterminators
+# 			}
+# 		}
+# 		modifier = {
+# 			factor = @ai_civic_personality_mismatch_factor
+# 			OR = {
+# 				has_ai_personality = servitors
+# 			}
+# 		}
+# 	}
+# #	description = civic_tooltip_machine_warbots_effects
+# 	modifier = {
+# 		councilor_gestalt_legion_exp_gain = @gestalt_civic_node_xp_rate
+# 		army_damage_mult = 0.2
+# 		armies_upkeep_mult = -0.2
+# 		commander_initial_skill = 2
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# }
 
-civic_private_military_companies = {
-	potential = {
-		OR = {
-			authority = { value = auth_corporate }
-			civics = { value = civic_galactic_sovereign_megacorp }
-		}
-	}
-	random_weight = { base = @civic_default_random_weight }
-	ai_weight = {
-		base = @ai_civic_default_base_weight
-		modifier = {
-			factor = @ai_civic_personality_match_factor
-			OR = {
-				has_ai_personality = ruthless_capitalists
-				has_ai_personality = hegemonic_imperialists
-				has_ai_personality = slaving_despots
-				has_ai_personality = decadent_hierarchy
-			}
-		}
-		modifier = {
-			factor = @ai_civic_personality_mismatch_factor
-			OR = {
-				has_ai_personality = erudite_explorers
-				has_ai_personality = spiritual_seekers
-				has_ai_personality = peaceful_traders
-				has_ai_personality = harmonious_hierarchy
-				has_ai_personality = federation_builders
-				has_ai_personality = xenophobic_isolationists
-				has_ai_personality = fanatic_befrienders
-			}
-		}
-		modifier = {
-			factor = @ai_civic_personality_forbid_factor
-			OR = {
-				has_ai_personality = fanatic_purifiers
-			}
-		}
-	}
-	possible = {
-		ethics = {
-			OR = {
-				text = civic_tooltip_militarist
-				value = ethic_militarist
-				value = ethic_fanatic_militarist
-			}
-		}
-		civics = { NOT = { value = civic_warrior_culture } }
-	}
-	modifier = {
-		commander_initial_skill = 1
-		army_starting_experience_add = 100
-		army_damage_mult = 0.2
-		armies_upkeep_mult = -0.2
-    # leader_trait_selection_options_add = 20
-    num_tech_alternatives_add = 20
-	}
-	swap_type = {
-		trigger = {
-			host_has_dlc = "Overlord"
-		}
+# civic_private_military_companies = {
+# 	potential = {
+# 		OR = {
+# 			authority = { value = auth_corporate }
+# 			civics = { value = civic_galactic_sovereign_megacorp }
+# 		}
+# 	}
+# 	random_weight = { base = @civic_default_random_weight }
+# 	ai_weight = {
+# 		base = @ai_civic_default_base_weight
+# 		modifier = {
+# 			factor = @ai_civic_personality_match_factor
+# 			OR = {
+# 				has_ai_personality = ruthless_capitalists
+# 				has_ai_personality = hegemonic_imperialists
+# 				has_ai_personality = slaving_despots
+# 				has_ai_personality = decadent_hierarchy
+# 			}
+# 		}
+# 		modifier = {
+# 			factor = @ai_civic_personality_mismatch_factor
+# 			OR = {
+# 				has_ai_personality = erudite_explorers
+# 				has_ai_personality = spiritual_seekers
+# 				has_ai_personality = peaceful_traders
+# 				has_ai_personality = harmonious_hierarchy
+# 				has_ai_personality = federation_builders
+# 				has_ai_personality = xenophobic_isolationists
+# 				has_ai_personality = fanatic_befrienders
+# 			}
+# 		}
+# 		modifier = {
+# 			factor = @ai_civic_personality_forbid_factor
+# 			OR = {
+# 				has_ai_personality = fanatic_purifiers
+# 			}
+# 		}
+# 	}
+# 	possible = {
+# 		ethics = {
+# 			OR = {
+# 				text = civic_tooltip_militarist
+# 				value = ethic_militarist
+# 				value = ethic_fanatic_militarist
+# 			}
+# 		}
+# 		civics = { NOT = { value = civic_warrior_culture } }
+# 	}
+# 	modifier = {
+# 		commander_initial_skill = 1
+# 		army_starting_experience_add = 100
+# 		army_damage_mult = 0.2
+# 		armies_upkeep_mult = -0.2
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# 	swap_type = {
+# 		trigger = {
+# 			host_has_dlc = "Overlord"
+# 		}
 
-		modifier = {
-			country_enclave_capacity_add = 1
-		}
-		description = "civic_tooltip_private_military_companies_effects"
-	}
+# 		modifier = {
+# 			country_enclave_capacity_add = 1
+# 		}
+# 		description = "civic_tooltip_private_military_companies_effects"
+# 	}
 
-	description = "civic_tooltip_private_military_companies_effects"
-}
+# 	description = "civic_tooltip_private_military_companies_effects"
+# }
+
+# civic_technocracy = {
+# 	description = civic_tooltip_technocracy_effects
+# 	potential = {
+# 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+# 		authority = { NOT = { value = auth_corporate } }
+# 	}
+# 	possible = {
+# 		ethics = {
+# 			OR = {
+# 				text = civic_tooltip_materialist
+# 				value = ethic_materialist
+# 				value = ethic_fanatic_materialist
+# 			}
+# 		}
+# 		civics = {
+# 			NOT = {
+# 				value = civic_shared_burden
+# 			}
+# 		}
+# 	}
+# 	modifier = {
+# 		num_tech_alternatives_add = 1
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+# 	random_weight = { base = @civic_default_random_weight }
+# 	ai_weight = {
+# 		base = @ai_civic_default_base_weight
+# 		modifier = {
+# 			factor = @ai_civic_personality_match_factor
+# 			OR = {
+# 				has_ai_personality = erudite_explorers
+# 				has_ai_personality = ruthless_capitalists
+# 			}
+# 		}
+# 		modifier = {
+# 			factor = @ai_civic_personality_mismatch_factor
+# 			OR = {
+# 				has_ai_personality = harmonious_hierarchy
+# 				has_ai_personality = democratic_crusaders
+# 				has_ai_personality = evangelising_zealots
+# 				has_ai_personality = spiritual_seekers
+# 			}
+# 		}
+# 	}
+# }
+
+# civic_machine_tactical_algorithms = {
+# 	modification = no
+# 	playable = { has_machine_age_dlc = yes }
+# 	ai_playable = { has_machine_age_dlc = yes }
+# 	description = "civic_machine_tactical_algorithms_effects"
+
+# 	potential = {
+# 		authority = { value = auth_machine_intelligence }
+# 	}
+# 	possible = {
+# 		civics = {
+# 			NOT = { value = civic_machine_terminator }
+# 		}
+# 	}
+# 	modifier = {
+# 		councilor_gestalt_legion_exp_gain = @gestalt_civic_node_xp_rate
+# 		add_base_country_intel = 20
+#     leader_trait_selection_options_add = 5
+#     num_tech_alternatives_add = 20
+# 	}
+
+# 	swap_type = {
+# 		description = "civic_machine_tactical_algorithms_effects"
+# 		trigger = {
+# 			host_has_dlc = "Overlord"
+# 		}
+# 		modifier = {
+# 			country_enclave_capacity_add = 1
+# 		}
+# 	}
+# }

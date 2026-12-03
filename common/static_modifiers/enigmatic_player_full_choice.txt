@@ -1,0 +1,5 @@
+# Granted to human-controlled empires only, by event enigmatic.1.
+enigmatic_player_full_choice = {
+	leader_trait_selection_options_add = 5		# level-up choices; +20 does not fit on screen
+	num_tech_alternatives_add = 100				# every researchable tech as a research option
+}

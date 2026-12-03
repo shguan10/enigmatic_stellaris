@@ -1,0 +1,29 @@
+namespace = enigmatic
+
+# Keeps enigmatic_player_full_choice on human-controlled empires and off AI ones,
+# including an empire that changes hands mid-game.
+country_event = {
+	id = enigmatic.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_ai = no
+				NOT = { has_modifier = enigmatic_player_full_choice }
+			}
+			add_modifier = {
+				modifier = enigmatic_player_full_choice
+				days = -1
+			}
+		}
+		else_if = {
+			limit = {
+				is_ai = yes
+				has_modifier = enigmatic_player_full_choice
+			}
+			remove_modifier = enigmatic_player_full_choice
+		}
+	}
+}
