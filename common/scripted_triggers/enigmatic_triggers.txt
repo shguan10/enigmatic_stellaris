@@ -7,8 +7,37 @@ enigmatic_human_commander = {
 	owner = { is_ai = no }
 }
 
-# The same, minus the admiral subclass (picked at level 4; a commander has none before then).
-enigmatic_human_non_admiral = {
+# Basic traits are forced one at a time, in order: Politician, Cautious, Skirmisher.
+# A step counts as done when the leader has the trait or vanilla rules it out for them.
+
+enigmatic_politician_done = {
+	OR = {
+		has_trait = leader_trait_politician
+		AND = {	# negation of politician's leader_potential_add
+			is_gestalt = yes
+			is_councilor = no
+		}
+	}
+}
+
+enigmatic_cautious_done = {
+	OR = {
+		has_trait = leader_trait_cautious
+		has_trait = leader_trait_aggressive	# cautious's opposite
+	}
+}
+
+enigmatic_force_politician = {
 	enigmatic_human_commander = yes
-	NOT = { has_trait = subclass_commander_admiral }
+}
+
+enigmatic_force_cautious = {
+	enigmatic_human_commander = yes
+	enigmatic_politician_done = yes
+}
+
+enigmatic_force_skirmisher = {
+	enigmatic_human_commander = yes
+	enigmatic_politician_done = yes
+	enigmatic_cautious_done = yes
 }
