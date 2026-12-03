@@ -1,0 +1,5 @@
+NGameplay = {
+	# Destiny traits take no country modifier, so this define is the only way to
+	# widen their choice. Defines are global: it affects AI empires too.
+	NUM_DESTINY_TRAIT_OPTIONS = 100
+}
