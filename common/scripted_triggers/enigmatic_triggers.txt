@@ -1,0 +1,14 @@
+# Scope: leader. Used by common/traits/zz_enigmatic_commander_traits.txt.
+
+# A commander serving a human-controlled empire.
+enigmatic_human_commander = {
+	leader_class = commander
+	exists = owner
+	owner = { is_ai = no }
+}
+
+# The same, minus the admiral subclass (picked at level 4; a commander has none before then).
+enigmatic_human_non_admiral = {
+	enigmatic_human_commander = yes
+	NOT = { has_trait = subclass_commander_admiral }
+}
