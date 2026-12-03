@@ -1,7 +1,9 @@
 # Vanilla vassal-release rules (common/game_rules/00_rules.txt) with the edits marked ENIGMATIC:
 #  - hive minds may release any non-hive species (hive species stay Progenitor-Hive-only, as in vanilla);
 #  - machine intelligences may release any species except hive minds;
-#  - Driven Assimilators may release machine species (machine-unit or mechanical) only.
+#  - Driven Assimilators may release machine species (machine-unit or mechanical) only;
+#  - every other empire allowed to release vassals may release machine species too
+#    (genocidal empires stay blocked by can_release_vassal).
 can_release_vassal = {
 	custom_tooltip = {
 		fail_text = default
@@ -23,22 +25,13 @@ can_release_vassal_from_species = {
 	root = {
 		is_sapient = yes
 		NOR = {
-			AND = {
-				has_trait = trait_machine_unit
-				prev.this = {
-					is_individual_machine = no
-					is_gestalt = no	# ENIGMATIC: hive minds and machine intelligences may release machine species
-				}
-			}
+			# ENIGMATIC: removed vanilla's block on releasing machine-unit species
 			AND = {
 				has_trait = trait_hive_mind
 				NOT = { prev.this = { has_origin = origin_progenitor_hive } }
 			}
 			# ENIGMATIC: removed vanilla's block on hive empires releasing non-hive species
-			AND = {	# ENIGMATIC: was a block for every country; gestalts may now release mechanical species
-				has_trait = trait_mechanical
-				prev.this = { is_gestalt = no }
-			}
+			# ENIGMATIC: removed vanilla's block on releasing mechanical species
 			AND = {	# ENIGMATIC: Driven Assimilators may release machine species only
 				prev.this = { has_valid_civic = civic_machine_assimilator }
 				NOR = {
