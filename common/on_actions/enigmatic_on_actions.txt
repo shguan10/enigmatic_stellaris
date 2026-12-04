@@ -1,6 +1,6 @@
 # Merged with vanilla's lists, not a replacement for them.
-on_monthly_pulse_country = {
+on_released_as_vassal = {
 	events = {
-		enigmatic.2	# Repair released vassals stuck between gestalt and regular
+		enigmatic.2	# Schedule the hybrid-gestalt repair, enigmatic.3
 	}
 }

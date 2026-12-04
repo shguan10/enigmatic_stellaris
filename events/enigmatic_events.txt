@@ -1,5 +1,17 @@
 namespace = enigmatic
 
+# on_released_as_vassal
+# This = released vassal
+country_event = {
+	id = enigmatic.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		country_event = { id = enigmatic.3 days = 1 }
+	}
+}
+
 # Repairs a hybrid empire: the gestalt ethic but neither a machine nor a hive authority.
 #
 # The engine never creates a released vassal with a gestalt authority (auth_machine_intelligence and
@@ -13,10 +25,12 @@ namespace = enigmatic
 # machine intelligence, anything else drops the gestalt ethic. Then the unseated nodes are culled
 # and paragon.605 seats a fresh set.
 #
-# on_monthly_pulse_country
+# Runs once, a day after release (scheduled by enigmatic.2), so that vanilla's own release events
+# have finished whichever order the merged on_action list runs them in. For a vassal released
+# before this existed, fire it from the console with the vassal's country id.
 # This = country
 country_event = {
-	id = enigmatic.2
+	id = enigmatic.3
 	hide_window = yes
 	is_triggered_only = yes
 
