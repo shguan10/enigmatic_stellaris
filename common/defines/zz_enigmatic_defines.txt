@@ -1,0 +1,6 @@
+NGameplay = {
+	# Vanilla waits 60 months between subject-agreement changes. Without the wait, a resource can be
+	# dropped from the agreement, traded (the trade screen refuses a resource the agreement already
+	# taxes or subsidizes, in engine code), and added back. Defines are global: AI empires too.
+	AGREEMENT_CHANGE_COOLDOWN_MONTHS = 0
+}
