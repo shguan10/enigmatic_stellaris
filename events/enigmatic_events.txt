@@ -1,0 +1,66 @@
+namespace = enigmatic
+
+# Repairs a hybrid empire: the gestalt ethic but neither a machine nor a hive authority.
+#
+# The engine never creates a released vassal with a gestalt authority (auth_machine_intelligence and
+# auth_hive_mind have valid_for_released_vassal = no) and relies on vanilla's set_origin_effect, run
+# by action.229 on release, to convert it afterwards. A vassal can come out of that with the gestalt
+# ethic and a regular authority. It is then none of is_regular_empire, is_machine_empire or
+# is_hive_empire, so every vanilla check keyed on those fails for it, and vanilla's paragon.605 gives
+# it four gestalt node councilors every month that its government has no seats for.
+#
+# The conversion mirrors set_origin_effect: hive-minded species become a hive mind, machine units a
+# machine intelligence, anything else drops the gestalt ethic. Then the unseated nodes are culled
+# and paragon.605 seats a fresh set.
+#
+# on_monthly_pulse_country
+# This = country
+country_event = {
+	id = enigmatic.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_country_type = default
+		has_ethic = ethic_gestalt_consciousness
+		is_machine_empire = no
+		is_hive_empire = no
+	}
+
+	immediate = {
+		if = {
+			limit = { has_trait = trait_hive_mind }
+			change_government = {
+				authority = auth_hive_mind
+				cooldown = no
+				remove_invalid_civics = yes
+			}
+		}
+		else_if = {
+			limit = { has_trait = trait_machine_unit }
+			change_government = {
+				authority = auth_machine_intelligence
+				cooldown = no
+				remove_invalid_civics = yes
+			}
+		}
+		else = {
+			country_remove_ethic = ethic_gestalt_consciousness
+			shift_ethic = ethic_xenophobe
+			change_government = random
+		}
+		# Nodes made by country_create_gestalt_councilor are hidden and carry this flag; without a seat,
+		# is_gestalt_node (which reads the seat) does not match them. culled_node keeps paragon.600
+		# from replacing them on death.
+		every_owned_leader = {
+			limit = {
+				is_councilor = no
+				is_hidden = yes
+				has_leader_flag = leader_death_events_blocked
+			}
+			set_leader_flag = culled_node
+			kill_leader = { show_notification = no }
+		}
+		country_event = { id = paragon.605 }
+	}
+}
