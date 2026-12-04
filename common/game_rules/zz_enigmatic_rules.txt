@@ -45,3 +45,129 @@ can_release_vassal_from_species = {
 		}
 	}
 }
+
+# Vanilla leader-trade rule (common/game_rules/00_rules.txt) with the edits marked ENIGMATIC:
+# a human Tactical Algorithms empire may also trade its commanders to its own subjects. Vanilla only
+# lets it trade to empires without the civic that hold no Tactical Algorithms leader yet, which blocks
+# a second trade to the same subject and any trade to a subject that has the civic itself.
+can_trade_leader = {
+	# The leader must have a trait from a specialist subject type.
+	this = {
+		has_specialist_subject_leader_trait = yes
+		is_councilor = no
+		is_heir = no
+	}
+	OR = {
+		AND = { # Either from subject to Overlord
+			ROOT = {
+				is_subject = yes
+			}
+			FROM = {
+				is_overlord_to = ROOT
+			}
+		}
+		AND = { # Or from a tactical cogitator empire to a NON tactical cogitator empire
+			ROOT = { has_valid_civic = civic_machine_tactical_algorithms }
+			FROM = {
+				NOT = { has_valid_civic = civic_machine_tactical_algorithms }
+				is_fallen_empire = no
+				NOT = {
+					any_owned_leader = {
+						has_trait = leader_trait_tactical_algorithms
+					}
+				}
+			}
+		}
+		AND = { # ENIGMATIC: or from a human Tactical Algorithms overlord to one of its own subjects,
+			# whatever the subject's civics, type or leaders, and ignoring the leader-death cooldown
+			ROOT = {
+				is_ai = no
+				has_valid_civic = civic_machine_tactical_algorithms
+				is_overlord_to = FROM
+			}
+			FROM = {
+				OR = {
+					is_regular_empire = yes
+					is_hive_empire = yes
+					is_machine_empire = yes
+				}
+			}
+		}
+	}
+	# The subject and overlord must both be regular empires, machine intelligences or hive-minds.
+	OR = {
+		AND = {
+			ROOT = {
+				is_regular_empire = yes
+			}
+			FROM = {
+				is_regular_empire = yes
+			}
+		}
+		AND = {
+			ROOT = {
+				is_machine_empire = yes
+			}
+			FROM = {
+				is_machine_empire = yes
+			}
+		}
+		AND = {
+			ROOT = {
+				is_hive_empire = yes
+			}
+			FROM = {
+				is_hive_empire = yes
+			}
+		}
+		AND = { # Tactical Cogitator option
+			ROOT = {
+				has_valid_civic = civic_machine_tactical_algorithms
+			}
+			FROM = {
+				OR = {
+					is_regular_empire = yes
+					is_hive_empire = yes
+					is_machine_empire = yes
+				}
+				NOT = { has_country_flag = no_murdering_tactical_leaders }
+				NOT = {
+					any_owned_leader = {
+						has_trait = leader_trait_tactical_algorithms
+					}
+				}
+			}
+		}
+		AND = { # ENIGMATIC: or from a human Tactical Algorithms overlord to one of its own subjects,
+			# whatever the subject's civics, type or leaders, and ignoring the leader-death cooldown
+			ROOT = {
+				is_ai = no
+				has_valid_civic = civic_machine_tactical_algorithms
+				is_overlord_to = FROM
+			}
+			FROM = {
+				OR = {
+					is_regular_empire = yes
+					is_hive_empire = yes
+					is_machine_empire = yes
+				}
+			}
+		}
+	}
+	# Can't trade gestalt nodes
+	is_gestalt_node = no
+	# The overlord can't be a fallen or awakened empire.
+	ROOT = {
+		NAND = {
+			is_overlord = yes
+			OR = {
+				is_country_type = fallen_empire
+				is_country_type = awakened_fallen_empire
+			}
+		}
+	}
+	NOR = {
+		has_trait = leader_trait_fotd_scientist
+		has_trait = leader_trait_fotd_commander
+	}
+}
