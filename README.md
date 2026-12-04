@@ -37,7 +37,9 @@ Patch" mod, which should no longer be enabled alongside this one). **AI too.**
   upkeep) and gives machine and mechanical leaders the Nanite Leader trait (immortal, plus
   class bonuses). Leaders recruited later get the trait too.
 - New Nanotech Research World designation. Nanotech World can no longer be the capital, and the
-  consume-world decision no longer checks for the capital itself.
+  consume-world decision no longer checks for the capital itself, so the capital can be consumed.
+  The decision is hidden on any planet that is already a nanotech world, so a consumed capital,
+  which keeps its capital designation, cannot be consumed again.
 - Fixes over the source mod: vanilla's new-leader events no longer fire twice, the research
   designation's weights resolve, the Interdictor keeps vanilla's collision radius, and the
   missing names and descriptions now have text.

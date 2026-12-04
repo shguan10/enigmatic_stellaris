@@ -21,6 +21,7 @@ decision_nanotech_swarm_consume_world = {
 			has_planet_flag = being_devoured
 		}
 		NOT = { has_designation = col_nanotech_world }
+		NOT = { is_planet_class = pc_nanotech }	# a consumed capital keeps its capital designation, so the line above misses it
 	}
 
 	effect = {
