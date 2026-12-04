@@ -1,0 +1,30 @@
+# Scope: country. Whether it may start another $WONDER$: one per level of its technology
+# (modifier enigmatic_$WONDER$_cap_add), plus vanilla's one extra while it holds the Contingency Core.
+#
+# enigmatic_$WONDER$_built counts builds and is set by enigmatic_megastructure_built. $FLAG$ is
+# vanilla's "has built one" flag, still set for vanilla's other readers.
+# $CONTINGENCY$ is vanilla's flag for the Contingency Core's extra one. A save from before this mod
+# can have $FLAG$ with no count kept; that counts as one built. Unset variables are never read,
+# because the game logs an error for each such read.
+enigmatic_megastructure_cap_left = {
+	OR = {
+		AND = {
+			NOT = { is_variable_set = enigmatic_$WONDER$_built }
+			NOT = { has_country_flag = $FLAG$ }
+			check_modifier_value = { modifier = enigmatic_$WONDER$_cap_add value > 0 }
+		}
+		AND = {
+			NOT = { is_variable_set = enigmatic_$WONDER$_built }
+			has_country_flag = $FLAG$
+			check_modifier_value = { modifier = enigmatic_$WONDER$_cap_add value > 1 }
+		}
+		AND = {
+			is_variable_set = enigmatic_$WONDER$_built
+			check_modifier_value = { modifier = enigmatic_$WONDER$_cap_add value > enigmatic_$WONDER$_built }
+		}
+		AND = {
+			has_relic = r_contingency_core
+			NOT = { has_country_flag = $CONTINGENCY$ }
+		}
+	}
+}

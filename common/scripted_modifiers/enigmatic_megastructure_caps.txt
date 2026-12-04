@@ -1,0 +1,51 @@
+# One per one-per-empire megastructure. Each level of the megastructure's (now repeatable) technology
+# adds 1 (common/technology/00_megastructures.txt); enigmatic_megastructure_cap_left compares it with
+# the number built. Nothing reads these in code, so they do nothing else.
+
+enigmatic_think_tank_cap_add = {
+	icon = mod_country_megastructure_build_cap_add
+	good = yes
+	category = country
+}
+
+enigmatic_spy_orb_cap_add = {
+	icon = mod_country_megastructure_build_cap_add
+	good = yes
+	category = country
+}
+
+enigmatic_strategic_coordination_center_cap_add = {
+	icon = mod_country_megastructure_build_cap_add
+	good = yes
+	category = country
+}
+
+enigmatic_mega_art_installation_cap_add = {
+	icon = mod_country_megastructure_build_cap_add
+	good = yes
+	category = country
+}
+
+enigmatic_interstellar_assembly_cap_add = {
+	icon = mod_country_megastructure_build_cap_add
+	good = yes
+	category = country
+}
+
+enigmatic_mega_shipyard_cap_add = {
+	icon = mod_country_megastructure_build_cap_add
+	good = yes
+	category = country
+}
+
+enigmatic_matter_decompressor_cap_add = {
+	icon = mod_country_megastructure_build_cap_add
+	good = yes
+	category = country
+}
+
+enigmatic_dyson_sphere_cap_add = {
+	icon = mod_country_megastructure_build_cap_add
+	good = yes
+	category = country
+}
