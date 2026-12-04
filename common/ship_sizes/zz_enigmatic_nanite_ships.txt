@@ -1,0 +1,155 @@
+# Nanotech ships, from "Shane's Nanite Balance Patch". Overrides vanilla 02_event_ships.txt by key:
+# swarmer gains explosive_stealth/energy_torpedoes roles, interdictor gains artillery and costs 8000 nanites.
+# Nanite Swarmer
+nanite_swarmer = {
+	graphical_culture = no
+	entity = gatebuilder_01_cruiser_entity
+	hull_scale = 0.25
+	max_speed = @speed_fast
+	acceleration = 0.25
+	rotation_speed = 0.175
+	collision_radius = 0.1
+	modifier = {
+		ship_evasion_add = 60
+		#ship_piracy_suppression_add = 1
+		ship_hull_regen_add_static = 5
+		ship_armor_add = @armor_S1
+		ship_armor_regen_add_static = 5
+	}
+	max_hitpoints = 50
+	size_multiplier = 1
+	fleet_slot_size = 1
+	section_slots = { "mid" = { locator = "part1" } }
+	num_target_locators = 0
+	is_space_station = no
+	icon = ship_size_military_1
+
+	potential_country = {
+		has_tradition = tr_nanotech_4
+	}
+
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	enable_default_design = yes
+	default_behavior = torpedo
+	ship_roles = { explosive carrier gunship screen }
+  triggered_ship_roles = {
+		{
+			name = explosive_stealth
+			trigger = { has_technology = tech_cloaking_1 }
+		}
+		{
+			name = energy_torpedoes
+			trigger = { has_technology = tech_energy_torpedoes_1 }
+		}
+	}
+
+	use_shipnames_from = corvette
+
+	base_buildtime = 24
+
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "combat_computers"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+
+	components_add_to_cost = no
+	resources = {
+		category = ships
+		cost = {
+			nanites = 500
+		}
+	}
+
+	available_to_everyone = yes
+}
+
+nanite_interdictor = {
+	formation_priority = @battleship_formation_priority
+	graphical_culture = no
+	entity = gatebuilder_01_mothership_entity
+	hull_scale = 0.33
+	max_speed = @speed_default
+	acceleration = 0.25
+	rotation_speed = 0.175
+	collision_radius = 6	# vanilla 02_event_ships.txt value; the global @battleship_collision_radius is 3
+	max_hitpoints = 2000
+	modifier = {
+		ship_evasion_add = 20
+		ship_hull_regen_add_static = 15
+		ship_armor_add = 1500
+		ship_armor_regen_add_static = 15
+	}
+	size_multiplier = 3
+	fleet_slot_size = 6
+	section_slots = { "mid" = { locator = "part1" } }
+	num_target_locators = 0
+	is_space_station = no
+	icon = ship_size_military_4
+	base_buildtime = @cruiser_build_time
+	can_have_federation_design = yes
+	enable_default_design = yes	#if yes, countries will have an auto-generated design at start
+
+	default_behavior = carrier
+	ship_roles = { artillery explosive carrier energy_torpedoes }
+
+	potential_country = {
+		has_tradition = tr_nanotech_5
+	}
+
+	use_shipnames_from = cruiser
+
+	combat_disengage_chance = 1.25
+
+	class = shipclass_military
+	construction_type = starbase_shipyard
+	required_component_set = "power_core"
+	required_component_set = "ftl_components"
+	required_component_set = "thruster_components"
+	required_component_set = "sensor_components"
+	required_component_set = "combat_computers"
+
+	components_add_to_cost = no
+
+	resources = {
+		category = ships
+		cost = {
+			nanites = 8000
+		}
+	}
+
+	available_to_everyone = yes
+
+	ai_ship_data = {
+		fraction = {
+			base = 0
+			modifier = {
+				add = 50
+				uses_standard_ship_sizes = yes
+			}
+			modifier = {
+				factor = 1.5
+				is_preferred_weapons = weapon_type_strike_craft
+			}
+			modifier = {
+				factor = 1.5
+				has_valid_civic = civic_hive_devouring_swarm
+			}
+			modifier = {
+				factor = 1.5
+				is_machine_empire = yes
+			}
+			modifier = {
+				factor = 1.5
+				has_valid_ai_personality = yes
+				OR = {
+					has_ai_personality = honorbound_warriors
+					has_ai_personality = hegemonic_imperialists
+					has_ai_personality = democratic_crusaders
+					has_ai_personality = became_the_crisis
+				}
+			}
+		}
+	}
+}

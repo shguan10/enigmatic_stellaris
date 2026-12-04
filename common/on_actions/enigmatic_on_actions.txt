@@ -4,3 +4,11 @@ on_released_as_vassal = {
 		enigmatic.2	# Schedule the hybrid-gestalt repair, enigmatic.3
 	}
 }
+
+# a new leader is created
+# scope: country, from: leader
+on_leader_spawned = {
+	events = {
+		nanites.2	# New machine leaders get the nanite trait after the nanotech ascension
+	}
+}

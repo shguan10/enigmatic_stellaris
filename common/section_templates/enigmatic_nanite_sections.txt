@@ -1,0 +1,486 @@
+# Extra nanotech ship sections, from "Shane's Nanite Balance Patch" (new keys; vanilla sections stay).
+## Nanite Swarmer
+
+ship_section_template = {
+	key = "nanite_swarmer_torpedo_heavy_key"
+	ship_size = nanite_swarmer
+	fits_on_slot = mid
+	entity = "gatebuilder_01_cruiser_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	ai_tags = { explosive energy_torpedoes }
+
+	component_slot = {
+		name = "TORPEDO_01"
+		template = "invisible_missile_turret"
+		locatorname = "turret_01"
+	}
+
+	component_slot = {
+		name = "TORPEDO_02"
+		template = "invisible_missile_turret"
+		locatorname = "turret_01"
+	}
+
+	small_utility_slots = 0
+	aux_utility_slots = 1
+}
+
+ship_section_template = {
+	key = "nanite_swarmer_small_key"
+	ship_size = nanite_swarmer
+	fits_on_slot = mid
+	entity = "gatebuilder_01_cruiser_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	ai_tags = { gunship artillery brawler brawler_stealth }
+
+	component_slot = {
+		name = "SMALL_GUN_01"
+		template = "small_turret"
+		locatorname = "turret_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_02"
+		template = "small_turret"
+		locatorname = "turret_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_03"
+		template = "invisible_point_defence_turret"
+		locatorname = "turret_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_04"
+		template = "invisible_point_defence_turret"
+		locatorname = "turret_01"
+	}
+
+	small_utility_slots = 0
+	aux_utility_slots = 1
+}
+
+ship_section_template = {
+	key = "nanite_swarmer_torpedo_pd_key"
+	ship_size = nanite_swarmer
+	fits_on_slot = mid
+	entity = "gatebuilder_01_cruiser_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	ai_tags = { explosive energy_torpedoes }
+
+	component_slot = {
+		name = "TORPEDO_01"
+		template = "invisible_missile_turret"
+		locatorname = "turret_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_01"
+		template = "invisible_point_defence_turret"
+		locatorname = "turret_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_02"
+		template = "invisible_point_defence_turret"
+		locatorname = "turret_01"
+	}
+
+	small_utility_slots = 0
+	aux_utility_slots = 1
+}
+
+## Playable Nanite Interdictor
+
+ship_section_template = { #Heavy Carrier section
+	key = "nanite_interdictor_carrier_heavy_key"
+	ship_size = nanite_interdictor
+	fits_on_slot = mid
+	entity = "gatebuilder_01_mothership_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	ai_tags = { carrier }
+
+	component_slot = {
+		name = "SMALL_GUN_01"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_02"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_03"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_04"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "STRIKE_CRAFT_01"
+		template = "large_strike_craft"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_02"
+		template = "large_strike_craft"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_03"
+		template = "large_strike_craft"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "STRIKE_CRAFT_04"
+		template = "large_strike_craft"
+		locatorname = "xl_gun_01"
+	}
+  component_slot = {
+		name = "STRIKE_CRAFT_05"
+		template = "large_strike_craft"
+		locatorname = "xl_gun_01"
+	}
+
+	large_utility_slots = 3
+	aux_utility_slots = 1
+}
+
+ship_section_template = { #XL section
+	key = "nanite_interdictor_xl_key"
+	ship_size = nanite_interdictor
+	fits_on_slot = mid
+	entity = "gatebuilder_01_mothership_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	ai_tags = { artillery }
+
+	component_slot = {
+		name = "XL_GUN_01"
+		template = "invisible_extra_large_fixed"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "XL_GUN_02"
+		template = "invisible_extra_large_fixed"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_01"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_02"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_03"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_04"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_05"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_06"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_07"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_08"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	large_utility_slots = 3
+	aux_utility_slots = 1
+}
+
+ship_section_template = { #Titan section
+	key = "nanite_interdictor_titan_key"
+	ship_size = nanite_interdictor
+	fits_on_slot = mid
+	entity = "gatebuilder_01_mothership_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	ai_tags = { artillery }
+
+	component_slot = {
+		name = "TITAN_GUN_01"
+		template = "invisible_titanic_fixed"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_01"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_02"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_03"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_04"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_05"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_06"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_07"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_08"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	large_utility_slots = 3
+	aux_utility_slots = 1
+}
+
+ship_section_template = { #Defensive Torpedo section
+	key = "nanite_interdictor_torpedo_pd_key"
+	ship_size = nanite_interdictor
+	fits_on_slot = mid
+	entity = "gatebuilder_01_mothership_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	ai_tags = { energy_torpedoes explosive }
+
+	component_slot = {
+		name = "TORPEDO_01"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_02"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_03"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_04"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_05"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "TORPEDO_06"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_01"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_02"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_03"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "SMALL_GUN_04"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_05"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_06"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_07"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_08"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_09"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_10"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_11"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "SMALL_GUN_12"
+		template = "invisible_point_defence_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	large_utility_slots = 3
+	aux_utility_slots = 1
+}
+
+ship_section_template = { #Heavy Torpedo section
+	key = "nanite_interdictor_torpedo_heavy_key"
+	ship_size = nanite_interdictor
+	fits_on_slot = mid
+	entity = "gatebuilder_01_mothership_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	ai_tags = { energy_torpedoes explosive }
+
+	component_slot = {
+		name = "TORPEDO_01"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_02"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_03"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_04"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_05"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "TORPEDO_06"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	component_slot = {
+		name = "TORPEDO_07"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_08"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_09"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_10"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+	component_slot = {
+		name = "TORPEDO_11"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+
+  component_slot = {
+		name = "TORPEDO_12"
+		template = "invisible_missile_turret"
+		locatorname = "xl_gun_01"
+	}
+
+	large_utility_slots = 3
+	aux_utility_slots = 1
+}

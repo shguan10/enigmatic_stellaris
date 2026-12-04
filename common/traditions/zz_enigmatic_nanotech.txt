@@ -1,0 +1,17 @@
+# Overrides vanilla 01_nanotech.txt by key, from "Shane's Nanite Balance Patch": the ascension also fires nanites.0/1.
+tr_nanotech_finish = {
+	on_enabled = {
+		hidden_effect = {
+			country_event = { id = timeline.83 }
+			country_event = { id = nanites.0 }
+			country_event = { id = nanites.1 }
+			update_node_portraits_if_gestalt_effect = no
+		}
+	}
+	custom_tooltip_with_modifiers = tr_nanotech_finish_modifier_desc
+
+	modifier = {
+		empire_size_colonies_mult = -0.5
+		ascension_perks_add = 1
+	}
+}

@@ -1,0 +1,189 @@
+# from "Shane's Nanite Balance Patch".
+namespace = nanites
+
+### Species becomes nanite
+country_event = {
+	id = nanites.0
+	hide_window = yes
+	location = FROM
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_tradition = tr_nanotech_finish
+	}
+
+	immediate = {
+		modify_species = {
+			species = owner_main_species
+			add_trait = trait_robot_nanite
+		}
+		change_dominant_species = {
+			species = last_created_species
+			change_all = yes
+		}
+	}
+}
+
+# Add Nanite Leader Trait
+country_event = {
+	id = nanites.1
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+    has_tradition = tr_nanotech_finish
+	}
+
+	immediate = {
+		every_owned_leader = {
+			limit = {
+				species = {
+					OR = {
+						has_trait = trait_machine_unit
+						has_trait = trait_mechanical
+					}
+				}
+				NOR = {
+					has_trait = leader_trait_nanite
+					has_leader_flag = renowned_leader
+					has_leader_flag = legendary_leader
+				}
+				is_gestalt_node = no
+			}
+			add_trait = {
+        trait = leader_trait_nanite
+        show_message = no
+      }
+		}
+		every_pool_leader = {
+			limit = {
+				species = {
+					OR = {
+						has_trait = trait_machine_unit
+						has_trait = trait_mechanical
+					}
+				}
+				NOT = { has_trait = leader_trait_nanite }
+			}
+			add_trait = {
+        trait = leader_trait_nanite
+        show_message = no
+      }
+		}
+		create_message = {
+			type = MESSAGE_ALL_GAINED_TRAIT
+			localization = MESSAGE_ALL_GAINED_TRAIT_DESC
+			days = @toast_message_days
+			variable = {
+				type = key
+				value = leader_trait_nanite
+				localization = TRAIT
+			}
+			variable = {
+				key = TRAIT_KEY
+				value = leader_trait_nanite
+			}
+			variable = {
+				key = "border"
+				value = "GFX_invisible"
+			}
+		}
+	}
+}
+
+# New Leaders Get Nanite Trait
+country_event = {
+	id = nanites.2
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+    has_tradition = tr_nanotech_finish
+
+		from = {
+			NOT = { leader_class = envoy }
+			species = {
+				OR = {
+					has_trait = trait_machine_unit
+					has_trait = trait_mechanical
+				}
+			}
+		}
+	}
+
+	immediate = {
+		from = {
+			add_trait = {
+        trait = leader_trait_nanite
+        show_message = no
+      }
+		}
+	}
+}
+
+# Colony Ship stragglers gate
+planet_event = {
+	id = nanites.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = owner
+		owner = { is_nanite_empire = yes }
+	}
+
+	immediate = {
+		planet_event = {
+			id = nanites.10 days = 2
+		}
+	}
+}
+
+# Colony Ship stragglers become nanite
+planet_event = {
+	id = nanites.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		exists = owner
+		owner = { is_nanite_empire = yes }
+		any_owned_pop_group = {
+			is_same_species = owner_main_species
+			has_nanite_species_trait = no
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				owner = {
+					has_tradition = tr_nanotech_finish
+				}
+			}
+			every_owned_pop_group = {
+				limit = {
+					is_same_species = owner_main_species
+					has_nanite_species_trait = no
+				}
+				modify_species = {
+					species = this
+					add_trait = trait_robot_nanite
+				}
+			}
+		}
+		else = {
+			every_owned_pop_group = {
+				limit = {
+					is_same_species = owner_main_species
+					has_nanite_species_trait = no
+				}
+				modify_species = {
+					species = this
+					add_trait = trait_robot_nanite
+				}
+			}
+		}
+	}
+}

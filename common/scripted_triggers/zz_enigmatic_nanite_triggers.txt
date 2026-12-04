@@ -1,0 +1,79 @@
+# Nanite triggers from "Shane's Nanite Balance Patch".
+# ship_uses_* and has_research_designation override vanilla by key; the nanite ones are new.
+
+is_nanite_empire = {
+	owner_species = { has_nanite_species_trait = yes }
+}
+
+has_nanite_species_trait = {
+	has_trait = trait_robot_nanite
+}
+
+has_research_designation = {
+	OR = {
+		has_designation = col_research
+    has_designation = col_nanotech_research
+		has_designation = col_ring_research
+		has_designation = col_habitat_research
+		has_designation = col_ecu_research
+	}
+}
+
+ship_uses_artillery_role = {
+	OR = {
+		# Regular Ships
+		is_ship_size = corvette
+		is_ship_size = frigate
+		is_ship_size = destroyer
+		is_ship_size = cruiser
+		is_ship_size = battleship
+		is_ship_size = titan
+		is_ship_size = juggernaut
+		# Offspring Ships
+		is_ship_size = offspring_corvette
+		is_ship_size = offspring_destroyer
+		is_ship_size = offspring_cruiser
+		is_ship_size = offspring_battleship
+		# Galactic Nemesis Ships
+		is_ship_size = crisis_destroyer
+		is_ship_size = crisis_cruiser
+		is_ship_size = star_eater
+		# Nanotech Ships
+		is_ship_size = nanite_swarmer
+		is_ship_size = nanite_interdictor
+		# Cosmogenesis Ships
+		is_ship_size = cosmo_crisis_destroyer
+		is_ship_size = cosmo_crisis_battlecruiser
+		is_ship_size = cosmo_crisis_titan
+		# Biological Ships
+		is_ship_size = harbinger_stage_1
+		is_ship_size = harbinger_stage_2
+		is_ship_size = harbinger_stage_3
+		is_ship_size = large_fallen_harbinger
+		is_ship_size = cosmo_crisis_harbinger
+		is_ship_size = stinger_stage_1
+		is_ship_size = stinger_stage_2
+		is_ship_size = stinger_stage_3
+		is_ship_size = large_fallen_stinger
+		is_ship_size = cosmo_crisis_stinger
+		is_ship_size = bio_titan
+		# Biological Offspring Ships
+		is_ship_size = offspring_harbinger_stage_1
+		is_ship_size = offspring_harbinger_stage_2
+		is_ship_size = offspring_harbinger_stage_3
+		is_ship_size = offspring_stinger_stage_1
+		is_ship_size = offspring_stinger_stage_2
+		is_ship_size = offspring_stinger_stage_3
+	}
+}
+
+ship_uses_titan_components = {
+	OR = {
+		is_ship_size = titan
+		is_ship_size = nanite_interdictor
+		is_ship_size = bio_titan
+		is_ship_size = cosmo_crisis_titan
+		is_ship_size = large_fallen_stinger
+		is_ship_size = cosmo_crisis_stinger
+	}
+}

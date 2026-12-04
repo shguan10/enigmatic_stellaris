@@ -1,0 +1,4 @@
+# from "Shane's Nanite Balance Patch"; unreferenced there too.
+paragon_death_nanite_advisors = {
+  ship_evasion_mult = 0.1
+}
