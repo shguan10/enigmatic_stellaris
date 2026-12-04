@@ -1,0 +1,111 @@
+# Enigmatic Engineering
+
+Shane's personal Stellaris mod (supports v4.0.23). Changes apply to human players only unless
+marked **AI too**.
+
+## Regenerated files
+
+Some files are same-named copies of vanilla files with edits applied by a script. Rerun the
+script after a game update, or the copy keeps the old vanilla text:
+
+| Script | Writes |
+|---|---|
+| `tools/make_player_empire_modifier.py` | `common/static_modifiers/00_static_modifiers.txt` |
+| `tools/make_commander_traits.py` | `common/traits/zz_enigmatic_commander_traits.txt` |
+| `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
+
+`common/technology/00_fallen_empire_tech.txt` is a hand-edited copy of the 2025 vanilla file
+and has no script, so it is out of date with vanilla. For example, current vanilla
+`tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
+
+## Changelog
+
+### 2026-12-04
+
+**Nanite balance patch merged in** (everything from the separate "Shane's Nanite Balance
+Patch" mod, which should no longer be enabled alongside this one). **AI too.**
+- Nanite Swarmer: also takes the stealth and energy-torpedo roles, gains a Small Gunship section
+  (two small guns, two point-defence), and counts as an artillery-role ship.
+- Nanite Interdictor: gains the artillery role and titan components, with Heavy Carrier,
+  XL Artillery, Titanic Artillery, Defensive Torpedo and Offensive Torpedo sections. Cost
+  7500 → 8000 nanites.
+- Nanotech automation buildings: a four-tier chain in the government/urban building sets. Tiers 3
+  and 4 are unlocked by two new rare techs, Nanotech Automation and Nanotech Optimization, which
+  can only be drawn after Nanotech tradition 5. They add up to 100% automated district workforce,
+  at a nanite upkeep.
+- Finishing the Nanotech traditions gives the main species the Nanite Body trait (−25% pop
+  upkeep) and gives machine and mechanical leaders the Nanite Leader trait (immortal, plus
+  class bonuses). Leaders recruited later get the trait too.
+- New Nanotech Research World designation. Nanotech World can no longer be the capital, and the
+  consume-world decision no longer checks for the capital itself.
+- Fixes over the source mod: vanilla's new-leader events no longer fire twice, the research
+  designation's weights resolve, the Interdictor keeps vanilla's collision radius, and the
+  missing names and descriptions now have text.
+
+### 2026-12-03
+
+- **Full choice for human players:** +5 leader-trait options on level-up and +100 research
+  options per area. This fills vanilla's `player_empire` modifier, which the game itself keeps
+  on whichever empire a human controls.
+- **Commander traits on level-up:** Politician, then Cautious, then Skirmisher are always
+  offered, in that order. Admirals are also offered Scout and Artillerist until they hold the
+  tier-2 version. Genius Armorer and Master Gunner are offered wherever vanilla already allows
+  them. Vanilla eligibility is unchanged.
+- **Military academies are uncapped** (no one-per-empire limit), so each one adds its
+  Tactical Algorithms ship bonus. **AI too.**
+- **Wider vassal release.** **AI too.**
+  - Hive minds may release any non-hive species.
+  - Machine intelligences may release any species but hives, including their own machines.
+  - Driven Assimilators may release machine species.
+  - Every empire may release machine and mechanical species.
+- **Hybrid vassal repair:** a vassal released with the gestalt ethic but a regular authority is
+  converted a day after release, to a hive mind, a machine intelligence, or by dropping the
+  gestalt ethic. Its civics are rerolled, its stray gestalt-node councilors are removed, and a
+  fresh set is seated. A vassal released before this change needs `event enigmatic.3 <country id>`
+  from the console.
+- **Tactical Algorithms commanders tradeable to your own subjects,** including hybrid
+  subjects. Vanilla's limits on the recipient (civic held, a Tactical Algorithms leader
+  already held, ten years after one died) do not apply.
+- **Repeatable wonder techs:** Science Nexus, Sentry Array, Strategic Coordination Center, Mega
+  Art Installation, Interstellar Assembly, Mega Shipyard, Matter Decompressor and Dyson Sphere.
+  Each level allows one more of that megastructure. **AI too.**
+- **No cooldown between subject-agreement changes,** so a taxed or subsidised resource can
+  have its term dropped, be traded, and have the term restored. **AI too.**
+- Civic overrides (tech alternatives per civic, below) commented out; empty
+  `zz_combat_computers.txt` placeholder added.
+
+### 2025-09-03
+
+- Fallen-empire security buildings can be built on slave and penal worlds. **AI too.**
+
+### 2025-08-21
+
+- Civic overrides that add research alternatives for every civic Shane plays, replacing the
+  console commands (disabled on 2026-12-03).
+- AI weight of the cowardly artillery computers halved.
+
+### 2025-08-16
+
+- Cowardly artillery combat computers: a hidden `_COWARDLY` variant of every artillery computer
+  tier, regular and bio, which uses the cowardly artillery behaviour. Sapient variants count as
+  sapient combat computers. **AI too.**
+- Tactical Algorithms scaling counts commanders of any species, not just the empire's main
+  species. **AI too.**
+
+### 2025-07-29
+
+- Cowardly artillery ship behaviour: artillery that holds maximum range and formation distance
+  and anchors on its fleet. **AI too.**
+
+### 2025-07-09
+
+- Fallen-empire buildings and techs with the Enigmatic Engineering ascension perk: the tier-2
+  fallen-empire techs can be drawn with the perk as well as with Cosmogenesis, at 1.5× weight.
+- Fallen-empire domes move to the unity building set and give more amenities (sky dome
+  3750 → 5000, dome 7500 → 10000).
+- The bio-trophy unity zone joins the automation zone set; unity jobs list their job
+  effects in the tooltip.
+
+### 2025-06-30
+
+- Mod created from a copy of vanilla `00_fallen_empire_tech.txt`.
