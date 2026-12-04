@@ -1,6 +1,4 @@
 ﻿l_english:
- enigmatic_player_full_choice:0 "Full Choice"
- enigmatic_player_full_choice_desc:0 "Leaders are offered more traits on level-up, and every available technology is offered as a research option."
  enigmatic_requires_megastructure_cap:0 "$TRIGGER_FAIL$Already built one for every level of its technology researched."
  enigmatic_megastructure_requirements:0 "Each empire can build one $MEGASTRUCTURE$ per level of its technology researched."
  mod_enigmatic_think_tank_cap_add:0 "Science Nexus Limit"
