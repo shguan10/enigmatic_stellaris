@@ -1,0 +1,25 @@
+# Scope: country. Records one more $WONDER$ built, where vanilla set $FLAG$ (see
+# enigmatic_megastructure_cap_left). A build beyond the researched cap is the Contingency Core's
+# extra one, so it sets vanilla's contingency flag instead of counting.
+enigmatic_megastructure_built = {
+	if = {
+		limit = { NOT = { is_variable_set = enigmatic_$WONDER$_built } }
+		if = {
+			limit = { has_country_flag = $FLAG$ }	# built before this mod kept a count
+			set_variable = { which = enigmatic_$WONDER$_built value = 1 }
+		}
+		else = {
+			set_variable = { which = enigmatic_$WONDER$_built value = 0 }
+		}
+	}
+	if = {
+		limit = {
+			check_modifier_value = { modifier = enigmatic_$WONDER$_cap_add value > enigmatic_$WONDER$_built }
+		}
+		change_variable = { which = enigmatic_$WONDER$_built value = 1 }
+	}
+	else = {
+		set_country_flag = $CONTINGENCY$
+	}
+	set_country_flag = $FLAG$
+}

@@ -1,3 +1,13 @@
 ﻿l_english:
  enigmatic_player_full_choice:0 "Full Choice"
  enigmatic_player_full_choice_desc:0 "Leaders are offered more traits on level-up, and every available technology is offered as a research option."
+ enigmatic_requires_megastructure_cap:0 "$TRIGGER_FAIL$Already built one for every level of its technology researched."
+ enigmatic_megastructure_requirements:0 "Each empire can build one $MEGASTRUCTURE$ per level of its technology researched."
+ mod_enigmatic_think_tank_cap_add:0 "Science Nexus Limit"
+ mod_enigmatic_spy_orb_cap_add:0 "Sentry Array Limit"
+ mod_enigmatic_strategic_coordination_center_cap_add:0 "Strategic Coordination Center Limit"
+ mod_enigmatic_mega_art_installation_cap_add:0 "Mega Art Installation Limit"
+ mod_enigmatic_interstellar_assembly_cap_add:0 "Interstellar Assembly Limit"
+ mod_enigmatic_mega_shipyard_cap_add:0 "Mega Shipyard Limit"
+ mod_enigmatic_matter_decompressor_cap_add:0 "Matter Decompressor Limit"
+ mod_enigmatic_dyson_sphere_cap_add:0 "Dyson Sphere Limit"
