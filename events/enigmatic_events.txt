@@ -21,8 +21,12 @@ country_event = {
 # is_hive_empire, so every vanilla check keyed on those fails for it, and vanilla's paragon.605 gives
 # it four gestalt node councilors every month that its government has no seats for.
 #
-# The conversion mirrors set_origin_effect: hive-minded species become a hive mind, machine units a
-# machine intelligence, anything else drops the gestalt ethic. Then the unseated nodes are culled
+# The conversion follows set_origin_effect: hive-minded species become a hive mind, machine units a
+# machine intelligence, anything else drops the gestalt ethic. Unlike set_origin_effect it rolls new
+# civics (civics = random, as the unrest events do): change_government solves against the current
+# civics before remove_invalid_civics drops them, and regular civics exclude the gestalt ethic, so
+# the conversion fails outright (error.log: "Required ethic [ethic_gestalt_consciousness] is
+# excluded by other restrictions"). Then the unseated nodes are culled
 # and paragon.605 seats a fresh set.
 #
 # Runs once, a day after release (scheduled by enigmatic.2), so that vanilla's own release events
@@ -46,16 +50,16 @@ country_event = {
 			limit = { has_trait = trait_hive_mind }
 			change_government = {
 				authority = auth_hive_mind
+				civics = random
 				cooldown = no
-				remove_invalid_civics = yes
 			}
 		}
 		else_if = {
 			limit = { has_trait = trait_machine_unit }
 			change_government = {
 				authority = auth_machine_intelligence
+				civics = random
 				cooldown = no
-				remove_invalid_civics = yes
 			}
 		}
 		else = {
@@ -75,6 +79,15 @@ country_event = {
 			set_leader_flag = culled_node
 			kill_leader = { show_notification = no }
 		}
-		country_event = { id = paragon.605 }
+		# Only once the conversion took; on a hybrid, paragon.605 makes nodes it cannot seat.
+		if = {
+			limit = {
+				OR = {
+					is_machine_empire = yes
+					is_hive_empire = yes
+				}
+			}
+			country_event = { id = paragon.605 }
+		}
 	}
 }
