@@ -13,12 +13,30 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_player_empire_modifier.py` | `common/static_modifiers/00_static_modifiers.txt` |
 | `tools/make_commander_traits.py` | `common/traits/zz_enigmatic_commander_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
+| `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
+
+`interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
+marked ENIGMATIC; recopy it after an update.
 
 `common/technology/00_fallen_empire_tech.txt` is a hand-edited copy of the 2025 vanilla file
 and has no script, so it is out of date with vanilla. For example, current vanilla
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
 
 ## Changelog
+
+### 2026-12-05
+
+- **Nanotech automation now builds on vanilla's:** the mod's own tiers 1 and 2 are gone (they
+  duplicated vanilla and never worked). Each of vanilla's automation chains (city, generator,
+  mining, farming) now continues from its tier 2 into a Nanotech Automation Building (tier 3,
+  75%) and a Nanotech Optimization Building (tier 4, 100%) in the same slot. Like vanilla's, each
+  automates only its own district. The generator, mining and farming tiers cost nanite and energy
+  upkeep per district of their type; the city tiers keep the nanite mod's upkeep, per district and
+  per building on the whole planet. **AI too.**
+- **Leader-trait selection in three columns,** so the level-up screen grows sideways instead of
+  past the bottom of the screen. Its OK button moves to just under the title, since the game
+  places the bottom one as if every option were on its own row. Options raised +5 → **+10**.
+- **Military academies are capped at one per planet** (still no empire-wide limit). **AI too.**
 
 ### 2026-12-04
 
