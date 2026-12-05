@@ -19,16 +19,15 @@ guiTypes = {
 		containerWindowType = {
 			name = "trait_options_container"
 			position = { x = 16 y = 8 }
-			# ENIGMATIC: a fixed size instead of growing with the list, so the window keeps one
-			# shape; the list scrolls inside it. Vanilla's layout within it is kept: 45 clear at
-			# the top for the header, 65 clear at the bottom for the confirm button.
-			size = { width = 354 height = 685 }
 
-			containerWindowType = {	# ENIGMATIC: added; the scrolling part
+			# ENIGMATIC: added; the scrolling part. The game sizes the whole window to the
+			# gridbox's parent, so this container sets the window's size, and the scrollbar
+			# and the confirm button's space both have to be inside it.
+			containerWindowType = {
 				name = "enigmatic_trait_scroll"
-				position = { x = 0 y = 45 }
-				size = { width = 314 height = 575 }	# five 115-high entries; the bar sits right of it
-				verticalScrollbar = "right_vertical_slider"
+				position = { x = 0 y = 45 }	# vanilla's entries sat 45 down, under the header
+				size = { width = 336 height = 640 }	# 312 entry + 24 bar; five 115 entries + 65 button
+				verticalScrollbar = "enigmatic_inside_vertical_slider"
 				clipping = yes
 
 				background = {	# the engine drops the scrollbar of a container with no background
@@ -39,9 +38,10 @@ guiTypes = {
 				gridBoxType = {
 					name = "trait_selection_gridbox"
 					slotSize = { width = 312 height = 115 }	# ENIGMATIC: was 100%
+					padding = { bottom = 65 }	# so the last entry scrolls clear of the confirm button
 					format = UPPER_LEFT
 					max_slots_horizontal = 1
-					# ENIGMATIC: vanilla's padding and resizeparent removed
+					# ENIGMATIC: resizeparent = yes removed; the container keeps its fixed size
 				}
 			}
 		}
@@ -118,6 +118,32 @@ guiTypes = {
 			clicksound = "back_click"
 			actionShortcut = "cancel"
 			pdx_tooltip = "CLOSE_TITLE"
+		}
+	}
+
+	# ENIGMATIC: vanilla's right_vertical_slider (interface/core.gui), moved from 2 px outside
+	# the container's right edge to inside it, where the window still covers it.
+	extendedScrollbarType = {
+		name = "enigmatic_inside_vertical_slider"
+		position = { x = -20 y = 0 }
+		size = { width = 18 height = 18 }
+		startValue = 0
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_transparent"
+		}
+
+		track = {
+			name = "Track"
+			quadTextureSprite = "GFX_ncp_scroll_bg"
+			position = { x = 3 y = 0 }
+		}
+
+		slider = {
+			name = "Slider"
+			quadTextureSprite = "GFX_ncp_scroll_slider"
+			position = { x = -2 y = 0 }
 		}
 	}
 
