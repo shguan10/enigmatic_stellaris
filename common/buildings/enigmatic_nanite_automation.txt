@@ -101,7 +101,12 @@ zz_building_automation_3 = {
 		}
 	}
 
-	destroy_trigger = {}
+	# ENIGMATIC: was destroy_trigger = {} (copied from vanilla's disabled building_automation_2);
+	# an empty trigger is presumably true, the likely reason no upgrade was offered. Vanilla city_2's:
+	destroy_trigger = {
+		exists = owner
+		owner = { is_wilderness_empire = yes }
+	}
 
 	planet_modifier = {
 		district_automated_workforce = 0.75
@@ -171,7 +176,12 @@ zz_building_automation_4 = {
 		}
 	}
 
-	destroy_trigger = {}
+	# ENIGMATIC: was destroy_trigger = {} (copied from vanilla's disabled building_automation_2);
+	# an empty trigger is presumably true, the likely reason no upgrade was offered. Vanilla city_2's:
+	destroy_trigger = {
+		exists = owner
+		owner = { is_wilderness_empire = yes }
+	}
 
 	planet_modifier = {
 		district_automated_workforce = 1
