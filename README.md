@@ -26,6 +26,8 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
 ### 2026-12-05
 
+- **Technocracy's starting scientist has Computing expertise** instead of a random one
+  (a Remnants empire's scientist also keeps its origin's Archaeostudies).
 - **Fix: level-up offers only valid traits again.** The forced commander traits (Politician,
   Cautious, Skirmisher, Scout, Artillerist, Armorer, Master Gunner) were defined a second time,
   and the game keeps both copies of a redefined trait, so a leader holding Politician could be

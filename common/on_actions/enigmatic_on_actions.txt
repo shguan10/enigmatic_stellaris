@@ -1,4 +1,10 @@
 # Merged with vanilla's lists, not a replacement for them.
+on_game_start_country = {
+	events = {
+		enigmatic.4	# Human Technocracy: starting scientists get Computing expertise
+	}
+}
+
 on_released_as_vassal = {
 	events = {
 		enigmatic.2	# Schedule the hybrid-gestalt repair, enigmatic.3
