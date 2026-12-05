@@ -25,6 +25,11 @@ guiTypes = {
 			verticalScrollbar = "right_vertical_slider"
 			clipping = yes
 
+			background = {	# ENIGMATIC: the engine drops the scrollbar of a container with no background
+				name = "background"
+				spriteType = "GFX_invisible"
+			}
+
 			gridBoxType = {
 				name = "trait_selection_gridbox"
 				slotSize = { width = 330 height = 115 }	# ENIGMATIC: was 100% (of the container, now fixed)
