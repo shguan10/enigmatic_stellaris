@@ -11,7 +11,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | Script | Writes |
 |---|---|
 | `tools/make_player_empire_modifier.py` | `common/static_modifiers/00_static_modifiers.txt` |
-| `tools/make_commander_traits.py` | `common/traits/zz_enigmatic_commander_traits.txt` |
+| `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
 
@@ -26,6 +26,12 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
 ### 2026-12-05
 
+- **Fix: level-up offers only valid traits again.** The forced commander traits (Politician,
+  Cautious, Skirmisher, Scout, Artillerist, Armorer, Master Gunner) were defined a second time,
+  and the game keeps both copies of a redefined trait, so a leader holding Politician could be
+  offered it again, and the same trait could appear twice in one offer. They are now edited in
+  same-named copies of vanilla's trait files, so each exists once. Offers already rolled in a save
+  keep their duplicates until the leader's next level-up.
 - **Nanotech automation now builds on vanilla's:** the mod's own tiers 1 and 2 are gone (they
   duplicated vanilla and never worked). Each of vanilla's automation chains (city, generator,
   mining, farming) now continues from its tier 2 into a Nanotech Automation Building (tier 3,
