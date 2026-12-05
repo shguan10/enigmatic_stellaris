@@ -20,29 +20,13 @@ guiTypes = {
 			name = "trait_options_container"
 			position = { x = 16 y = 8 }
 
-			# ENIGMATIC: added; the scrolling part. The game sizes the whole window to the
-			# gridbox's parent, so this container sets the window's size, and the scrollbar
-			# and the confirm button's space both have to be inside it.
-			containerWindowType = {
-				name = "enigmatic_trait_scroll"
-				position = { x = 0 y = 45 }	# vanilla's entries sat 45 down, under the header
-				size = { width = 336 height = 640 }	# 312 entry + 24 bar; five 115 entries + 65 button
-				verticalScrollbar = "enigmatic_inside_vertical_slider"
-				clipping = yes
-
-				background = {	# the engine drops the scrollbar of a container with no background
-					name = "background"
-					spriteType = "GFX_invisible"
-				}
-
-				gridBoxType = {
-					name = "trait_selection_gridbox"
-					slotSize = { width = 312 height = 115 }	# ENIGMATIC: was 100%
-					padding = { bottom = 65 }	# so the last entry scrolls clear of the confirm button
-					format = UPPER_LEFT
-					max_slots_horizontal = 1
-					# ENIGMATIC: resizeparent = yes removed; the container keeps its fixed size
-				}
+			gridBoxType = {
+				name = "trait_selection_gridbox"
+				slotSize = { width = 330 height = 115 }	# ENIGMATIC: was 100%, which is one column's worth
+				padding = { right = 24 bottom = 65 }
+				format = UPPER_LEFT
+				max_slots_horizontal = 3	# ENIGMATIC: was 1; the list grows sideways, not off the screen
+				resizeparent = yes
 			}
 		}
 
@@ -121,39 +105,13 @@ guiTypes = {
 		}
 	}
 
-	# ENIGMATIC: vanilla's right_vertical_slider (interface/core.gui), moved from 2 px outside
-	# the container's right edge to inside it, where the window still covers it.
-	extendedScrollbarType = {
-		name = "enigmatic_inside_vertical_slider"
-		position = { x = -20 y = 0 }
-		size = { width = 18 height = 18 }
-		startValue = 0
-
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_tiled_window_transparent"
-		}
-
-		track = {
-			name = "Track"
-			quadTextureSprite = "GFX_ncp_scroll_bg"
-			position = { x = 3 y = 0 }
-		}
-
-		slider = {
-			name = "Slider"
-			quadTextureSprite = "GFX_ncp_scroll_slider"
-			position = { x = -2 y = 0 }
-		}
-	}
-
-	@right_icon_position_x = 272	# ENIGMATIC: was 290; entries are 18 narrower
+	@right_icon_position_x = 290
 	@right_icon_position_y = 55
 
 	containerWindowType = { # entry of "trait_selection_gridbox"
 		name = "trait_selection_entry"
-		position = { x = 0 y = 0 }	# ENIGMATIC: was y = 45, which is now the scroll area's offset
-		size = { width = 312 height = 115 }	# ENIGMATIC: was 330, to leave room for the scrollbar
+		position = { x = 0 y = 45 }
+		size = { width = 330 height = 115 }
 
 		iconType = {
 			name = "trait_rarity"
@@ -166,7 +124,7 @@ guiTypes = {
 			name = "assign_trait_button"
 			spriteType = "GFX_tiling_button_standard"
 			position = { x = 0 y = 0 }
-			size = { x = 304 y = 110 }	# ENIGMATIC: was 322
+			size = { x = 322 y = 110 }
 			oversound = "no_sound"
 			clicksound = "select_click"
 		}
@@ -179,7 +137,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "new_trait_container"
 			position = { x = 0 y = 0 }
-			size = { width = 304 height = 111 }	# ENIGMATIC: was 322
+			size = { width = 322 height = 111 }
 
 			iconType = {
 				name = "trait_new_icon"
@@ -193,7 +151,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "upgrade_trait_container"
 			position = { x = 0 y = 0 }
-			size = { width = 304 height = 111 }	# ENIGMATIC: was 322
+			size = { width = 322 height = 111 }
 
 			iconType = {
 				name = "trait_upgrade_icon"
@@ -207,7 +165,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "selected_overlay"
 			position = { x = 0 y = 0 }
-			size = { width = 304 height = 111 }	# ENIGMATIC: was 322
+			size = { width = 322 height = 111 }
 
 			background = {
 				name = "selected_bg"
@@ -221,7 +179,7 @@ guiTypes = {
 			font = "malgun_goth_24"
 			text = "TRAIT_NAME"
 			position = { x = 70 y = 25 }
-			maxWidth = 182	# ENIGMATIC: was 200
+			maxWidth = 200
 			maxHeight = 20
 			fixedSize = yes
 			format = left
@@ -234,7 +192,7 @@ guiTypes = {
 			font = "cg_16b"
 			text = "TRAIT_DESC"
 			position = { x = 70 y = 50 }
-			maxWidth = 172	# ENIGMATIC: was 190
+			maxWidth = 190
 			maxHeight = 60
 			fixedSize = yes
 			format = left

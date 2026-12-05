@@ -19,7 +19,7 @@ empire_base = {
 
 # Only applied to human-controlled empires
 player_empire = {	# ENIGMATIC: filled in; empty in vanilla
-	leader_trait_selection_options_add = 10	# level-up choices; the screen scrolls (interface/assign_trait_view.gui)
+	leader_trait_selection_options_add = 10	# level-up choices; the screen shows them in three columns (interface/assign_trait_view.gui)
 	num_tech_alternatives_add = 100			# every researchable tech as a research option
 }
 

@@ -17,7 +17,7 @@ script after a game update, or the copy keeps the old vanilla text:
 `common/buildings/enigmatic_nanite_automation.txt` holds a hand copy of vanilla
 `building_automation_city_2` (4.0.23) with one `upgrades` block added; recopy it after an update.
 
-`interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with the edits
+`interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with two lines
 marked ENIGMATIC; recopy it after an update.
 
 `common/technology/00_fallen_empire_tech.txt` is a hand-edited copy of the 2025 vanilla file
@@ -31,8 +31,8 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 - **Nanotech automation now builds on vanilla's:** the mod's own tiers 1 and 2 are gone (they
   duplicated vanilla and never worked). Vanilla's urban Automation tier 2 upgrades into the
   Nanotech Automation Building (tier 3), which sits in the same urban automation slot. **AI too.**
-- **Scrollable leader-trait selection:** the level-up screen holds five options and scrolls for
-  the rest, instead of growing past the bottom of the screen. Options raised +5 → **+10**.
+- **Leader-trait selection in three columns,** so the level-up screen grows sideways instead of
+  past the bottom of the screen. Options raised +5 → **+10**.
 - **Military academies are capped at one per planet** (still no empire-wide limit). **AI too.**
 
 ### 2026-12-04
