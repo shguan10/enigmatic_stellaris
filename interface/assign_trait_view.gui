@@ -19,24 +19,30 @@ guiTypes = {
 		containerWindowType = {
 			name = "trait_options_container"
 			position = { x = 16 y = 8 }
-			# ENIGMATIC: fixed height with a scrollbar, instead of growing to fit every option.
-			# 640 = five 115-high entries + the 65 kept clear at the bottom for the confirm button.
-			size = { width = 354 height = 640 }
-			verticalScrollbar = "right_vertical_slider"
-			clipping = yes
+			# ENIGMATIC: a fixed size instead of growing with the list, so the window keeps one
+			# shape; the list scrolls inside it. Vanilla's layout within it is kept: 45 clear at
+			# the top for the header, 65 clear at the bottom for the confirm button.
+			size = { width = 354 height = 685 }
 
-			background = {	# ENIGMATIC: the engine drops the scrollbar of a container with no background
-				name = "background"
-				spriteType = "GFX_invisible"
-			}
+			containerWindowType = {	# ENIGMATIC: added; the scrolling part
+				name = "enigmatic_trait_scroll"
+				position = { x = 0 y = 45 }
+				size = { width = 314 height = 575 }	# five 115-high entries; the bar sits right of it
+				verticalScrollbar = "right_vertical_slider"
+				clipping = yes
 
-			gridBoxType = {
-				name = "trait_selection_gridbox"
-				slotSize = { width = 330 height = 115 }	# ENIGMATIC: was 100% (of the container, now fixed)
-				padding = { right = 24 bottom = 65 }
-				format = UPPER_LEFT
-				max_slots_horizontal = 1
-				# ENIGMATIC: resizeparent = yes removed, so the container keeps its fixed size
+				background = {	# the engine drops the scrollbar of a container with no background
+					name = "background"
+					spriteType = "GFX_invisible"
+				}
+
+				gridBoxType = {
+					name = "trait_selection_gridbox"
+					slotSize = { width = 312 height = 115 }	# ENIGMATIC: was 100%
+					format = UPPER_LEFT
+					max_slots_horizontal = 1
+					# ENIGMATIC: vanilla's padding and resizeparent removed
+				}
 			}
 		}
 
@@ -115,13 +121,13 @@ guiTypes = {
 		}
 	}
 
-	@right_icon_position_x = 290
+	@right_icon_position_x = 272	# ENIGMATIC: was 290; entries are 18 narrower
 	@right_icon_position_y = 55
 
 	containerWindowType = { # entry of "trait_selection_gridbox"
 		name = "trait_selection_entry"
-		position = { x = 0 y = 45 }
-		size = { width = 330 height = 115 }
+		position = { x = 0 y = 0 }	# ENIGMATIC: was y = 45, which is now the scroll area's offset
+		size = { width = 312 height = 115 }	# ENIGMATIC: was 330, to leave room for the scrollbar
 
 		iconType = {
 			name = "trait_rarity"
@@ -134,7 +140,7 @@ guiTypes = {
 			name = "assign_trait_button"
 			spriteType = "GFX_tiling_button_standard"
 			position = { x = 0 y = 0 }
-			size = { x = 322 y = 110 }
+			size = { x = 304 y = 110 }	# ENIGMATIC: was 322
 			oversound = "no_sound"
 			clicksound = "select_click"
 		}
@@ -147,7 +153,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "new_trait_container"
 			position = { x = 0 y = 0 }
-			size = { width = 322 height = 111 }
+			size = { width = 304 height = 111 }	# ENIGMATIC: was 322
 
 			iconType = {
 				name = "trait_new_icon"
@@ -161,7 +167,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "upgrade_trait_container"
 			position = { x = 0 y = 0 }
-			size = { width = 322 height = 111 }
+			size = { width = 304 height = 111 }	# ENIGMATIC: was 322
 
 			iconType = {
 				name = "trait_upgrade_icon"
@@ -175,7 +181,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "selected_overlay"
 			position = { x = 0 y = 0 }
-			size = { width = 322 height = 111 }
+			size = { width = 304 height = 111 }	# ENIGMATIC: was 322
 
 			background = {
 				name = "selected_bg"
@@ -189,7 +195,7 @@ guiTypes = {
 			font = "malgun_goth_24"
 			text = "TRAIT_NAME"
 			position = { x = 70 y = 25 }
-			maxWidth = 200
+			maxWidth = 182	# ENIGMATIC: was 200
 			maxHeight = 20
 			fixedSize = yes
 			format = left
@@ -202,7 +208,7 @@ guiTypes = {
 			font = "cg_16b"
 			text = "TRAIT_DESC"
 			position = { x = 70 y = 50 }
-			maxWidth = 190
+			maxWidth = 172	# ENIGMATIC: was 190
 			maxHeight = 60
 			fixedSize = yes
 			format = left
