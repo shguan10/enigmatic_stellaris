@@ -14,11 +14,22 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_commander_traits.py` | `common/traits/zz_enigmatic_commander_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 
+`common/buildings/enigmatic_nanite_automation.txt` holds a hand copy of vanilla
+`building_automation_city_2` (4.0.23) with one `upgrades` block added; recopy it after an update.
+
 `common/technology/00_fallen_empire_tech.txt` is a hand-edited copy of the 2025 vanilla file
 and has no script, so it is out of date with vanilla. For example, current vanilla
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
 
 ## Changelog
+
+### 2026-12-05
+
+- **Nanotech automation now builds on vanilla's:** the mod's own tiers 1 and 2 are gone (they
+  duplicated vanilla and never worked). Vanilla's urban Automation tier 2 upgrades into the
+  Nanotech Automation Building (tier 3), which sits in the same urban automation slot. **AI too.**
+- Leader-trait options on level-up: +5 → **+3**, since +5 overflowed the screen.
+- **Military academies are capped at one per planet** (still no empire-wide limit). **AI too.**
 
 ### 2026-12-04
 

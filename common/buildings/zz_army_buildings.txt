@@ -1,8 +1,10 @@
 # Vanilla building_military_academy (common/buildings/09_army_buildings.txt) with
-# empire_limit = 1 removed: any planet whose capital building is tier 3+ can have one.
+# empire_limit = 1 replaced by planet_limit = 1: one per planet, on any planet whose
+# capital building is tier 3+.
 
 building_military_academy = {
 	base_buildtime = @b2_time
+	planet_limit = 1
 	can_be_ruined = no
 	category = army
 

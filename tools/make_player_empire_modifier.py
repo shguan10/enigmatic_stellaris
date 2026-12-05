@@ -22,7 +22,7 @@ VANILLA_BLOCK = "# Only applied to human-controlled empires\nplayer_empire = {\n
 MOD_BLOCK = (
     "# Only applied to human-controlled empires\n"
     "player_empire = {\t# ENIGMATIC: filled in; empty in vanilla\n"
-    "\tleader_trait_selection_options_add = 5\t# level-up choices; +20 does not fit on screen\n"
+    "\tleader_trait_selection_options_add = 3\t# level-up choices; +5 does not fit on screen\n"
     "\tnum_tech_alternatives_add = 100\t\t\t# every researchable tech as a research option\n"
     "}\n"
 )
