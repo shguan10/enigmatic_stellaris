@@ -32,7 +32,7 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   duplicated vanilla and never worked). Vanilla's urban Automation tier 2 upgrades into the
   Nanotech Automation Building (tier 3), which sits in the same urban automation slot. **AI too.**
 - **Scrollable leader-trait selection:** the level-up screen holds five options and scrolls for
-  the rest, instead of growing past the bottom of the screen. Options stay at +5.
+  the rest, instead of growing past the bottom of the screen. Options raised +5 → **+10**.
 - **Military academies are capped at one per planet** (still no empire-wide limit). **AI too.**
 
 ### 2026-12-04
