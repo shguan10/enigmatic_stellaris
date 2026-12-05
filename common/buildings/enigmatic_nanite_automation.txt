@@ -73,7 +73,8 @@ building_automation_city_2 = {
 
 zz_building_automation_3 = {
 	base_buildtime = @b3_time
-	district_limit = 1
+	# ENIGMATIC: district_limit = 1 removed. The limit counts every building of the same
+	# upgrade chain, so the tier being upgraded already filled it; vanilla's tier 2 has none.
 	can_build = no
 	category = pop_assembly
 	icon = building_automation_2
@@ -148,7 +149,8 @@ zz_building_automation_3 = {
 
 zz_building_automation_4 = {
 	base_buildtime = @b4_time
-	district_limit = 1
+	# ENIGMATIC: district_limit = 1 removed. The limit counts every building of the same
+	# upgrade chain, so the tier being upgraded already filled it; vanilla's tier 2 has none.
 	can_build = no
 	category = pop_assembly
 	icon = building_automation_2
