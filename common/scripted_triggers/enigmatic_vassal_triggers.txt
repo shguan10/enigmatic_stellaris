@@ -10,11 +10,11 @@ enigmatic_machine_species = {
 	}
 }
 
-# Scope: species. The species founded an individualist machine empire, or is a subspecies of one
-# that did. The flag is set at game start by enigmatic.5 and passed to modified species by
-# enigmatic.6, so it survives the empire's destruction.
+# Scope: species. The species founded an individualist machine empire, or was made from one that
+# did: trait_enigmatic_latent_individuality, given at game start by enigmatic.5, which species
+# modification can neither add nor remove.
 enigmatic_individualist_machine_species = {
-	has_species_flag = enigmatic_individualist_machine
+	has_trait = trait_enigmatic_latent_individuality
 }
 
 # Scope: country. The empire has researched a tech that makes the machine uprising possible

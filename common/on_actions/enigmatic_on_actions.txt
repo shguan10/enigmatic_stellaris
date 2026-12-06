@@ -1,7 +1,7 @@
 # Merged with vanilla's lists, not a replacement for them.
 on_game_start = {
 	events = {
-		enigmatic.5	# Flag individualist machine species for vassal release
+		enigmatic.5	# Latent Individuality trait for individualist machine species (vassal release)
 	}
 }
 
@@ -22,40 +22,5 @@ on_released_as_vassal = {
 on_leader_spawned = {
 	events = {
 		nanites.2	# New machine leaders get the nanite trait after the nanotech ascension
-	}
-}
-
-# This = country, From = species after modification, FromFrom = original species
-on_modification_complete = {
-	events = {
-		enigmatic.6	# Pass the individualist machine species flag on
-	}
-}
-
-# Sub-species integration into a template, which need not have come from a modification project.
-# Same scopes as on_modification_complete.
-on_subspecies_integration_step = {
-	events = {
-		enigmatic.6	# Pass the individualist machine species flag on
-	}
-}
-
-on_subspecies_integration_complete = {
-	events = {
-		enigmatic.6	# Pass the individualist machine species flag on
-	}
-}
-
-# A template whose pops come only from growth or assembly.
-# This = planet, From = country, FromFrom = pop group
-on_pop_growth = {
-	events = {
-		enigmatic.7	# Flag a new individualist machine template on its first pops
-	}
-}
-
-on_pop_assembly = {
-	events = {
-		enigmatic.7	# Flag a new individualist machine template on its first pops
 	}
 }

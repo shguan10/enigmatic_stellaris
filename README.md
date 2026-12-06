@@ -36,10 +36,11 @@ and has no script, so it is out of date with vanilla. For example, current vanil
     then copies its overlord's ethics, authority and civics a day after release.
 
   Determined Exterminators still cannot release vassals. A Driven Assimilator's vassal always
-  copies it, so it is another Driven Assimilator. The individualist origin is a species flag set
-  at game start and passed on when a flagged species is modified, or has its pops integrated into
-  another template, and to any other template of the family when its first pops are grown or
-  assembled; for a save started earlier, run `event enigmatic.5` once from the console.
+  copies it, so it is another Driven Assimilator. The individualist origin is a new species trait,
+  **Latent Individuality**, given at game start to every individualist machine empire's main
+  species. Species modification can neither add nor remove it, so every template made from such a
+  species keeps it. For a save started earlier, run `event enigmatic.5` once from the console
+  (subspecies that already exist there do not get it).
 
 ### 2026-12-05
 

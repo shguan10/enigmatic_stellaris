@@ -167,9 +167,11 @@ country_event = {
 }
 
 # on_game_start, or from the console for a save started before this existed: event enigmatic.5
-# Flags every individualist machine empire's founder species, with any subspecies of it the empire
-# already owns, so that vassal release (enigmatic_individualist_machine_species) reads a flag
-# instead of searching the galaxy. enigmatic.6 passes the flag on to species modified later.
+# Gives each individualist machine empire's main species trait_enigmatic_latent_individuality, which
+# marks it for vassal release (enigmatic_individualist_machine_species). As with the nanite trait
+# (nanites.0), modify_species makes a new species with the trait and change_dominant_species moves
+# all of the empire's pops and leaders onto it. Templates and subspecies made later inherit the
+# trait; subspecies that already exist in an older save do not get it.
 event = {
 	id = enigmatic.5
 	hide_window = yes
@@ -177,61 +179,18 @@ event = {
 
 	immediate = {
 		every_country = {
-			limit = { is_individual_machine = yes }
-			every_owned_species = {
-				limit = { is_same_species = prev }
-				set_species_flag = enigmatic_individualist_machine
+			limit = {
+				is_individual_machine = yes
+				species = { NOT = { has_trait = trait_enigmatic_latent_individuality } }
 			}
-		}
-	}
-}
-
-# on_modification_complete, on_subspecies_integration_step/_complete: a species modified from, or
-# integrating pops of, a flagged one is flagged too.
-# This = country, From = species after modification, FromFrom = original species
-country_event = {
-	id = enigmatic.6
-	hide_window = yes
-	is_triggered_only = yes
-
-	trigger = {
-		fromfrom = { has_species_flag = enigmatic_individualist_machine }
-	}
-
-	immediate = {
-		from = { set_species_flag = enigmatic_individualist_machine }
-	}
-}
-
-# on_pop_growth, on_pop_assembly: a template that only ever gets pops by growth or assembly (not the
-# default, never modified into or integrated into) is flagged when its first pops appear, if the
-# owner holds a flagged species of the same species family. Fires on every growth and assembly in
-# the galaxy, so the cheap checks come first: non-machine species and already-flagged species stop
-# at the first scope.
-# This = planet, From = country, FromFrom = pop group
-event = {
-	id = enigmatic.7
-	hide_window = yes
-	is_triggered_only = yes
-
-	trigger = {
-		fromfrom = {
-			species = {
-				enigmatic_machine_species = yes
-				NOT = { has_species_flag = enigmatic_individualist_machine }
+			modify_species = {
+				species = species
+				add_trait = trait_enigmatic_latent_individuality
 			}
-		}
-		from = {
-			any_owned_species = {
-				has_species_flag = enigmatic_individualist_machine
-				is_same_species = root.fromfrom
+			change_dominant_species = {
+				species = last_created_species
+				change_all = yes
 			}
-		}
-	}
-
-	immediate = {
-		fromfrom = {
-			species = { set_species_flag = enigmatic_individualist_machine }
 		}
 	}
 }
