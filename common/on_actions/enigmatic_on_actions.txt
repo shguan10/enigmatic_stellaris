@@ -45,3 +45,17 @@ on_subspecies_integration_complete = {
 		enigmatic.6	# Pass the individualist machine species flag on
 	}
 }
+
+# A template whose pops come only from growth or assembly.
+# This = planet, From = country, FromFrom = pop group
+on_pop_growth = {
+	events = {
+		enigmatic.7	# Flag a new individualist machine template on its first pops
+	}
+}
+
+on_pop_assembly = {
+	events = {
+		enigmatic.7	# Flag a new individualist machine template on its first pops
+	}
+}

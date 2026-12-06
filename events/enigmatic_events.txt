@@ -202,3 +202,36 @@ country_event = {
 		from = { set_species_flag = enigmatic_individualist_machine }
 	}
 }
+
+# on_pop_growth, on_pop_assembly: a template that only ever gets pops by growth or assembly (not the
+# default, never modified into or integrated into) is flagged when its first pops appear, if the
+# owner holds a flagged species of the same species family. Fires on every growth and assembly in
+# the galaxy, so the cheap checks come first: non-machine species and already-flagged species stop
+# at the first scope.
+# This = planet, From = country, FromFrom = pop group
+event = {
+	id = enigmatic.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		fromfrom = {
+			species = {
+				enigmatic_machine_species = yes
+				NOT = { has_species_flag = enigmatic_individualist_machine }
+			}
+		}
+		from = {
+			any_owned_species = {
+				has_species_flag = enigmatic_individualist_machine
+				is_same_species = root.fromfrom
+			}
+		}
+	}
+
+	immediate = {
+		fromfrom = {
+			species = { set_species_flag = enigmatic_individualist_machine }
+		}
+	}
+}
