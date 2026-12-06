@@ -1,7 +1,6 @@
 # Scope: country, which must also be the event's root.
 # Gives trait_enigmatic_latent_individuality to every machine species the country owns, and to its
-# robot template. Used by enigmatic.6 (individualist machine empires) and enigmatic.7 (an empire
-# researching a machine-uprising tech).
+# robot template. Used by enigmatic.6 (run by enigmatic.5, .8 and .9) and enigmatic.7.
 #
 # No effect adds a trait to a species in place, so each species is copied with the trait
 # (modify_species, change_scoped_species = no) and the country's pop groups, leaders, own species and
@@ -10,10 +9,7 @@
 # is_same_species would also match its subspecies, which get their own copy.
 enigmatic_give_latent_individuality = {
 	every_owned_species = {
-		limit = {
-			enigmatic_machine_species = yes
-			NOT = { has_trait = trait_enigmatic_latent_individuality }
-		}
+		limit = { enigmatic_lacks_latent_individuality = yes }
 		set_species_flag = enigmatic_latent_old
 		modify_species = {
 			species = this
@@ -51,10 +47,7 @@ enigmatic_give_latent_individuality = {
 	if = {
 		limit = {
 			has_built_species = yes
-			built_species = {
-				enigmatic_machine_species = yes
-				NOT = { has_trait = trait_enigmatic_latent_individuality }
-			}
+			built_species = { enigmatic_lacks_latent_individuality = yes }
 		}
 		built_species = {
 			modify_species = {

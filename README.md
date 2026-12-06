@@ -34,7 +34,9 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
   Latent Individuality is given to every machine and robot species of an individualist machine
   empire at game start, and of any empire when it researches a machine-uprising tech (Synthetic
-  Workers or the third combat computer). Species modification can neither add nor remove it, so
+  Workers or the third combat computer). Such an empire also gives it to machine pops it gains
+  later by taking a planet (conquest, cession, trade) or by raiding; pops that arrive by
+  migration or as refugees are not covered. Species modification can neither add nor remove it, so
   every template made from such a species keeps it, and it stays after the empire is gone. For a
   save started earlier, run `event enigmatic.5` once from the console (subspecies the empire no
   longer has pops of do not get it).

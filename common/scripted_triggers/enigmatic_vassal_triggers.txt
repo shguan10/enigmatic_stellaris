@@ -17,7 +17,8 @@ enigmatic_individualist_machine_species = {
 	has_trait = trait_enigmatic_latent_individuality
 }
 
-# Scope: country. Used by enigmatic.5 for older saves; enigmatic.7 checks last_increased_tech instead.
+# Scope: country. Used through enigmatic_grants_latent_individuality; enigmatic.7 checks
+# last_increased_tech instead.
 # The empire has researched a tech that makes the machine uprising possible
 # (vanilla's gate for it, syndaw.400 in events/synthetic_dawn_events.txt): Synthetic Workers or the
 # third combat computer. Vanilla's other conditions on the uprising are deliberately not checked.
@@ -34,4 +35,19 @@ enigmatic_machine_releaser = {
 		is_machine_empire = yes
 		is_individual_machine = yes
 	}
+}
+
+# Scope: country. An empire whose machine species carry trait_enigmatic_latent_individuality: an
+# individualist machine empire, or one with a machine-uprising tech. Used by enigmatic.5, .8 and .9.
+enigmatic_grants_latent_individuality = {
+	OR = {
+		is_individual_machine = yes
+		enigmatic_has_uprising_tech = yes
+	}
+}
+
+# Scope: species. A machine species still without trait_enigmatic_latent_individuality.
+enigmatic_lacks_latent_individuality = {
+	enigmatic_machine_species = yes
+	NOT = { has_trait = trait_enigmatic_latent_individuality }
 }

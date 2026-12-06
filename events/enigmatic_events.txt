@@ -176,12 +176,7 @@ event = {
 
 	immediate = {
 		every_country = {
-			limit = {
-				OR = {
-					is_individual_machine = yes
-					enigmatic_has_uprising_tech = yes
-				}
-			}
+			limit = { enigmatic_grants_latent_individuality = yes }
 			country_event = { id = enigmatic.6 }
 		}
 	}
@@ -219,5 +214,44 @@ country_event = {
 
 	immediate = {
 		enigmatic_give_latent_individuality = yes
+	}
+}
+
+# on_planet_transfer: an empire that grants Latent Individuality and takes a planet (conquest,
+# cession, trade) gives the trait to the machine species it gains there.
+# This = planet, From = new owner, FromFrom = previous owner
+planet_event = {
+	id = enigmatic.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		from = { enigmatic_grants_latent_individuality = yes }
+		any_owned_pop_group = {
+			species = { enigmatic_lacks_latent_individuality = yes }
+		}
+	}
+
+	immediate = {
+		from = { country_event = { id = enigmatic.6 } }
+	}
+}
+
+# on_pop_group_abducted: the same for machine pops carried off by raiding. By the time this fires
+# the pops are on the raider's planet (vanilla's action.122 finds the source planet empty).
+# This = pop group, From = planet abducted from
+pop_group_event = {
+	id = enigmatic.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		species = { enigmatic_lacks_latent_individuality = yes }
+		exists = owner
+		owner = { enigmatic_grants_latent_individuality = yes }
+	}
+
+	immediate = {
+		owner = { country_event = { id = enigmatic.6 } }
 	}
 }
