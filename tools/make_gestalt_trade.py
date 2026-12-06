@@ -13,15 +13,16 @@ outright, so no key-override question arises). All of it applies to AI empires t
   have; Logistics is the gestalts' copy of Mercantile (same tree, agenda and finish
   bonus). Mercantile's check reads the Federations-DLC swap of its finish bonus, which
   Logistics lacks, so this one reads tr_logistics_finish. The federation's on_create
-  also puts gestalt members on the Trade League policy, which vanilla skipped because
-  gestalts had no trade policy. Joining needs nothing from the federation type.
-- common/policies/00_policies.txt: trade_policy is open to gestalts. Their old
-  logistics_policy set the same trade conversions, and two policies doing that
-  overwrite each other, so its one option (trade stays trade) moves into trade_policy,
-  listed first so a gestalt keeps it until it chooses otherwise, and logistics_policy
-  is switched off. The consumer-goods and unity options, unlocked by Mercantile's
-  Adaptive Economic Policies, are also unlocked by Logistics tradition 3, which holds
-  the same place in its tree.
+  also puts eligible gestalt members on the Logistics Policy's Trade League option, as
+  vanilla does for everyone else's Trade Policy. Joining needs nothing from the
+  federation type.
+- common/policies/00_policies.txt: gestalts keep logistics_policy instead of
+  trade_policy (both set trade conversions, so an empire must have only one). It gains
+  counterparts of three trade_policy options, under vanilla's names: unity, unlocked by
+  Logistics tradition 3 (the place Mercantile's Adaptive Economic Policies holds in its
+  tree); consumer goods, the same plus Rogue Servitor or Obsessional Directive; and
+  Trade League, for Trade League members with one of those two civics. The civic check
+  is the scripted trigger enigmatic_consumer_goods_gestalt.
 
 Each edit is marked ENIGMATIC and asserts the vanilla text it replaces, so a game update
 that changes it stops the script instead of producing a silently wrong copy; rerun it
@@ -69,62 +70,119 @@ FED_CREATE_VANILLA = (
     "\t\t\tlimit = { NOT = { has_ethic = ethic_gestalt_consciousness } }\n"
     "\t\t\tset_policy = {\n"
     "\t\t\t\tpolicy = trade_policy\n"
+    "\t\t\t\toption = trade_policy_trade_league\n"
+    "\t\t\t\tcooldown = no\n"
+    "\t\t\t}\n"
+    "\t\t}\n"
 )
-FED_CREATE_MOD = (
-    "\t\tevery_member = {\t# ENIGMATIC: gestalts too; vanilla limited this to non-gestalts\n"
+FED_CREATE_MOD = FED_CREATE_VANILLA + (
+    "\t\tevery_member = {\t# ENIGMATIC: the gestalts' counterpart, in their Logistics Policy\n"
+    "\t\t\tlimit = { enigmatic_consumer_goods_gestalt = yes }\n"
     "\t\t\tset_policy = {\n"
-    "\t\t\t\tpolicy = trade_policy\n"
+    "\t\t\t\tpolicy = logistics_policy\n"
+    "\t\t\t\toption = logistics_policy_trade_league\n"
+    "\t\t\t\tcooldown = no\n"
+    "\t\t\t}\n"
+    "\t\t}\n"
 )
 
-POLICY_VANILLA = (
-    "\tpotential = {\n"
-    "\t\tNOT = { has_ethic = ethic_gestalt_consciousness }\n"
-    "\t}\n"
-    "\n"
-    "\toption = {\n"
-    "\t\tname = \"trade_policy_default\"\n"
-)
-POLICY_MOD = (
-    "\t# ENIGMATIC: open to gestalts; vanilla excluded the gestalt ethic\n"
-    "\n"
-    "\toption = {\t# ENIGMATIC: vanilla's logistics_policy_gestalt, moved here; first, so it stays a gestalt's default\n"
-    "\t\tname = \"trade_policy_logistics\"\n"
-    "\n"
-    "\t\tpotential = {\n"
-    "\t\t\tis_gestalt = yes\n"
-    "\t\t}\n"
-    "\n"
-    "\t\ton_enabled = {\n"
-    "\t\t\thidden_effect = {\n"
-    "\t\t\t\tset_trade_conversions = {\n"
-    "\t\t\t\t\ttrade = 1\n"
-    "\t\t\t\t}\n"
-    "\t\t\t}\n"
-    "\t\t}\n"
-    "\n"
-    "\t\ton_disabled = {\n"
-    "\t\t\thidden_effect = {\n"
-    "\t\t\t\tset_trade_conversions = { }\n"
-    "\t\t\t}\n"
-    "\t\t}\n"
-    "\n"
-    "\t\tAI_weight = {\n"
-    "\t\t\tfactor = 2\t# above consumer goods (1), so an AI gestalt keeps vanilla's choice outside a Trade League (1000)\n"
-    "\t\t}\n"
-    "\t}\n"
-    "\n"
-    "\toption = {\n"
-    "\t\tname = \"trade_policy_default\"\n"
-)
-ADAPTIVE_VANILLA = "\t\t\thas_tradition = tr_mercantile_adaptive_economic_policies\n"
-ADAPTIVE_MOD = (
-    "\t\t\tOR = {\t# ENIGMATIC: Logistics tradition 3 unlocks it for gestalts\n"
-    "\t\t\t\thas_tradition = tr_mercantile_adaptive_economic_policies\n"
-    "\t\t\t\thas_tradition = tr_logistics_3\n"
-    "\t\t\t}\n"
-)
-LOGISTICS_VANILLA = "\n\tpotential = {\n\t\tis_gestalt = yes\n\t}\n"
-LOGISTICS_MOD = "\n\tpotential = {\t# ENIGMATIC: off; its option moved into trade_policy\n\t\talways = no\n\t}\n"
+# The end of logistics_policy: its one option's AI weight, then the policy's closing brace.
+LOGISTICS_VANILLA = "\t\tAI_weight = {\n\t\t\tfactor = 0\n\t\t}\n\t}\n}\n"
+LOGISTICS_MOD = "\t\tAI_weight = {\n\t\t\tfactor = 0\n\t\t}\n\t}\n" + """
+	# ENIGMATIC: counterparts of trade_policy's unity, consumer-goods and Trade League options,
+	# with the same conversions, flags and AI weights. Logistics tradition 3 stands in for
+	# Mercantile's Adaptive Economic Policies.
+	option = {
+		name = "logistics_policy_unity"
+		potential = {
+			OR = {
+				has_federation = no
+				AND = {
+					has_federation = yes
+					federation = {
+						NOR = {
+							has_federation_perk = trade_federation_passive
+							has_federation_perk = unity_trade_1
+						}
+					}
+				}
+			}
+			has_tradition = tr_logistics_3
+		}
+
+		on_enabled = {
+			set_trade_conversions = {
+				trade = 0.50
+				unity = 0.25
+			}
+		}
+
+		policy_flags = {
+			trade_conversion_unity
+		}
+
+		AI_weight = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = "logistics_policy_consumer_goods"
+		potential = {
+			OR = {
+				has_federation = no
+				AND = {
+					has_federation = yes
+					federation = { NOT = { has_federation_perk = trade_federation_passive } }
+				}
+			}
+			has_tradition = tr_logistics_3
+			enigmatic_consumer_goods_gestalt = yes
+		}
+
+		on_enabled = {
+			set_trade_conversions = {
+				trade = 0.5
+				consumer_goods = 0.25
+			}
+		}
+
+		policy_flags = {
+			trade_conversion_consumer_goods
+		}
+
+		AI_weight = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = "logistics_policy_trade_league"
+		potential = {
+			has_federation = yes
+			federation = { has_federation_perk = trade_federation_passive }
+			enigmatic_consumer_goods_gestalt = yes
+		}
+
+		on_enabled = {
+			set_trade_conversions = {
+				trade = 0.50
+				energy = 0.15
+				consumer_goods = 0.15
+				unity = 0.15
+			}
+		}
+
+		policy_flags = {
+			trade_conversion_trade_league
+		}
+
+		AI_weight = {
+			factor = 1000
+		}
+	}
+}
+"""
 
 
 def edit_section(text, start, end, old, new, count, what):
@@ -168,7 +226,5 @@ regenerate("common/federation_types/00_federation_types.txt", [
     ("\ntrade_federation = {", "\nresearch_federation = {", FED_CREATE_VANILLA, FED_CREATE_MOD, 1),
 ])
 regenerate("common/policies/00_policies.txt", [
-    ("\ntrade_policy = {", "\nlogistics_policy = {", POLICY_VANILLA, POLICY_MOD, 1),
-    ("\ntrade_policy = {", "\nlogistics_policy = {", ADAPTIVE_VANILLA, ADAPTIVE_MOD, 2),
     ("\nlogistics_policy = {", "\ndrone_policy = {", LOGISTICS_VANILLA, LOGISTICS_MOD, 1),
 ])

@@ -2896,32 +2896,8 @@ economic_policy = {
 }
 
 trade_policy = {
-	# ENIGMATIC: open to gestalts; vanilla excluded the gestalt ethic
-
-	option = {	# ENIGMATIC: vanilla's logistics_policy_gestalt, moved here; first, so it stays a gestalt's default
-		name = "trade_policy_logistics"
-
-		potential = {
-			is_gestalt = yes
-		}
-
-		on_enabled = {
-			hidden_effect = {
-				set_trade_conversions = {
-					trade = 1
-				}
-			}
-		}
-
-		on_disabled = {
-			hidden_effect = {
-				set_trade_conversions = { }
-			}
-		}
-
-		AI_weight = {
-			factor = 2	# above consumer goods (1), so an AI gestalt keeps vanilla's choice outside a Trade League (1000)
-		}
+	potential = {
+		NOT = { has_ethic = ethic_gestalt_consciousness }
 	}
 
 	option = {
@@ -2961,10 +2937,7 @@ trade_policy = {
 					federation = { NOT = { has_federation_perk = trade_federation_passive } }
 				}
 			}
-			OR = {	# ENIGMATIC: Logistics tradition 3 unlocks it for gestalts
-				has_tradition = tr_mercantile_adaptive_economic_policies
-				has_tradition = tr_logistics_3
-			}
+			has_tradition = tr_mercantile_adaptive_economic_policies
 			is_worker_coop_empire = no
 		}
 
@@ -3001,10 +2974,7 @@ trade_policy = {
 					}
 				}
 			}
-			OR = {	# ENIGMATIC: Logistics tradition 3 unlocks it for gestalts
-				has_tradition = tr_mercantile_adaptive_economic_policies
-				has_tradition = tr_logistics_3
-			}
+			has_tradition = tr_mercantile_adaptive_economic_policies
 			is_worker_coop_empire = no
 		}
 
@@ -3130,8 +3100,8 @@ trade_policy = {
 }
 
 logistics_policy = {
-	potential = {	# ENIGMATIC: off; its option moved into trade_policy
-		always = no
+	potential = {
+		is_gestalt = yes
 	}
 
 	option = {
@@ -3157,6 +3127,99 @@ logistics_policy = {
 
 		AI_weight = {
 			factor = 0
+		}
+	}
+
+	# ENIGMATIC: counterparts of trade_policy's unity, consumer-goods and Trade League options,
+	# with the same conversions, flags and AI weights. Logistics tradition 3 stands in for
+	# Mercantile's Adaptive Economic Policies.
+	option = {
+		name = "logistics_policy_unity"
+		potential = {
+			OR = {
+				has_federation = no
+				AND = {
+					has_federation = yes
+					federation = {
+						NOR = {
+							has_federation_perk = trade_federation_passive
+							has_federation_perk = unity_trade_1
+						}
+					}
+				}
+			}
+			has_tradition = tr_logistics_3
+		}
+
+		on_enabled = {
+			set_trade_conversions = {
+				trade = 0.50
+				unity = 0.25
+			}
+		}
+
+		policy_flags = {
+			trade_conversion_unity
+		}
+
+		AI_weight = {
+			factor = 0
+		}
+	}
+
+	option = {
+		name = "logistics_policy_consumer_goods"
+		potential = {
+			OR = {
+				has_federation = no
+				AND = {
+					has_federation = yes
+					federation = { NOT = { has_federation_perk = trade_federation_passive } }
+				}
+			}
+			has_tradition = tr_logistics_3
+			enigmatic_consumer_goods_gestalt = yes
+		}
+
+		on_enabled = {
+			set_trade_conversions = {
+				trade = 0.5
+				consumer_goods = 0.25
+			}
+		}
+
+		policy_flags = {
+			trade_conversion_consumer_goods
+		}
+
+		AI_weight = {
+			factor = 1
+		}
+	}
+
+	option = {
+		name = "logistics_policy_trade_league"
+		potential = {
+			has_federation = yes
+			federation = { has_federation_perk = trade_federation_passive }
+			enigmatic_consumer_goods_gestalt = yes
+		}
+
+		on_enabled = {
+			set_trade_conversions = {
+				trade = 0.50
+				energy = 0.15
+				consumer_goods = 0.15
+				unity = 0.15
+			}
+		}
+
+		policy_flags = {
+			trade_conversion_trade_league
+		}
+
+		AI_weight = {
+			factor = 1000
 		}
 	}
 }

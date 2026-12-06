@@ -32,10 +32,11 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   - Finishing the Logistics traditions (the gestalts' copy of Mercantile) meets the Trade
     League's founding requirement, which is otherwise a megacorp, Merchant Guilds or the
     finished Mercantile traditions.
-  - Gestalts choose a Trade Policy in the government tab. Their Logistics Policy (trade stays
-    trade) is now an option of it, and stays a gestalt's default. Logistics tradition 3 unlocks
-    the consumer goods and unity options, as Mercantile's Adaptive Economic Policies does, and a
-    gestalt in a Trade League can take the Trade League option.
+  - Gestalts' Logistics Policy gains vanilla's Trade Policy conversions: Marketplace of Ideas
+    (unity) after Logistics tradition 3, as Mercantile's Adaptive Economic Policies unlocks it;
+    Consumer Benefits, likewise but only for Rogue Servitors and Obsessional Directive; and
+    Trade League, for those two civics inside a Trade League (founding one sets it, as vanilla
+    does for everyone else).
 
 ### 2026-12-05
 
