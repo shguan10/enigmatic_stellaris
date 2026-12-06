@@ -28,14 +28,17 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
 - **Stricter machine-species vassal release** (replaces "every empire may release machine and
   mechanical species" from 2026-12-03). **AI too.** A machine or robot species may be released:
-  - by anyone, if it founded an individualist machine empire that still exists;
-  - by an empire that could still suffer the machine uprising (Synthetic Workers or the third
-    combat computer researched; no full AI rights, robots not outlawed, no uprising yet);
-  - otherwise only by a machine intelligence, and the vassal then copies its overlord's ethics,
-    authority and civics a day after release.
+  - by anyone, if it founded an individualist machine empire (or is a subspecies of one that did),
+    even after that empire is gone;
+  - by an empire that has researched a machine-uprising tech (Synthetic Workers or the third
+    combat computer);
+  - otherwise only by a machine intelligence or an individualist machine empire, and the vassal
+    then copies its overlord's ethics, authority and civics a day after release.
 
   Determined Exterminators still cannot release vassals. A Driven Assimilator's vassal always
-  copies it, so it is another Driven Assimilator.
+  copies it, so it is another Driven Assimilator. The individualist origin is a species flag set
+  at game start and passed on when a flagged species is modified; for a save started earlier, run
+  `event enigmatic.5` once from the console.
 
 ### 2026-12-05
 

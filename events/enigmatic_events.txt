@@ -1,10 +1,10 @@
 namespace = enigmatic
 
 # on_released_as_vassal
-# A machine species released by a machine intelligence must match its overlord's ethics and civics,
-# unless the species founded an individualist machine empire (can_release_vassal_from_species lets
-# that one go to anybody, as it is). A Driven Assimilator's vassal always matches, so it is another
-# Driven Assimilator. enigmatic.3 makes the copy.
+# A machine species released by a machine intelligence or an individualist machine empire must
+# match its overlord's ethics and civics, unless the species founded an individualist machine empire
+# (can_release_vassal_from_species lets that one go to anybody, as it is). A Driven Assimilator's
+# vassal always matches, so it is another Driven Assimilator. enigmatic.3 makes the copy.
 # This = released vassal, From = overlord
 country_event = {
 	id = enigmatic.2
@@ -15,7 +15,7 @@ country_event = {
 		if = {
 			limit = {
 				founder_species = { enigmatic_machine_species = yes }
-				from = { is_machine_empire = yes }
+				from = { enigmatic_machine_releaser = yes }
 				OR = {
 					from = { has_valid_civic = civic_machine_assimilator }
 					founder_species = { enigmatic_individualist_machine_species = no }
@@ -163,5 +163,41 @@ country_event = {
 				}
 			}
 		}
+	}
+}
+
+# on_game_start, or from the console for a save started before this existed: event enigmatic.5
+# Flags every individualist machine empire's founder species, with any subspecies of it the empire
+# already owns, so that vassal release (enigmatic_individualist_machine_species) reads a flag
+# instead of searching the galaxy. enigmatic.6 passes the flag on to species modified later.
+event = {
+	id = enigmatic.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_country = {
+			limit = { is_individual_machine = yes }
+			every_owned_species = {
+				limit = { is_same_species = prev }
+				set_species_flag = enigmatic_individualist_machine
+			}
+		}
+	}
+}
+
+# on_modification_complete: a species modified from a flagged one is flagged too.
+# This = country, From = species after modification, FromFrom = original species
+country_event = {
+	id = enigmatic.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		fromfrom = { has_species_flag = enigmatic_individualist_machine }
+	}
+
+	immediate = {
+		from = { set_species_flag = enigmatic_individualist_machine }
 	}
 }

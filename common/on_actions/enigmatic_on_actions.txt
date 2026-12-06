@@ -1,4 +1,10 @@
 # Merged with vanilla's lists, not a replacement for them.
+on_game_start = {
+	events = {
+		enigmatic.5	# Flag individualist machine species for vassal release
+	}
+}
+
 on_game_start_country = {
 	events = {
 		enigmatic.4	# Human Technocracy: starting scientists get Computing expertise
@@ -7,7 +13,7 @@ on_game_start_country = {
 
 on_released_as_vassal = {
 	events = {
-		enigmatic.2	# Schedule the hybrid-gestalt repair, enigmatic.3
+		enigmatic.2	# Schedule enigmatic.3: copy the overlord (machine species) or repair a hybrid gestalt
 	}
 }
 
@@ -16,5 +22,12 @@ on_released_as_vassal = {
 on_leader_spawned = {
 	events = {
 		nanites.2	# New machine leaders get the nanite trait after the nanotech ascension
+	}
+}
+
+# This = country, From = species after modification, FromFrom = original species
+on_modification_complete = {
+	events = {
+		enigmatic.6	# Pass the individualist machine species flag on
 	}
 }

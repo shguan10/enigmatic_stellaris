@@ -3,9 +3,10 @@
 #  - machine intelligences may release any species except hive minds;
 #  - Driven Assimilators may release machine species (machine-unit or mechanical) only;
 #  - a machine species may be released if it founded an individualist machine empire, if the
-#    releasing empire could suffer the machine uprising, or by a machine intelligence; in the last
-#    case (and always for Driven Assimilators) enigmatic.2 makes the vassal copy the overlord's
-#    ethics, authority and civics (scripted triggers in enigmatic_vassal_triggers.txt).
+#    releasing empire has a machine-uprising tech, or by a machine intelligence or individualist
+#    machine empire; in the last case (and always for Driven Assimilators) enigmatic.2 makes the
+#    vassal copy the overlord's ethics, authority and civics (scripted triggers in
+#    enigmatic_vassal_triggers.txt).
 #  Genocidal empires stay blocked by can_release_vassal, except Driven Assimilators, whose
 #  vassals become Driven Assimilators by that copy.
 can_release_vassal = {
@@ -40,8 +41,8 @@ can_release_vassal_from_species = {
 				enigmatic_machine_species = yes
 				NOR = {
 					enigmatic_individualist_machine_species = yes
-					prev.this = { enigmatic_machine_uprising_possible = yes }
-					prev.this = { is_machine_empire = yes }
+					prev.this = { enigmatic_has_uprising_tech = yes }
+					prev.this = { enigmatic_machine_releaser = yes }
 				}
 			}
 			AND = {	# ENIGMATIC: Driven Assimilators may release machine species only

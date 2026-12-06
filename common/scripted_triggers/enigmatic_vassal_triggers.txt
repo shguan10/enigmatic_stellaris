@@ -10,30 +10,27 @@ enigmatic_machine_species = {
 	}
 }
 
-# Scope: species. The species (or a subspecies of it) founded an individualist machine empire that
-# still exists. A destroyed one no longer counts: no country scope reaches it.
+# Scope: species. The species founded an individualist machine empire, or is a subspecies of one
+# that did. The flag is set at game start by enigmatic.5 and passed to modified species by
+# enigmatic.6, so it survives the empire's destruction.
 enigmatic_individualist_machine_species = {
-	any_country = {
-		is_individual_machine = yes
-		founder_species = { is_same_species = prevprev }
+	has_species_flag = enigmatic_individualist_machine
+}
+
+# Scope: country. The empire has researched a tech that makes the machine uprising possible
+# (vanilla's gate for it, syndaw.400 in events/synthetic_dawn_events.txt): Synthetic Workers or the
+# third combat computer. Vanilla's other conditions on the uprising are deliberately not checked.
+enigmatic_has_uprising_tech = {
+	OR = {
+		has_technology = tech_synthetic_workers
+		has_technology = tech_combat_computers_3
 	}
 }
 
-# Scope: country. The empire is exposed to the machine uprising: vanilla's own gate for it (syndaw.400
-# and syndaw.401, events/synthetic_dawn_events.txt) without the random roll and the robot-population
-# threshold. The techs are Synthetic Workers or the third combat computer.
-enigmatic_machine_uprising_possible = {
-	host_has_dlc = "Synthetic Dawn Story Pack"
-	NOR = {
-		has_ethic = ethic_gestalt_consciousness
-		has_country_flag = synthetic_empire
-		is_individual_machine = yes
-		has_policy_flag = ai_full_rights
-		has_country_flag = situation_machine_uprising_started
-		has_policy_flag = robots_outlawed
-	}
+# Scope: country. A machine intelligence or an individualist machine empire.
+enigmatic_machine_releaser = {
 	OR = {
-		has_technology = tech_combat_computers_3
-		has_technology = tech_synthetic_workers
+		is_machine_empire = yes
+		is_individual_machine = yes
 	}
 }
