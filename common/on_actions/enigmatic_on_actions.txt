@@ -31,3 +31,17 @@ on_modification_complete = {
 		enigmatic.6	# Pass the individualist machine species flag on
 	}
 }
+
+# Sub-species integration into a template, which need not have come from a modification project.
+# Same scopes as on_modification_complete.
+on_subspecies_integration_step = {
+	events = {
+		enigmatic.6	# Pass the individualist machine species flag on
+	}
+}
+
+on_subspecies_integration_complete = {
+	events = {
+		enigmatic.6	# Pass the individualist machine species flag on
+	}
+}

@@ -186,7 +186,8 @@ event = {
 	}
 }
 
-# on_modification_complete: a species modified from a flagged one is flagged too.
+# on_modification_complete, on_subspecies_integration_step/_complete: a species modified from, or
+# integrating pops of, a flagged one is flagged too.
 # This = country, From = species after modification, FromFrom = original species
 country_event = {
 	id = enigmatic.6

@@ -37,8 +37,8 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
   Determined Exterminators still cannot release vassals. A Driven Assimilator's vassal always
   copies it, so it is another Driven Assimilator. The individualist origin is a species flag set
-  at game start and passed on when a flagged species is modified; for a save started earlier, run
-  `event enigmatic.5` once from the console.
+  at game start and passed on when a flagged species is modified, or has its pops integrated into
+  another template; for a save started earlier, run `event enigmatic.5` once from the console.
 
 ### 2026-12-05
 
