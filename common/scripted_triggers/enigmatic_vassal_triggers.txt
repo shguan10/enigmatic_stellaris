@@ -1,0 +1,39 @@
+# Machine-species vassal release. Used by can_release_vassal_from_species
+# (common/game_rules/zz_enigmatic_rules.txt) and by enigmatic.2 (events/enigmatic_events.txt).
+
+# Scope: species. A machine species: machine units (machine empires, individualist machines) or
+# mechanical (robots).
+enigmatic_machine_species = {
+	OR = {
+		has_trait = trait_machine_unit
+		has_trait = trait_mechanical
+	}
+}
+
+# Scope: species. The species (or a subspecies of it) founded an individualist machine empire that
+# still exists. A destroyed one no longer counts: no country scope reaches it.
+enigmatic_individualist_machine_species = {
+	any_country = {
+		is_individual_machine = yes
+		founder_species = { is_same_species = prevprev }
+	}
+}
+
+# Scope: country. The empire is exposed to the machine uprising: vanilla's own gate for it (syndaw.400
+# and syndaw.401, events/synthetic_dawn_events.txt) without the random roll and the robot-population
+# threshold. The techs are Synthetic Workers or the third combat computer.
+enigmatic_machine_uprising_possible = {
+	host_has_dlc = "Synthetic Dawn Story Pack"
+	NOR = {
+		has_ethic = ethic_gestalt_consciousness
+		has_country_flag = synthetic_empire
+		is_individual_machine = yes
+		has_policy_flag = ai_full_rights
+		has_country_flag = situation_machine_uprising_started
+		has_policy_flag = robots_outlawed
+	}
+	OR = {
+		has_technology = tech_combat_computers_3
+		has_technology = tech_synthetic_workers
+	}
+}

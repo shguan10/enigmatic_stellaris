@@ -24,6 +24,19 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
 ## Changelog
 
+### 2026-12-06
+
+- **Stricter machine-species vassal release** (replaces "every empire may release machine and
+  mechanical species" from 2026-12-03). **AI too.** A machine or robot species may be released:
+  - by anyone, if it founded an individualist machine empire that still exists;
+  - by an empire that could still suffer the machine uprising (Synthetic Workers or the third
+    combat computer researched; no full AI rights, robots not outlawed, no uprising yet);
+  - otherwise only by a machine intelligence, and the vassal then copies its overlord's ethics,
+    authority and civics a day after release.
+
+  Determined Exterminators still cannot release vassals. A Driven Assimilator's vassal always
+  copies it, so it is another Driven Assimilator.
+
 ### 2026-12-05
 
 - **Technocracy's starting scientist has Computing expertise** instead of a random one

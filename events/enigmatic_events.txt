@@ -1,13 +1,28 @@
 namespace = enigmatic
 
 # on_released_as_vassal
-# This = released vassal
+# A machine species released by a machine intelligence must match its overlord's ethics and civics,
+# unless the species founded an individualist machine empire (can_release_vassal_from_species lets
+# that one go to anybody, as it is). A Driven Assimilator's vassal always matches, so it is another
+# Driven Assimilator. enigmatic.3 makes the copy.
+# This = released vassal, From = overlord
 country_event = {
 	id = enigmatic.2
 	hide_window = yes
 	is_triggered_only = yes
 
 	immediate = {
+		if = {
+			limit = {
+				founder_species = { enigmatic_machine_species = yes }
+				from = { is_machine_empire = yes }
+				OR = {
+					from = { has_valid_civic = civic_machine_assimilator }
+					founder_species = { enigmatic_individualist_machine_species = no }
+				}
+			}
+			set_country_flag = enigmatic_copy_overlord
+		}
 		country_event = { id = enigmatic.3 days = 1 }
 	}
 }
@@ -40,13 +55,28 @@ country_event = {
 
 	trigger = {
 		is_country_type = default
-		has_ethic = ethic_gestalt_consciousness
-		is_machine_empire = no
-		is_hive_empire = no
+		OR = {
+			AND = {	# flagged by enigmatic.2: copy the overlord instead
+				has_country_flag = enigmatic_copy_overlord
+				is_subject = yes
+			}
+			AND = {
+				has_ethic = ethic_gestalt_consciousness
+				is_machine_empire = no
+				is_hive_empire = no
+			}
+		}
 	}
 
 	immediate = {
 		if = {
+			limit = { has_country_flag = enigmatic_copy_overlord }
+			remove_country_flag = enigmatic_copy_overlord
+			# Civics come along too: vanilla's impose_ideology_effect strips civic_galactic_sovereign,
+			# which only the copied-from empire can hold, straight after this effect.
+			copy_ethos_and_authority = overlord
+		}
+		else_if = {
 			limit = { has_trait = trait_hive_mind }
 			change_government = {
 				authority = auth_hive_mind
