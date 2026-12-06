@@ -1,13 +1,28 @@
 namespace = enigmatic
 
 # on_released_as_vassal
-# This = released vassal
+# A machine species released by a machine intelligence or an individualist machine empire must
+# match its overlord's ethics and civics, unless the species founded an individualist machine empire
+# (can_release_vassal_from_species lets that one go to anybody, as it is). A Driven Assimilator's
+# vassal always matches, so it is another Driven Assimilator. enigmatic.3 makes the copy.
+# This = released vassal, From = overlord
 country_event = {
 	id = enigmatic.2
 	hide_window = yes
 	is_triggered_only = yes
 
 	immediate = {
+		if = {
+			limit = {
+				founder_species = { enigmatic_machine_species = yes }
+				from = { enigmatic_machine_releaser = yes }
+				OR = {
+					from = { has_valid_civic = civic_machine_assimilator }
+					founder_species = { enigmatic_individualist_machine_species = no }
+				}
+			}
+			set_country_flag = enigmatic_copy_overlord
+		}
 		country_event = { id = enigmatic.3 days = 1 }
 	}
 }
@@ -40,13 +55,28 @@ country_event = {
 
 	trigger = {
 		is_country_type = default
-		has_ethic = ethic_gestalt_consciousness
-		is_machine_empire = no
-		is_hive_empire = no
+		OR = {
+			AND = {	# flagged by enigmatic.2: copy the overlord instead
+				has_country_flag = enigmatic_copy_overlord
+				is_subject = yes
+			}
+			AND = {
+				has_ethic = ethic_gestalt_consciousness
+				is_machine_empire = no
+				is_hive_empire = no
+			}
+		}
 	}
 
 	immediate = {
 		if = {
+			limit = { has_country_flag = enigmatic_copy_overlord }
+			remove_country_flag = enigmatic_copy_overlord
+			# Civics come along too: vanilla's impose_ideology_effect strips civic_galactic_sovereign,
+			# which only the copied-from empire can hold, straight after this effect.
+			copy_ethos_and_authority = overlord
+		}
+		else_if = {
 			limit = { has_trait = trait_hive_mind }
 			change_government = {
 				authority = auth_hive_mind
@@ -133,5 +163,114 @@ country_event = {
 				}
 			}
 		}
+	}
+}
+
+# on_game_start, or from the console for a save started before this existed: event enigmatic.5
+# Every empire that should already carry trait_enigmatic_latent_individuality gets it: individualist
+# machine empires, and (in an older save) empires that already have a machine-uprising tech.
+event = {
+	id = enigmatic.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_country = {
+			limit = { enigmatic_grants_latent_individuality = yes }
+			country_event = { id = enigmatic.6 }
+		}
+	}
+}
+
+# Gives the country's machine species trait_enigmatic_latent_individuality (enigmatic_vassal_effects.txt),
+# which marks them for vassal release (enigmatic_individualist_machine_species). Templates and
+# subspecies made from them later inherit it; subspecies that already exist and have no pops in
+# the country do not.
+# This = country
+country_event = {
+	id = enigmatic.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		enigmatic_give_latent_individuality = yes
+	}
+}
+
+# on_tech_increased: researching a machine-uprising tech gives the empire's machine species, robots
+# included, trait_enigmatic_latent_individuality.
+# This = country
+country_event = {
+	id = enigmatic.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			last_increased_tech = tech_synthetic_workers
+			last_increased_tech = tech_combat_computers_3
+		}
+	}
+
+	immediate = {
+		enigmatic_give_latent_individuality = yes
+	}
+}
+
+# on_planet_transfer: an empire that grants Latent Individuality and takes a planet (conquest,
+# cession, trade) gives the trait to the machine species it gains there.
+# This = planet, From = new owner, FromFrom = previous owner
+planet_event = {
+	id = enigmatic.8
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		from = { enigmatic_grants_latent_individuality = yes }
+		any_owned_pop_group = {
+			species = { enigmatic_lacks_latent_individuality = yes }
+		}
+	}
+
+	immediate = {
+		from = { country_event = { id = enigmatic.6 } }
+	}
+}
+
+# on_pop_group_abducted: the same for machine pops carried off by raiding. By the time this fires
+# the pops are on the raider's planet (vanilla's action.122 finds the source planet empty).
+# This = pop group, From = planet abducted from
+pop_group_event = {
+	id = enigmatic.9
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		species = { enigmatic_lacks_latent_individuality = yes }
+		exists = owner
+		owner = { enigmatic_grants_latent_individuality = yes }
+	}
+
+	immediate = {
+		owner = { country_event = { id = enigmatic.6 } }
+	}
+}
+
+# on_slave_sold_on_market: the same for machine pops bought on the slave market. Vanilla leaves
+# open whether the pops already belong to the buyer when this fires, so the buyer's conversion
+# runs a day later.
+# This = pop group, From = buyer, FromFrom = seller
+pop_group_event = {
+	id = enigmatic.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		species = { enigmatic_lacks_latent_individuality = yes }
+		from = { enigmatic_grants_latent_individuality = yes }
+	}
+
+	immediate = {
+		from = { country_event = { id = enigmatic.6 days = 1 } }
 	}
 }

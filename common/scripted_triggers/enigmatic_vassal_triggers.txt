@@ -1,0 +1,53 @@
+# Machine-species vassal release. Used by can_release_vassal_from_species
+# (common/game_rules/zz_enigmatic_rules.txt) and by enigmatic.2 (events/enigmatic_events.txt).
+
+# Scope: species. A machine species: machine units (machine empires, individualist machines) or
+# mechanical (robots).
+enigmatic_machine_species = {
+	OR = {
+		has_trait = trait_machine_unit
+		has_trait = trait_mechanical
+	}
+}
+
+# Scope: species. trait_enigmatic_latent_individuality: the species founded an individualist machine
+# empire, or its empire researched a machine-uprising tech, or it was made from such a species
+# (species modification can neither add nor remove the trait).
+enigmatic_individualist_machine_species = {
+	has_trait = trait_enigmatic_latent_individuality
+}
+
+# Scope: country. Used through enigmatic_grants_latent_individuality; enigmatic.7 checks
+# last_increased_tech instead.
+# The empire has researched a tech that makes the machine uprising possible
+# (vanilla's gate for it, syndaw.400 in events/synthetic_dawn_events.txt): Synthetic Workers or the
+# third combat computer. Vanilla's other conditions on the uprising are deliberately not checked.
+enigmatic_has_uprising_tech = {
+	OR = {
+		has_technology = tech_synthetic_workers
+		has_technology = tech_combat_computers_3
+	}
+}
+
+# Scope: country. A machine intelligence or an individualist machine empire.
+enigmatic_machine_releaser = {
+	OR = {
+		is_machine_empire = yes
+		is_individual_machine = yes
+	}
+}
+
+# Scope: country. An empire whose machine species carry trait_enigmatic_latent_individuality: an
+# individualist machine empire, or one with a machine-uprising tech. Used by enigmatic.5, .8, .9, .10.
+enigmatic_grants_latent_individuality = {
+	OR = {
+		is_individual_machine = yes
+		enigmatic_has_uprising_tech = yes
+	}
+}
+
+# Scope: species. A machine species still without trait_enigmatic_latent_individuality.
+enigmatic_lacks_latent_individuality = {
+	enigmatic_machine_species = yes
+	NOT = { has_trait = trait_enigmatic_latent_individuality }
+}
