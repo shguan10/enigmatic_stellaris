@@ -34,9 +34,10 @@ and has no script, so it is out of date with vanilla. For example, current vanil
     finished Mercantile traditions.
   - Gestalts' Logistics Policy gains vanilla's Trade Policy conversions: Marketplace of Ideas
     (unity) after Logistics tradition 3, as Mercantile's Adaptive Economic Policies unlocks it;
-    Consumer Benefits, likewise but only for Rogue Servitors and Obsessional Directive; and
-    Trade League, for those two civics inside a Trade League (founding one sets it, as vanilla
-    does for everyone else).
+    Consumer Benefits, likewise but only for gestalts that use consumer goods (Rogue Servitors,
+    Obsessional Directive, or any gestalt with consumer-goods upkeep); and Trade League, for
+    those gestalts inside a Trade League (founding one sets it, as vanilla does for everyone
+    else).
 
 ### 2026-12-05
 

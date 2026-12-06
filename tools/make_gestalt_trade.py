@@ -20,9 +20,10 @@ outright, so no key-override question arises). All of it applies to AI empires t
   trade_policy (both set trade conversions, so an empire must have only one). It gains
   counterparts of three trade_policy options, under vanilla's names: unity, unlocked by
   Logistics tradition 3 (the place Mercantile's Adaptive Economic Policies holds in its
-  tree); consumer goods, the same plus Rogue Servitor or Obsessional Directive; and
-  Trade League, for Trade League members with one of those two civics. The civic check
-  is the scripted trigger enigmatic_consumer_goods_gestalt.
+  tree); consumer goods, the same but only for gestalts that use consumer goods; and
+  Trade League, for such gestalts in a Trade League. "Uses consumer goods" is the
+  scripted trigger enigmatic_consumer_goods_gestalt: Rogue Servitor, or vanilla's
+  country_uses_consumer_goods (Obsessional Directive, or consumer-goods expenses).
 
 Each edit is marked ENIGMATIC and asserts the vanilla text it replaces, so a game update
 that changes it stops the script instead of producing a silently wrong copy; rerun it
