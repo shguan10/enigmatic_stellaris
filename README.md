@@ -14,6 +14,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
+| `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt` |
 
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
@@ -26,6 +27,18 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
 ### 2026-12-06
 
+- **Gestalts can trade.** **AI too.**
+  - Commercial pacts no longer exclude gestalt consciousnesses.
+  - Finishing the Logistics traditions (the gestalts' copy of Mercantile) meets the Trade
+    League's founding requirement, which is otherwise a megacorp, Merchant Guilds or the
+    finished Mercantile traditions.
+  - Gestalts' Logistics Policy gains vanilla's Trade Policy conversions: Marketplace of Ideas
+    (unity) after Logistics tradition 3, as Mercantile's Adaptive Economic Policies unlocks it;
+    Consumer Benefits, likewise but only for gestalts that use consumer goods (Rogue Servitors,
+    Obsessional Directive, or any gestalt with consumer-goods upkeep); and Trade League, for
+    those gestalts inside a Trade League (founding one sets it, as vanilla does for everyone
+    else).
+
 - **Stricter machine-species vassal release** (replaces "every empire may release machine and
   mechanical species" from 2026-12-03). **AI too.** A machine or robot species may be released:
   - by anyone, if it has the new species trait **Latent Individuality**;
@@ -37,10 +50,9 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   Workers or the third combat computer). Such an empire also gives it to machine pops it gains
   later by taking a planet (conquest, cession, trade), by raiding, or on the slave market; pops
   that arrive by migration or as refugees are not covered. Species modification can neither add
-  nor remove it, so
-  every template made from such a species keeps it, and it stays after the empire is gone. For a
-  save started earlier, run `event enigmatic.5` once from the console (subspecies the empire no
-  longer has pops of do not get it).
+  nor remove it, so every template made from such a species keeps it, and it stays after the
+  empire is gone. For a save started earlier, run `event enigmatic.5` once from the console
+  (subspecies the empire no longer has pops of do not get it).
 
   Determined Exterminators still cannot release vassals. A Driven Assimilator's vassal always
   copies it, so it is another Driven Assimilator.
