@@ -255,3 +255,22 @@ pop_group_event = {
 		owner = { country_event = { id = enigmatic.6 } }
 	}
 }
+
+# on_slave_sold_on_market: the same for machine pops bought on the slave market. Vanilla leaves
+# open whether the pops already belong to the buyer when this fires, so the buyer's conversion
+# runs a day later.
+# This = pop group, From = buyer, FromFrom = seller
+pop_group_event = {
+	id = enigmatic.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		species = { enigmatic_lacks_latent_individuality = yes }
+		from = { enigmatic_grants_latent_individuality = yes }
+	}
+
+	immediate = {
+		from = { country_event = { id = enigmatic.6 days = 1 } }
+	}
+}

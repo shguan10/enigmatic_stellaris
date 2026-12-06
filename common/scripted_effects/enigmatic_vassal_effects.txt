@@ -1,6 +1,6 @@
 # Scope: country, which must also be the event's root.
 # Gives trait_enigmatic_latent_individuality to every machine species the country owns, and to its
-# robot template. Used by enigmatic.6 (run by enigmatic.5, .8 and .9) and enigmatic.7.
+# robot template. Used by enigmatic.6 (run by enigmatic.5, .8, .9 and .10) and enigmatic.7.
 #
 # No effect adds a trait to a species in place, so each species is copied with the trait
 # (modify_species, change_scoped_species = no) and the country's pop groups, leaders, own species and

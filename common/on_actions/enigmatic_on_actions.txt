@@ -46,3 +46,10 @@ on_pop_group_abducted = {
 		enigmatic.9	# Latent Individuality for abducted machine pops
 	}
 }
+
+# This = pop group, From = buyer, FromFrom = seller
+on_slave_sold_on_market = {
+	events = {
+		enigmatic.10	# Latent Individuality for machine pops bought on the slave market
+	}
+}

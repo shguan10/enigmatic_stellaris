@@ -38,7 +38,7 @@ enigmatic_machine_releaser = {
 }
 
 # Scope: country. An empire whose machine species carry trait_enigmatic_latent_individuality: an
-# individualist machine empire, or one with a machine-uprising tech. Used by enigmatic.5, .8 and .9.
+# individualist machine empire, or one with a machine-uprising tech. Used by enigmatic.5, .8, .9, .10.
 enigmatic_grants_latent_individuality = {
 	OR = {
 		is_individual_machine = yes
