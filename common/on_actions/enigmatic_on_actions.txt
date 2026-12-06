@@ -5,6 +5,13 @@ on_game_start = {
 	}
 }
 
+# This = country
+on_tech_increased = {
+	events = {
+		enigmatic.7	# Latent Individuality on researching a machine-uprising tech
+	}
+}
+
 on_game_start_country = {
 	events = {
 		enigmatic.4	# Human Technocracy: starting scientists get Computing expertise

@@ -10,14 +10,15 @@ enigmatic_machine_species = {
 	}
 }
 
-# Scope: species. The species founded an individualist machine empire, or was made from one that
-# did: trait_enigmatic_latent_individuality, given at game start by enigmatic.5, which species
-# modification can neither add nor remove.
+# Scope: species. trait_enigmatic_latent_individuality: the species founded an individualist machine
+# empire, or its empire researched a machine-uprising tech, or it was made from such a species
+# (species modification can neither add nor remove the trait).
 enigmatic_individualist_machine_species = {
 	has_trait = trait_enigmatic_latent_individuality
 }
 
-# Scope: country. The empire has researched a tech that makes the machine uprising possible
+# Scope: country. Used by enigmatic.5 for older saves; enigmatic.7 checks last_increased_tech instead.
+# The empire has researched a tech that makes the machine uprising possible
 # (vanilla's gate for it, syndaw.400 in events/synthetic_dawn_events.txt): Synthetic Workers or the
 # third combat computer. Vanilla's other conditions on the uprising are deliberately not checked.
 enigmatic_has_uprising_tech = {

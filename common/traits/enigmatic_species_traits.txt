@@ -1,13 +1,15 @@
-# Marks a machine species that founded an individualist machine empire, for vassal release
+# Marks a machine species that founded an individualist machine empire, or a machine or robot
+# species whose empire researched a machine-uprising tech, for vassal release
 # (enigmatic_individualist_machine_species, common/scripted_triggers/enigmatic_vassal_triggers.txt).
-# Given at game start by enigmatic.5. It cannot be added or removed in species modification, so every
-# template and subspecies made from the species keeps it, however its pops come about.
+# Given by enigmatic_give_latent_individuality (enigmatic.5-.7). It cannot be added or removed in
+# species modification, so every template and subspecies made from the species keeps it, however
+# its pops come about.
 trait_enigmatic_latent_individuality = {
 	icon = "gfx/interface/icons/traits/trait_robot_awoken.dds"
 	cost = 0
 	initial = no
 	randomized = no
-	allowed_archetypes = { MACHINE }
+	allowed_archetypes = { MACHINE ROBOT }
 	tags = { machine special }
 
 	species_potential_add = {

@@ -28,19 +28,19 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
 - **Stricter machine-species vassal release** (replaces "every empire may release machine and
   mechanical species" from 2026-12-03). **AI too.** A machine or robot species may be released:
-  - by anyone, if it founded an individualist machine empire (or is a subspecies of one that did),
-    even after that empire is gone;
-  - by an empire that has researched a machine-uprising tech (Synthetic Workers or the third
-    combat computer);
+  - by anyone, if it has the new species trait **Latent Individuality**;
   - otherwise only by a machine intelligence or an individualist machine empire, and the vassal
     then copies its overlord's ethics, authority and civics a day after release.
 
+  Latent Individuality is given to every machine and robot species of an individualist machine
+  empire at game start, and of any empire when it researches a machine-uprising tech (Synthetic
+  Workers or the third combat computer). Species modification can neither add nor remove it, so
+  every template made from such a species keeps it, and it stays after the empire is gone. For a
+  save started earlier, run `event enigmatic.5` once from the console (subspecies the empire no
+  longer has pops of do not get it).
+
   Determined Exterminators still cannot release vassals. A Driven Assimilator's vassal always
-  copies it, so it is another Driven Assimilator. The individualist origin is a new species trait,
-  **Latent Individuality**, given at game start to every individualist machine empire's main
-  species. Species modification can neither add nor remove it, so every template made from such a
-  species keeps it. For a save started earlier, run `event enigmatic.5` once from the console
-  (subspecies that already exist there do not get it).
+  copies it, so it is another Driven Assimilator.
 
 ### 2026-12-05
 

@@ -167,11 +167,8 @@ country_event = {
 }
 
 # on_game_start, or from the console for a save started before this existed: event enigmatic.5
-# Gives each individualist machine empire's main species trait_enigmatic_latent_individuality, which
-# marks it for vassal release (enigmatic_individualist_machine_species). As with the nanite trait
-# (nanites.0), modify_species makes a new species with the trait and change_dominant_species moves
-# all of the empire's pops and leaders onto it. Templates and subspecies made later inherit the
-# trait; subspecies that already exist in an older save do not get it.
+# Every empire that should already carry trait_enigmatic_latent_individuality gets it: individualist
+# machine empires, and (in an older save) empires that already have a machine-uprising tech.
 event = {
 	id = enigmatic.5
 	hide_window = yes
@@ -180,17 +177,47 @@ event = {
 	immediate = {
 		every_country = {
 			limit = {
-				is_individual_machine = yes
-				species = { NOT = { has_trait = trait_enigmatic_latent_individuality } }
+				OR = {
+					is_individual_machine = yes
+					enigmatic_has_uprising_tech = yes
+				}
 			}
-			modify_species = {
-				species = species
-				add_trait = trait_enigmatic_latent_individuality
-			}
-			change_dominant_species = {
-				species = last_created_species
-				change_all = yes
-			}
+			country_event = { id = enigmatic.6 }
 		}
+	}
+}
+
+# Gives the country's machine species trait_enigmatic_latent_individuality (enigmatic_vassal_effects.txt),
+# which marks them for vassal release (enigmatic_individualist_machine_species). Templates and
+# subspecies made from them later inherit it; subspecies that already exist and have no pops in
+# the country do not.
+# This = country
+country_event = {
+	id = enigmatic.6
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		enigmatic_give_latent_individuality = yes
+	}
+}
+
+# on_tech_increased: researching a machine-uprising tech gives the empire's machine species, robots
+# included, trait_enigmatic_latent_individuality.
+# This = country
+country_event = {
+	id = enigmatic.7
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			last_increased_tech = tech_synthetic_workers
+			last_increased_tech = tech_combat_computers_3
+		}
+	}
+
+	immediate = {
+		enigmatic_give_latent_individuality = yes
 	}
 }

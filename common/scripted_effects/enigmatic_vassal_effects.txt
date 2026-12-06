@@ -1,0 +1,69 @@
+# Scope: country, which must also be the event's root.
+# Gives trait_enigmatic_latent_individuality to every machine species the country owns, and to its
+# robot template. Used by enigmatic.6 (individualist machine empires) and enigmatic.7 (an empire
+# researching a machine-uprising tech).
+#
+# No effect adds a trait to a species in place, so each species is copied with the trait
+# (modify_species, change_scoped_species = no) and the country's pop groups, leaders, own species and
+# built species are moved onto the copy, as vanilla does when it turns an empire into a hive mind
+# (first_contact_dlc_situation_events.txt). A temporary flag picks out the old species exactly;
+# is_same_species would also match its subspecies, which get their own copy.
+enigmatic_give_latent_individuality = {
+	every_owned_species = {
+		limit = {
+			enigmatic_machine_species = yes
+			NOT = { has_trait = trait_enigmatic_latent_individuality }
+		}
+		set_species_flag = enigmatic_latent_old
+		modify_species = {
+			species = this
+			add_trait = trait_enigmatic_latent_individuality
+			change_scoped_species = no
+			effect = {
+				remove_species_flag = enigmatic_latent_old	# in case the copy took the flag along
+				save_event_target_as = enigmatic_latent_new
+			}
+		}
+		root = {
+			every_owned_pop_group = {
+				limit = { species = { has_species_flag = enigmatic_latent_old } }
+				change_species = event_target:enigmatic_latent_new
+			}
+			every_owned_leader = {
+				limit = { species = { has_species_flag = enigmatic_latent_old } }
+				change_species = event_target:enigmatic_latent_new
+			}
+			if = {
+				limit = { species = { has_species_flag = enigmatic_latent_old } }
+				change_species = event_target:enigmatic_latent_new
+			}
+			if = {
+				limit = {
+					has_built_species = yes
+					built_species = { has_species_flag = enigmatic_latent_old }
+				}
+				set_built_species = event_target:enigmatic_latent_new
+			}
+		}
+		remove_species_flag = enigmatic_latent_old
+	}
+	# A robot template with no pops yet is not among the owned species.
+	if = {
+		limit = {
+			has_built_species = yes
+			built_species = {
+				enigmatic_machine_species = yes
+				NOT = { has_trait = trait_enigmatic_latent_individuality }
+			}
+		}
+		built_species = {
+			modify_species = {
+				species = this
+				add_trait = trait_enigmatic_latent_individuality
+				change_scoped_species = no
+				effect = { save_event_target_as = enigmatic_latent_new }
+			}
+		}
+		set_built_species = event_target:enigmatic_latent_new
+	}
+}
