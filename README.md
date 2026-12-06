@@ -14,6 +14,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
+| `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt` |
 
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
@@ -23,6 +24,14 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
 
 ## Changelog
+
+### 2026-12-06
+
+- **Gestalts can trade:** a commercial pact no longer excludes gestalt consciousnesses when a
+  human player is either party, and a human-played gestalt can found (or switch its federation
+  to) a Trade League, whose usual requirement (megacorp, Merchant Guilds or the finished
+  Mercantile traditions) no gestalt can meet. Gestalts still have no trade policy, so a gestalt
+  member gets the League's trade-value perks but not its trade-conversion policy.
 
 ### 2026-12-05
 
