@@ -1,4 +1,4 @@
-# Scope: leader. Used by common/traits/zz_enigmatic_commander_traits.txt.
+# Scope: leader. Used by common/traits/00_generic_leader_traits.txt and 00_admiral_traits.txt.
 
 # A commander serving a human-controlled empire.
 enigmatic_human_commander = {
