@@ -59,3 +59,15 @@ enigmatic_force_artillerist = {
 	enigmatic_human_admiral = yes
 	NOT = { has_trait = leader_trait_artillerist_2 }
 }
+
+# Scope: country. The gestalts whose Logistics Policy offers the consumer-goods and Trade League
+# conversions: Rogue Servitors, and any gestalt that uses consumer goods by vanilla's own test
+# (Obsessional Directive, or monthly consumer-goods expenses above zero; a hive or machine gets
+# those only in edge cases). Used by common/policies/00_policies.txt and
+# common/federation_types/00_federation_types.txt.
+enigmatic_consumer_goods_gestalt = {
+	OR = {
+		has_valid_civic = civic_machine_servitor
+		country_uses_consumer_goods = yes
+	}
+}
