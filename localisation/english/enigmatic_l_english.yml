@@ -54,3 +54,6 @@
  trait_robot_nanite_desc:0 "These robots are built from self-replicating nanites."
  trait_robot_nanite_tt:0 "Granted by completing the §YNanotech§! traditions."
  enigmatic_logistics_traditions_completed:0 "Has completed §Y$tr_logistics_adopt$§!"
+ trade_policy_logistics:0 "$logistics_policy_gestalt$"
+ trade_policy_logistics_name:0 "$trade_policy_logistics$"
+ trade_policy_logistics_desc:0 "$logistics_policy_gestalt_desc$\n\nAll of our collected $r_trade$ is kept as $r_trade$."

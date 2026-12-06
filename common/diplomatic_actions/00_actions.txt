@@ -1092,20 +1092,7 @@ action_form_commercial_pact = {
 			fail_text = "requires_actor_not_inward_perfection"
 			NOT = { has_valid_civic = civic_inwards_perfection }
 		}
-		if = {	# ENIGMATIC: gestalts may form commercial pacts when a human player is either party
-			limit = {
-				is_ai = yes
-				from = { is_ai = yes }
-			}
-			custom_tooltip = {
-				fail_text = "requires_actor_not_gestalt_consciousness"
-				is_gestalt = no
-			}
-			custom_tooltip = {
-				fail_text = "requires_recipient_not_gestalt_consciousness"
-				from = { is_gestalt = no }
-			}
-		}
+		# ENIGMATIC: vanilla's two not-a-gestalt-consciousness checks removed
 		#custom_tooltip = {
 		#	fail_text = "requires_actor_not_criminal_heritage"
 		#	is_criminal_syndicate = no

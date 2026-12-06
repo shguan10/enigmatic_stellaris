@@ -14,7 +14,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
-| `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt` |
+| `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt` |
 
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
@@ -27,12 +27,15 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
 ### 2026-12-06
 
-- **Gestalts can trade:** a commercial pact no longer excludes gestalt consciousnesses when a
-  human player is either party, and finishing the Logistics traditions (the gestalts' copy of
-  Mercantile) lets a human player found (or switch their federation to) a Trade League, whose
-  usual requirement (megacorp, Merchant Guilds or the finished Mercantile traditions) no gestalt
-  can meet. Gestalts still have no trade policy, so a gestalt
-  member gets the League's trade-value perks but not its trade-conversion policy.
+- **Gestalts can trade.** **AI too.**
+  - Commercial pacts no longer exclude gestalt consciousnesses.
+  - Finishing the Logistics traditions (the gestalts' copy of Mercantile) meets the Trade
+    League's founding requirement, which is otherwise a megacorp, Merchant Guilds or the
+    finished Mercantile traditions.
+  - Gestalts choose a Trade Policy in the government tab. Their Logistics Policy (trade stays
+    trade) is now an option of it, and stays a gestalt's default. Logistics tradition 3 unlocks
+    the consumer goods and unity options, as Mercantile's Adaptive Economic Policies does, and a
+    gestalt in a Trade League can take the Trade League option.
 
 ### 2026-12-05
 

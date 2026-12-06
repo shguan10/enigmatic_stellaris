@@ -316,9 +316,8 @@ trade_federation = {
 					fail_text = mercantile_traditions_completed
 					has_active_tradition = tr_mercantile_federations_finish
 				}
-				custom_tooltip = {	# ENIGMATIC: the gestalts' copy of Mercantile, for human players
+				custom_tooltip = {	# ENIGMATIC: Logistics is the gestalts' copy of Mercantile
 					fail_text = enigmatic_logistics_traditions_completed
-					is_ai = no
 					has_tradition = tr_logistics_finish
 				}
 			}
@@ -330,9 +329,8 @@ trade_federation = {
 					fail_text = mercantile_traditions_completed
 					has_active_tradition = tr_mercantile_federations_finish
 				}
-				custom_tooltip = {	# ENIGMATIC: the gestalts' copy of Mercantile, for human players
+				custom_tooltip = {	# ENIGMATIC: Logistics is the gestalts' copy of Mercantile
 					fail_text = enigmatic_logistics_traditions_completed
-					is_ai = no
 					has_tradition = tr_logistics_finish
 				}
 			}
@@ -401,8 +399,7 @@ trade_federation = {
 		set_federation_law = treaties_separate_yes
 		set_federation_law = allow_subjects_to_join_no
 		set_federation_flag = enable_federation_cooldowns
-		every_member = {
-			limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
+		every_member = {	# ENIGMATIC: gestalts too; vanilla limited this to non-gestalts
 			set_policy = {
 				policy = trade_policy
 				option = trade_policy_trade_league
