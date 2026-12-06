@@ -316,10 +316,10 @@ trade_federation = {
 					fail_text = mercantile_traditions_completed
 					has_active_tradition = tr_mercantile_federations_finish
 				}
-				custom_tooltip = {	# ENIGMATIC: a human-played gestalt may found a trade federation
-					fail_text = enigmatic_human_gestalt
-					is_gestalt = yes
+				custom_tooltip = {	# ENIGMATIC: the gestalts' copy of Mercantile, for human players
+					fail_text = enigmatic_logistics_traditions_completed
 					is_ai = no
+					has_tradition = tr_logistics_finish
 				}
 			}
 		}
@@ -330,10 +330,10 @@ trade_federation = {
 					fail_text = mercantile_traditions_completed
 					has_active_tradition = tr_mercantile_federations_finish
 				}
-				custom_tooltip = {	# ENIGMATIC: a human-played gestalt may found a trade federation
-					fail_text = enigmatic_human_gestalt
-					is_gestalt = yes
+				custom_tooltip = {	# ENIGMATIC: the gestalts' copy of Mercantile, for human players
+					fail_text = enigmatic_logistics_traditions_completed
 					is_ai = no
+					has_tradition = tr_logistics_finish
 				}
 			}
 		}

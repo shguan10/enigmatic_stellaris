@@ -8,10 +8,13 @@ outright, so no key-override question arises):
 - common/diplomatic_actions/00_actions.txt: action_form_commercial_pact keeps its two
   "not a gestalt consciousness" checks only when both empires are AI, so a human player
   can form a pact as a gestalt or with one.
-- common/federation_types/00_federation_types.txt: a human-played gestalt meets the
-  trade federation's founding requirement. Vanilla asks for a megacorp, Merchant Guilds
-  or the finished Mercantile traditions, none of which a gestalt can have. Joining needs
-  nothing from the federation type, so gestalt members were never the obstacle.
+- common/federation_types/00_federation_types.txt: finishing the Logistics traditions
+  meets the trade federation's founding requirement for a human player. Vanilla asks for
+  a megacorp, Merchant Guilds or the finished Mercantile traditions, none of which a
+  gestalt can have; Logistics is the gestalts' copy of Mercantile (same tree, agenda and
+  finish bonus). Mercantile's check reads the Federations-DLC swap of its finish bonus,
+  which Logistics lacks, so this one reads tr_logistics_finish. Joining needs nothing
+  from the federation type, so gestalt members were never the obstacle.
 
 Each edit is marked ENIGMATIC and asserts the vanilla text it replaces, so a game update
 that changes it stops the script instead of producing a silently wrong copy; rerun it
@@ -56,10 +59,10 @@ FED_MOD = (
     "\t\t\t\t\tfail_text = mercantile_traditions_completed\n"
     "\t\t\t\t\thas_active_tradition = tr_mercantile_federations_finish\n"
     "\t\t\t\t}\n"
-    "\t\t\t\tcustom_tooltip = {\t# ENIGMATIC: a human-played gestalt may found a trade federation\n"
-    "\t\t\t\t\tfail_text = enigmatic_human_gestalt\n"
-    "\t\t\t\t\tis_gestalt = yes\n"
+    "\t\t\t\tcustom_tooltip = {\t# ENIGMATIC: the gestalts' copy of Mercantile, for human players\n"
+    "\t\t\t\t\tfail_text = enigmatic_logistics_traditions_completed\n"
     "\t\t\t\t\tis_ai = no\n"
+    "\t\t\t\t\thas_tradition = tr_logistics_finish\n"
     "\t\t\t\t}\n"
     "\t\t\t}\n"
 )

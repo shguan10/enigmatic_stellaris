@@ -28,9 +28,10 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 ### 2026-12-06
 
 - **Gestalts can trade:** a commercial pact no longer excludes gestalt consciousnesses when a
-  human player is either party, and a human-played gestalt can found (or switch its federation
-  to) a Trade League, whose usual requirement (megacorp, Merchant Guilds or the finished
-  Mercantile traditions) no gestalt can meet. Gestalts still have no trade policy, so a gestalt
+  human player is either party, and finishing the Logistics traditions (the gestalts' copy of
+  Mercantile) lets a human player found (or switch their federation to) a Trade League, whose
+  usual requirement (megacorp, Merchant Guilds or the finished Mercantile traditions) no gestalt
+  can meet. Gestalts still have no trade policy, so a gestalt
   member gets the League's trade-value perks but not its trade-conversion policy.
 
 ### 2026-12-05
