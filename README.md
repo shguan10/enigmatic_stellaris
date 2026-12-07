@@ -18,6 +18,9 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_civic_copy.py` | `common/scripted_effects/enigmatic_civic_copy_effects.txt` (not a vanilla copy: one check per vanilla civic) |
 | `tools/make_node_trait_cleanup.py` | `common/scripted_effects/enigmatic_node_trait_effects.txt` (not a vanilla copy: one removal per non-councilor leader trait) |
 
+`tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
+techs, and produced `docs/tech-path-mega-engineering.md`.
+
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
 
