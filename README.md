@@ -17,10 +17,6 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt`, `common/traditions/00_logistics.txt` |
 | `tools/make_civic_copy.py` | `common/scripted_effects/enigmatic_civic_copy_effects.txt` (not a vanilla copy: one check per vanilla civic) |
 
-`common/traditions/zz_enigmatic_machine_ascensions.txt` and `zz_enigmatic_nanotech.txt` override
-vanilla's ascension finish bonuses by key with hand copies of the 4.0.23 blocks; recopy them if an
-update changes those blocks.
-
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
 
@@ -41,10 +37,9 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   earlier, run `event enigmatic.11` once from the console: it repairs every subject of yours (and
   re-copies your civics into those that already copied you).
 
-- **Gestalt council nodes get their ascension's leader trait**, like every other machine leader:
-  Nanite (Nanotech), Virtual (Virtuality) and Synthetic (Modularity), on finishing the ascension
-  and for nodes created afterwards. For an empire that finished one earlier, run `event nanites.1`
-  (Nanotech) or `event enigmatic.12` (Virtuality, Modularity) once from the console.
+- **Gestalt council nodes get the nanite trait too**, like every other machine leader, when the
+  nanotech ascension is finished. For an empire that finished the ascension earlier, run
+  `event nanites.1` once from the console.
 
 ### 2026-12-06
 

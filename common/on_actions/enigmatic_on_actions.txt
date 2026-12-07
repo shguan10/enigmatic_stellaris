@@ -29,7 +29,6 @@ on_released_as_vassal = {
 on_leader_spawned = {
 	events = {
 		nanites.2	# New machine leaders get the nanite trait after the nanotech ascension
-		enigmatic.13	# New gestalt nodes get the Virtuality / Modularity leader trait too
 	}
 }
 
