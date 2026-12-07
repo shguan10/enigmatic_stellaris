@@ -77,3 +77,21 @@ ship_uses_titan_components = {
 		is_ship_size = cosmo_crisis_stinger
 	}
 }
+
+# Scope: leader; root: its country (nanites.1/.2, enigmatic_give_nanite_leader_traits). The leader
+# gets leader_trait_nanite: a machine or robot leader of a country that has finished the nanotech
+# ascension, or one whose own species has Nanite Body (a vassal released from its overlord's
+# species after the ascension). Envoys never get traits.
+enigmatic_gets_nanite_leader_trait = {
+	NOT = { leader_class = envoy }
+	species = {
+		OR = {
+			has_trait = trait_machine_unit
+			has_trait = trait_mechanical
+		}
+	}
+	OR = {
+		root = { has_tradition = tr_nanotech_finish }
+		species = { has_nanite_species_trait = yes }
+	}
+}

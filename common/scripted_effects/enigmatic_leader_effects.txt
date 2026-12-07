@@ -1,0 +1,67 @@
+# Scope: country, which is also the event root (enigmatic_gets_nanite_leader_trait reads root).
+# Its leaders and recruitment candidates that should have leader_trait_nanite get it. Seated gestalt
+# nodes never do: like vanilla's ascension traits, it is not for nodes (Shane). Renowned and
+# legendary leaders are left alone, as the nanite mod did.
+enigmatic_give_nanite_leader_traits = {
+	every_owned_leader = {
+		limit = {
+			enigmatic_gets_nanite_leader_trait = yes
+			NOR = {
+				has_trait = leader_trait_nanite
+				has_leader_flag = renowned_leader
+				has_leader_flag = legendary_leader
+			}
+			is_gestalt_node = no
+		}
+		add_trait = {
+			trait = leader_trait_nanite
+			show_message = no
+		}
+	}
+	every_pool_leader = {
+		limit = {
+			enigmatic_gets_nanite_leader_trait = yes
+			NOT = { has_trait = leader_trait_nanite }
+		}
+		add_trait = {
+			trait = leader_trait_nanite
+			show_message = no
+		}
+	}
+}
+
+# Scope: country. A released vassal's starting leaders can come out with no trait at all (seen in
+# 4.0.23: one scientist or commander in each of three hybrid machine vassals, created the day after
+# release; by what is unknown). Each leader or candidate with nothing but a subclass gets a starting
+# trait the way vanilla gives a new gestalt node one (country_create_gestalt_councilor). Gestalt
+# council nodes are included: a level-1 node needs its starting trait too. Envoys never have traits.
+enigmatic_give_missing_starting_traits = {
+	every_owned_leader = {
+		limit = {
+			NOT = { leader_class = envoy }
+			num_leader_traits = {
+				value < 1
+				is_subclass = no
+			}
+		}
+		add_trait = {
+			trait = random_common
+			consume_selection = yes
+			show_message = no
+		}
+	}
+	every_pool_leader = {
+		limit = {
+			NOT = { leader_class = envoy }
+			num_leader_traits = {
+				value < 1
+				is_subclass = no
+			}
+		}
+		add_trait = {
+			trait = random_common
+			consume_selection = yes
+			show_message = no
+		}
+	}
+}

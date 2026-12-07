@@ -40,6 +40,16 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   same, renaming included, for every such vassal in the galaxy (released earlier, or whose
   overlord has changed civics since).
 
+- **Nanite vassals get nanite leaders; trait-less starting leaders get a trait.** **AI too.** A
+  machine leader whose own species has Nanite Body gets the Nanite Leader trait, when recruited and
+  two days after its country is released, even if its country never did the nanotech ascension (so
+  a vassal released from your species after the ascension has nanite leaders, and one released
+  before it does not). Gestalt council nodes and envoys do not. A released vassal could also start
+  with a level-1 leader that had no trait at all; two days after release, any such leader or
+  recruitment candidate, gestalt council nodes included (envoys aside, which never have traits),
+  gets a random starting trait. For vassals released earlier, `event enigmatic.11` now does both
+  for every empire too.
+
 ### 2026-12-06
 
 - **Gestalts can trade.** **AI too.**

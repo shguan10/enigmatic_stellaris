@@ -1,8 +1,9 @@
 namespace = enigmatic
 
 # on_released_as_vassal
-# Schedules enigmatic.3, a day later so that vanilla's own release events (action.229's
-# set_origin_effect among them) have finished whichever order the merged on_action list runs them in.
+# Schedules enigmatic.3 a day later, so that vanilla's own release events (action.229's
+# set_origin_effect among them) have finished whichever order the merged on_action list runs them in,
+# and enigmatic.12 a day after that: the trait-less leaders it fixes appeared the day after release.
 # This = released vassal, From = overlord
 country_event = {
 	id = enigmatic.2
@@ -11,6 +12,7 @@ country_event = {
 
 	immediate = {
 		country_event = { id = enigmatic.3 days = 1 }
+		country_event = { id = enigmatic.12 days = 2 }
 	}
 }
 
@@ -188,6 +190,7 @@ pop_group_event = {
 # Repairs every country in the galaxy that enigmatic.3 would have repaired on release
 # (enigmatic_needs_vassal_repair): vassals released before it existed or before it worked, and
 # copied vassals whose overlord has changed civics since. Each one is renamed for its government too.
+# Then every empire gets enigmatic.12 (missing starting traits, nanite leader traits).
 event = {
 	id = enigmatic.11
 	hide_window = yes
@@ -198,5 +201,25 @@ event = {
 			limit = { enigmatic_needs_vassal_repair = yes }
 			enigmatic_repair_vassal = yes
 		}
+		every_country = {
+			limit = { is_country_type = default }
+			country_event = { id = enigmatic.12 }
+		}
+	}
+}
+
+# A released vassal's leaders, two days after release (scheduled by enigmatic.2), and every empire's
+# from enigmatic.11: leaders with no starting trait get one, and leaders of a Nanite Body species
+# get the nanite leader trait (enigmatic_leader_effects.txt). A country event so that root is the
+# country, which enigmatic_gets_nanite_leader_trait reads.
+# This = country
+country_event = {
+	id = enigmatic.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		enigmatic_give_missing_starting_traits = yes
+		enigmatic_give_nanite_leader_traits = yes
 	}
 }
