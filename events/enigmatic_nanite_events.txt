@@ -22,6 +22,11 @@ country_event = {
 			species = last_created_species
 			change_all = yes
 		}
+		# Subjects that took this country's government follow it onto the nanite species.
+		every_subject = {
+			limit = { has_country_flag = enigmatic_copied_overlord }
+			enigmatic_follow_overlord_nanite_species = yes
+		}
 	}
 }
 

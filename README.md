@@ -39,7 +39,8 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   admirals, scientists and Galactic Community delegates, are removed and a council of four is
   seated. If the overlord has finished the nanotech ascension, the vassal's machine leaders,
   council nodes included, get the nanite trait, now and when recruited, and also when the overlord
-  finishes it later. For vassals released earlier, run `event enigmatic.11` once from the
+  finishes it later; and its pops and leaders of the overlord's species move onto the overlord's
+  nanite species (a vassal released before the ascension otherwise keeps the old species). For vassals released earlier, run `event enigmatic.11` once from the
   console: it repairs every subject of yours (and re-copies your civics into those that already
   copied you).
 
