@@ -25,7 +25,7 @@ country_event = {
 	}
 }
 
-# Add Nanite Leader Trait
+# Add Nanite Leader Trait (council nodes included)
 country_event = {
 	id = nanites.1
 	is_triggered_only = yes
@@ -49,7 +49,6 @@ country_event = {
 					has_leader_flag = renowned_leader
 					has_leader_flag = legendary_leader
 				}
-				is_gestalt_node = no
 			}
 			add_trait = {
         trait = leader_trait_nanite
