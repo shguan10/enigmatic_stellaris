@@ -35,8 +35,9 @@ country_event = {
 # civics (civics = random, as the unrest events do): change_government solves against the current
 # civics before remove_invalid_civics drops them, and regular civics exclude the gestalt ethic, so
 # the conversion fails outright (error.log: "Required ethic [ethic_gestalt_consciousness] is
-# excluded by other restrictions"). Then the unseated nodes are culled and paragon.605 seats a fresh
-# set. Leader and species traits are left as the release made them.
+# excluded by other restrictions"). Then the unseated nodes are culled, paragon.605 seats a fresh
+# set, and leaders without the gestalt background ethic get it. Leader and species traits are left as
+# the release made them.
 #
 # Scheduled by enigmatic.2; enigmatic.11 runs it on every subject from the console.
 # This = country
@@ -105,6 +106,12 @@ country_event = {
 				}
 			}
 			country_event = { id = paragon.605 }
+			# A gestalt's leaders all have the gestalt background ethic, but a released vassal's leaders
+			# were rolled for its regular authority and can have another.
+			every_owned_leader = {
+				limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
+				change_background_ethic = ethic_gestalt_consciousness
+			}
 		}
 	}
 }
