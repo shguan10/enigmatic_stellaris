@@ -36,7 +36,7 @@ country_event = {
 # civics before remove_invalid_civics drops them, and regular civics exclude the gestalt ethic, so
 # the conversion fails outright (error.log: "Required ethic [ethic_gestalt_consciousness] is
 # excluded by other restrictions"). Then the unseated nodes are culled, paragon.605 seats a fresh
-# set, and nanites.1 gives the leaders the nanite trait if the overlord's leaders have it.
+# set, and nanites.1 gives the leaders the nanite trait if the vassal's species is nanite.
 #
 # Scheduled by enigmatic.2; enigmatic.11 runs it on every subject from the console.
 # This = country

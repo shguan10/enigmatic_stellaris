@@ -70,11 +70,6 @@ country_event = {
         show_message = no
       }
 		}
-		# Subjects that took this country's government follow it (enigmatic_has_nanite_leaders).
-		every_subject = {
-			limit = { has_country_flag = enigmatic_copied_overlord }
-			country_event = { id = nanites.1 }
-		}
 		create_message = {
 			type = MESSAGE_ALL_GAINED_TRAIT
 			localization = MESSAGE_ALL_GAINED_TRAIT_DESC

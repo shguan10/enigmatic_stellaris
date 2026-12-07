@@ -69,14 +69,15 @@ enigmatic_copies_overlord = {
 }
 
 # Scope: country. Its machine and robot leaders get leader_trait_nanite (nanites.1, nanites.2): it has
-# finished the nanotech ascension, or it took the government of an overlord that has.
+# finished the nanotech ascension, or it took its overlord's government and its species is nanite,
+# that is, it was released from the overlord's species after the overlord's ascension. A vassal
+# released before the ascension keeps the old species (Shane), and so has no nanite leaders.
 enigmatic_has_nanite_leaders = {
 	OR = {
 		has_tradition = tr_nanotech_finish
 		AND = {
 			has_country_flag = enigmatic_copied_overlord
-			is_subject = yes
-			overlord = { has_tradition = tr_nanotech_finish }
+			species = { has_trait = trait_robot_nanite }
 		}
 	}
 }

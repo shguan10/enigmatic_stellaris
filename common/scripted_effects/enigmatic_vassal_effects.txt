@@ -62,8 +62,8 @@ enigmatic_give_latent_individuality = {
 }
 
 # Scope: a subject for which enigmatic_copies_overlord holds. Gives it its overlord's ethics, authority
-# and civics, and the flag enigmatic_copied_overlord (which also gives its leaders the overlord's
-# nanite trait: enigmatic_has_nanite_leaders).
+# and civics, and the flag enigmatic_copied_overlord (with a nanite species, that also gives its
+# leaders the nanite trait: enigmatic_has_nanite_leaders).
 #
 # copy_ethos_and_authority cannot make a machine intelligence. It builds the government configuration
 # it validates without a species, so the authority's possible = { species_archetype = { value =
