@@ -278,3 +278,52 @@ country_event = {
 		}
 	}
 }
+
+# Gestalt council nodes get the leader trait of their empire's machine ascension, as its other
+# leaders do: vanilla's cybernetics.5046 (Virtuality) and cybernetics.5080 (Modularity) skip
+# is_gestalt_node. Fired by the tr_virtuality_finish and tr_modularity_finish overrides
+# (common/traditions/zz_enigmatic_machine_ascensions.txt), and from the console for an empire that
+# finished one before this existed: event enigmatic.12
+# This = country
+country_event = {
+	id = enigmatic.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_tradition = tr_virtuality_finish
+			has_country_flag = synth_virtual
+			has_tradition = tr_modularity_finish
+		}
+	}
+
+	immediate = {
+		every_owned_leader = {
+			limit = { is_gestalt_node = yes }
+			enigmatic_give_ascension_leader_traits = yes
+		}
+	}
+}
+
+# on_leader_spawned: the same for a node created afterwards. Vanilla's utopia.2560 (Modularity)
+# skips nodes; cybernetics.5047 (Virtuality) does not, so for other leaders this only repeats it.
+# This = country, From = leader
+country_event = {
+	id = enigmatic.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			has_tradition = tr_virtuality_finish
+			has_country_flag = synth_virtual
+			has_tradition = tr_modularity_finish
+		}
+		from = { NOT = { leader_class = envoy } }
+	}
+
+	immediate = {
+		from = { enigmatic_give_ascension_leader_traits = yes }
+	}
+}
