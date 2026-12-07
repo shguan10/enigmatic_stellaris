@@ -47,8 +47,9 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   before it does not). Gestalt council nodes and envoys do not. A released vassal could also start
   with a level-1 leader that had no trait at all; two days after release, any such leader or
   recruitment candidate, gestalt council nodes included (envoys aside, which never have traits),
-  gets a random starting trait. For vassals released earlier, `event enigmatic.11` now does both
-  for every empire too.
+  gets a random starting trait. A seated gestalt node that lacks its seat's councilor subclass
+  trait (a hybrid vassal's nodes were made before it had gestalt seats) gets it then too. For
+  vassals released earlier, `event enigmatic.11` now does all of this for every empire too.
 
 ### 2026-12-06
 

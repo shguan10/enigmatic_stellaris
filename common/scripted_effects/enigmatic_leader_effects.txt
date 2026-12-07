@@ -35,7 +35,25 @@ enigmatic_give_nanite_leader_traits = {
 # release; by what is unknown). Each leader or candidate with nothing but a subclass gets a starting
 # trait the way vanilla gives a new gestalt node one (country_create_gestalt_councilor). Gestalt
 # council nodes are included: a level-1 node needs its starting trait too. Envoys never have traits.
+#
+# A seated gestalt node also needs its seat's councilor subclass trait, which
+# country_create_gestalt_councilor adds with assign_node_subclass_traits right after
+# set_council_position. In a hybrid vassal there is no gestalt seat, so the nodes paragon.605 makes
+# there get none, and keep none once they are seated after the conversion.
 enigmatic_give_missing_starting_traits = {
+	if = {
+		limit = { has_paragon_dlc = yes }
+		every_owned_leader = {
+			limit = {
+				is_gestalt_node = yes
+				num_leader_traits = {
+					value < 1
+					is_subclass = yes
+				}
+			}
+			assign_node_subclass_traits = yes
+		}
+	}
 	every_owned_leader = {
 		limit = {
 			NOT = { leader_class = envoy }
