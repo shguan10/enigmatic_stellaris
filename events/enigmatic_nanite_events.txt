@@ -36,41 +36,7 @@ country_event = {
 	}
 
 	immediate = {
-		every_owned_leader = {
-			limit = {
-				species = {
-					OR = {
-						has_trait = trait_machine_unit
-						has_trait = trait_mechanical
-					}
-				}
-				NOR = {
-					has_trait = leader_trait_nanite
-					has_leader_flag = renowned_leader
-					has_leader_flag = legendary_leader
-				}
-				is_gestalt_node = no
-			}
-			add_trait = {
-        trait = leader_trait_nanite
-        show_message = no
-      }
-		}
-		every_pool_leader = {
-			limit = {
-				species = {
-					OR = {
-						has_trait = trait_machine_unit
-						has_trait = trait_mechanical
-					}
-				}
-				NOT = { has_trait = leader_trait_nanite }
-			}
-			add_trait = {
-        trait = leader_trait_nanite
-        show_message = no
-      }
-		}
+		enigmatic_give_nanite_leader_traits = yes
 		create_message = {
 			type = MESSAGE_ALL_GAINED_TRAIT
 			localization = MESSAGE_ALL_GAINED_TRAIT_DESC
@@ -92,24 +58,15 @@ country_event = {
 	}
 }
 
-# New Leaders Get Nanite Trait
+# New Leaders Get Nanite Trait: after the nanotech ascension, or of a Nanite Body species
+# (enigmatic_gets_nanite_leader_trait).
 country_event = {
 	id = nanites.2
 	is_triggered_only = yes
 	hide_window = yes
 
 	trigger = {
-    has_tradition = tr_nanotech_finish
-
-		from = {
-			NOT = { leader_class = envoy }
-			species = {
-				OR = {
-					has_trait = trait_machine_unit
-					has_trait = trait_mechanical
-				}
-			}
-		}
+		from = { enigmatic_gets_nanite_leader_trait = yes }
 	}
 
 	immediate = {

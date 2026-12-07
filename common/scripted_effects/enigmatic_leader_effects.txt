@@ -1,0 +1,110 @@
+# Scope: country, which is also the event root (enigmatic_gets_nanite_leader_trait reads root).
+# Its leaders and recruitment candidates that should have leader_trait_nanite get it. Seated gestalt
+# nodes never do: like vanilla's ascension traits, it is not for nodes (Shane). Renowned and
+# legendary leaders are left alone, as the nanite mod did.
+enigmatic_give_nanite_leader_traits = {
+	every_owned_leader = {
+		limit = {
+			enigmatic_gets_nanite_leader_trait = yes
+			NOR = {
+				has_trait = leader_trait_nanite
+				has_leader_flag = renowned_leader
+				has_leader_flag = legendary_leader
+			}
+			is_gestalt_node = no
+		}
+		add_trait = {
+			trait = leader_trait_nanite
+			show_message = no
+		}
+	}
+	every_pool_leader = {
+		limit = {
+			enigmatic_gets_nanite_leader_trait = yes
+			NOT = { has_trait = leader_trait_nanite }
+		}
+		add_trait = {
+			trait = leader_trait_nanite
+			show_message = no
+		}
+	}
+}
+
+# Scope: country. A released vassal's starting leaders can come out with no trait at all (seen in
+# 4.0.23: one scientist or commander in each of three hybrid machine vassals, created the day after
+# release; by what is unknown). Each leader or candidate with nothing but a subclass gets a starting
+# trait the way vanilla gives a new gestalt node one (country_create_gestalt_councilor). Gestalt
+# council nodes are included: a level-1 node needs its starting trait too. Envoys never have traits.
+#
+# A seated gestalt node also needs its seat's councilor subclass trait, which
+# country_create_gestalt_councilor adds with assign_node_subclass_traits right after
+# set_council_position. In a hybrid vassal there is no gestalt seat, so the nodes paragon.605 makes
+# there get none, and keep none once they are seated after the conversion.
+enigmatic_give_missing_starting_traits = {
+	if = {
+		limit = { has_paragon_dlc = yes }
+		every_owned_leader = {
+			limit = {
+				is_gestalt_node = yes
+				num_leader_traits = {
+					value < 1
+					is_subclass = yes
+				}
+			}
+			assign_node_subclass_traits = yes
+		}
+	}
+	# A node holds only councilor traits. Vanilla rolls its starting trait (random_common) after
+	# seating it, and a seated node's roll draws councilor traits only; a hybrid vassal's nodes were
+	# rolled with no seat and drew from every trait. Strip those, then roll again now that the node
+	# is seated, re-stripping in case a roll still lands outside the council (count caps the loop).
+	every_owned_leader = {
+		limit = { is_gestalt_node = yes }
+		enigmatic_remove_non_councilor_traits = yes
+		while = {
+			count = 10
+			if = {
+				limit = {
+					num_leader_traits = {
+						value < 1
+						is_subclass = no
+					}
+				}
+				add_trait = {
+					trait = random_common
+					consume_selection = yes
+					show_message = no
+				}
+				enigmatic_remove_non_councilor_traits = yes
+			}
+		}
+	}
+	every_owned_leader = {
+		limit = {
+			NOT = { leader_class = envoy }
+			num_leader_traits = {
+				value < 1
+				is_subclass = no
+			}
+		}
+		add_trait = {
+			trait = random_common
+			consume_selection = yes
+			show_message = no
+		}
+	}
+	every_pool_leader = {
+		limit = {
+			NOT = { leader_class = envoy }
+			num_leader_traits = {
+				value < 1
+				is_subclass = no
+			}
+		}
+		add_trait = {
+			trait = random_common
+			consume_selection = yes
+			show_message = no
+		}
+	}
+}

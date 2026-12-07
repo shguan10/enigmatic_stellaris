@@ -15,6 +15,8 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
 | `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt`, `common/traditions/00_logistics.txt` |
+| `tools/make_civic_copy.py` | `common/scripted_effects/enigmatic_civic_copy_effects.txt` (not a vanilla copy: one check per vanilla civic) |
+| `tools/make_node_trait_cleanup.py` | `common/scripted_effects/enigmatic_node_trait_effects.txt` (not a vanilla copy: one removal per non-councilor leader trait) |
 
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
@@ -24,6 +26,33 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
 
 ## Changelog
+
+### 2026-12-07
+
+- **Machine vassals now really copy their overlord** (fixes "Stricter machine-species vassal
+  release" below, which never worked for a machine intelligence overlord). **AI too.** A day after
+  release the vassal becomes a machine intelligence with exactly its overlord's civics (special
+  civics such as Galactic Emperor's excepted); its stray gestalt nodes, which it had been using as
+  admirals, scientists and Galactic Community delegates, are removed and a council of four is
+  seated. Leaders and recruitment candidates with another background ethic get the gestalt one,
+  and the vassal gets a new name for its new government (the release named it as a regular
+  empire); leader and species traits are left as the release made them. This runs once, for the
+  released vassal only. The general fix is the console command `event enigmatic.11`: it does the
+  same, renaming included, for every such vassal in the galaxy (released earlier, or whose
+  overlord has changed civics since).
+
+- **Nanite vassals get nanite leaders; trait-less starting leaders get a trait.** **AI too.** A
+  machine leader whose own species has Nanite Body gets the Nanite Leader trait, when recruited and
+  two days after its country is released, even if its country never did the nanotech ascension (so
+  a vassal released from your species after the ascension has nanite leaders, and one released
+  before it does not). Gestalt council nodes and envoys do not. A released vassal could also start
+  with a level-1 leader that had no trait at all; two days after release, any such leader or
+  recruitment candidate, gestalt council nodes included (envoys aside, which never have traits),
+  gets a random starting trait. A seated gestalt node that lacks its seat's councilor subclass
+  trait (a hybrid vassal's nodes were made before it had gestalt seats) gets it then too. Such a
+  node's other traits were rolled without a seat too, and so are not councilor traits as a node's
+  should be: they are removed and the node rolls a councilor starting trait. For vassals released
+  earlier, `event enigmatic.11` now does all of this for every empire too.
 
 ### 2026-12-06
 

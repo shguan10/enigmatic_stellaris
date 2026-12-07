@@ -60,3 +60,124 @@ enigmatic_give_latent_individuality = {
 		set_built_species = event_target:enigmatic_latent_new
 	}
 }
+
+# Scope: a subject for which enigmatic_copies_overlord holds. Gives it its overlord's ethics, authority
+# and civics.
+#
+# copy_ethos_and_authority cannot make a machine intelligence. It builds the government configuration
+# it validates without a species, so the authority's possible = { species_archetype = { value =
+# MACHINE } } always fails (error.log: "CopyEthosAndAuthority: Result authority
+# [auth_machine_intelligence] is not valid"; 4.0.23 CCountry::CopyEthosAndAuthority, which also
+# rolls random civics rather than copying them). change_government fills the species in.
+# civics = random keeps change_government from starting from the subject's current civics, which as
+# regular civics exclude the gestalt ethic; enigmatic_copy_overlord_civics then replaces the random
+# ones with the overlord's.
+enigmatic_copy_overlord_government = {
+	if = {
+		limit = { overlord = { is_machine_empire = yes } }
+		if = {
+			limit = { is_machine_empire = no }
+			if = {
+				limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
+				shift_ethic = ethic_gestalt_consciousness
+			}
+			change_government = {
+				authority = auth_machine_intelligence
+				civics = random
+				cooldown = no
+			}
+		}
+	}
+	else = {
+		copy_ethos_and_authority = overlord
+	}
+	enigmatic_copy_overlord_civics = yes	# enigmatic_civic_copy_effects.txt
+}
+
+# Scope: a country for which enigmatic_needs_vassal_repair holds. Used by enigmatic.3 (the released
+# vassal, a day after release) and enigmatic.11 (console, every such country).
+#
+# A machine or robot species released by a machine intelligence or an individualist machine empire
+# takes its overlord's ethics, authority and civics (enigmatic_copies_overlord,
+# enigmatic_copy_overlord_government), unless the species has Latent Individuality: that one could
+# be released by anybody, and goes as it is. A Driven Assimilator's vassal always copies it, so it is
+# another Driven Assimilator.
+#
+# Otherwise a hybrid is converted. The engine never creates a released vassal with a gestalt
+# authority (auth_machine_intelligence and auth_hive_mind have valid_for_released_vassal = no) and
+# relies on vanilla's set_origin_effect, run by action.229 on release, to convert it afterwards. A
+# vassal can come out of that with the gestalt ethic and a regular authority. It is then none of
+# is_regular_empire, is_machine_empire or is_hive_empire, so every vanilla check keyed on those fails
+# for it, and vanilla's paragon.605 gives it four gestalt node councilors every month that its
+# government has no seats for. The conversion follows set_origin_effect: hive-minded species become a
+# hive mind, machine units a machine intelligence, anything else drops the gestalt ethic. Unlike
+# set_origin_effect it rolls new civics (civics = random, as the unrest events do): change_government
+# solves against the current civics before remove_invalid_civics drops them, and regular civics
+# exclude the gestalt ethic, so the conversion fails outright (error.log: "Required ethic
+# [ethic_gestalt_consciousness] is excluded by other restrictions").
+#
+# Then the unseated nodes are culled, paragon.605 seats a fresh set, leaders and recruitment
+# candidates without the gestalt background ethic get it, and the country gets a new random name,
+# which vanilla's empire_name_format picks for its new government (the release named it for the
+# regular one). Leader and species traits are left as the release made them.
+enigmatic_repair_vassal = {
+	if = {
+		limit = { enigmatic_copies_overlord = yes }
+		enigmatic_copy_overlord_government = yes
+	}
+	else_if = {
+		limit = { has_trait = trait_hive_mind }
+		change_government = {
+			authority = auth_hive_mind
+			civics = random
+			cooldown = no
+		}
+	}
+	else_if = {
+		limit = { has_trait = trait_machine_unit }
+		change_government = {
+			authority = auth_machine_intelligence
+			civics = random
+			cooldown = no
+		}
+	}
+	else = {
+		country_remove_ethic = ethic_gestalt_consciousness
+		shift_ethic = ethic_xenophobe
+		change_government = random
+	}
+	# Nodes made by country_create_gestalt_councilor are hidden and carry this flag; without a seat,
+	# is_gestalt_node (which reads the seat) does not match them, and the AI uses them as admirals,
+	# scientists and Galactic Community delegates. culled_node keeps paragon.600 from replacing them on
+	# death.
+	every_owned_leader = {
+		limit = {
+			is_councilor = no
+			is_hidden = yes
+			has_leader_flag = leader_death_events_blocked
+		}
+		set_leader_flag = culled_node
+		kill_leader = { show_notification = no }
+	}
+	# Only once the conversion took; on a hybrid, paragon.605 makes nodes it cannot seat.
+	if = {
+		limit = {
+			OR = {
+				is_machine_empire = yes
+				is_hive_empire = yes
+			}
+		}
+		country_event = { id = paragon.605 }
+		# A gestalt's leaders all have the gestalt background ethic, but a released vassal's leaders
+		# and recruitment candidates were rolled for its regular authority and can have another.
+		every_owned_leader = {
+			limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
+			change_background_ethic = ethic_gestalt_consciousness
+		}
+		every_pool_leader = {
+			limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
+			change_background_ethic = ethic_gestalt_consciousness
+		}
+	}
+	set_name = random	# as vanilla's country_events_1.txt does for a country
+}

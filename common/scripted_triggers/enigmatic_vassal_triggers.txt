@@ -51,3 +51,36 @@ enigmatic_lacks_latent_individuality = {
 	enigmatic_machine_species = yes
 	NOT = { has_trait = trait_enigmatic_latent_individuality }
 }
+
+# Scope: country. A subject that takes its overlord's government (enigmatic_copy_overlord_government):
+# its founder species is a machine or robot species and its overlord a machine intelligence or
+# individualist machine empire, and either the overlord is a Driven Assimilator or the species lacks
+# Latent Individuality. These are the vassals that only such an overlord may release
+# (can_release_vassal_from_species). Used through enigmatic_needs_vassal_repair.
+enigmatic_copies_overlord = {
+	is_subject = yes
+	founder_species = { enigmatic_machine_species = yes }
+	overlord = { enigmatic_machine_releaser = yes }
+	OR = {
+		overlord = { has_valid_civic = civic_machine_assimilator }
+		founder_species = { enigmatic_individualist_machine_species = no }
+	}
+}
+
+# Scope: country. A hybrid gestalt: the gestalt ethic but neither a machine nor a hive authority
+# (see enigmatic_repair_vassal).
+enigmatic_is_hybrid_gestalt = {
+	has_ethic = ethic_gestalt_consciousness
+	is_machine_empire = no
+	is_hive_empire = no
+}
+
+# Scope: country. What enigmatic_repair_vassal fixes: a vassal that must copy its overlord, or a
+# hybrid gestalt. Checked by enigmatic.3 (on release) and enigmatic.11 (console, every country).
+enigmatic_needs_vassal_repair = {
+	is_country_type = default
+	OR = {
+		enigmatic_copies_overlord = yes
+		enigmatic_is_hybrid_gestalt = yes
+	}
+}
