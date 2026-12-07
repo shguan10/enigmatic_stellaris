@@ -37,10 +37,6 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   earlier, run `event enigmatic.11` once from the console: it repairs every subject of yours (and
   re-copies your civics into those that already copied you).
 
-- **Gestalt council nodes get the nanite trait too**, like every other machine leader, when the
-  nanotech ascension is finished. For an empire that finished the ascension earlier, run
-  `event nanites.1` once from the console.
-
 ### 2026-12-06
 
 - **Gestalts can trade.** **AI too.**
