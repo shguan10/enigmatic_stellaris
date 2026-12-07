@@ -16,6 +16,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
 | `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt`, `common/traditions/00_logistics.txt` |
 | `tools/make_civic_copy.py` | `common/scripted_effects/enigmatic_civic_copy_effects.txt` (not a vanilla copy: one check per vanilla civic) |
+| `tools/make_node_trait_cleanup.py` | `common/scripted_effects/enigmatic_node_trait_effects.txt` (not a vanilla copy: one removal per non-councilor leader trait) |
 
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
@@ -48,8 +49,10 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   with a level-1 leader that had no trait at all; two days after release, any such leader or
   recruitment candidate, gestalt council nodes included (envoys aside, which never have traits),
   gets a random starting trait. A seated gestalt node that lacks its seat's councilor subclass
-  trait (a hybrid vassal's nodes were made before it had gestalt seats) gets it then too. For
-  vassals released earlier, `event enigmatic.11` now does all of this for every empire too.
+  trait (a hybrid vassal's nodes were made before it had gestalt seats) gets it then too. Such a
+  node's other traits were rolled without a seat too, and so are not councilor traits as a node's
+  should be: they are removed and the node rolls a councilor starting trait. For vassals released
+  earlier, `event enigmatic.11` now does all of this for every empire too.
 
 ### 2026-12-06
 

@@ -54,6 +54,31 @@ enigmatic_give_missing_starting_traits = {
 			assign_node_subclass_traits = yes
 		}
 	}
+	# A node holds only councilor traits. Vanilla rolls its starting trait (random_common) after
+	# seating it, and a seated node's roll draws councilor traits only; a hybrid vassal's nodes were
+	# rolled with no seat and drew from every trait. Strip those, then roll again now that the node
+	# is seated, re-stripping in case a roll still lands outside the council (count caps the loop).
+	every_owned_leader = {
+		limit = { is_gestalt_node = yes }
+		enigmatic_remove_non_councilor_traits = yes
+		while = {
+			count = 10
+			if = {
+				limit = {
+					num_leader_traits = {
+						value < 1
+						is_subclass = no
+					}
+				}
+				add_trait = {
+					trait = random_common
+					consume_selection = yes
+					show_message = no
+				}
+				enigmatic_remove_non_councilor_traits = yes
+			}
+		}
+	}
 	every_owned_leader = {
 		limit = {
 			NOT = { leader_class = envoy }
