@@ -2,7 +2,7 @@
 
 Usage: python3 tools/make_gestalt_trade.py <Stellaris install dir> <mod dir>
 
-Writes same-named copies of three vanilla files (a same-named file replaces vanilla's
+Writes same-named copies of four vanilla files (a same-named file replaces vanilla's
 outright, so no key-override question arises). All of it applies to AI empires too.
 
 - common/diplomatic_actions/00_actions.txt: action_form_commercial_pact loses its two
@@ -24,6 +24,10 @@ outright, so no key-override question arises). All of it applies to AI empires t
   Trade League, for such gestalts in a Trade League. "Uses consumer goods" is the
   scripted trigger enigmatic_consumer_goods_gestalt: Rogue Servitor, or vanilla's
   country_uses_consumer_goods (Obsessional Directive, or consumer-goods expenses).
+- common/traditions/00_logistics.txt: tradition 3 and the finish bonus get custom
+  tooltips naming what they now unlock (the policies, the Trade League). A custom tooltip
+  replaces the generated modifier lines, so each one restates its tradition's modifiers,
+  as vanilla's Mercantile finish does.
 
 Each edit is marked ENIGMATIC and asserts the vanilla text it replaces, so a game update
 that changes it stops the script instead of producing a silently wrong copy; rerun it
@@ -185,6 +189,19 @@ LOGISTICS_MOD = "\t\tAI_weight = {\n\t\t\tfactor = 0\n\t\t}\n\t}\n" + """
 }
 """
 
+LOGISTICS_3_VANILLA = "tr_logistics_3 = {\n\n\tmodifier = {\n"
+LOGISTICS_3_MOD = (
+    "tr_logistics_3 = {\n"
+    "\tcustom_tooltip = tr_logistics_3_enigmatic_tt\t# ENIGMATIC: names the Logistics Policy options it unlocks\n\n"
+    "\tmodifier = {\n"
+)
+LOGISTICS_FINISH_VANILLA = "tr_logistics_finish = {\n\tmodifier = {\n"
+LOGISTICS_FINISH_MOD = (
+    "tr_logistics_finish = {\n"
+    "\tcustom_tooltip = tr_logistics_finish_enigmatic_tt\t# ENIGMATIC: names the Trade League it unlocks\n"
+    "\tmodifier = {\n"
+)
+
 
 def edit_section(text, start, end, old, new, count, what):
     """Replace exactly `count` copies of `old` between the `start` and `end` markers."""
@@ -228,4 +245,8 @@ regenerate("common/federation_types/00_federation_types.txt", [
 ])
 regenerate("common/policies/00_policies.txt", [
     ("\nlogistics_policy = {", "\ndrone_policy = {", LOGISTICS_VANILLA, LOGISTICS_MOD, 1),
+])
+regenerate("common/traditions/00_logistics.txt", [
+    ("tr_logistics_finish = {", "\ntr_logistics_1 = {", LOGISTICS_FINISH_VANILLA, LOGISTICS_FINISH_MOD, 1),
+    ("tr_logistics_3 = {", "\ntr_logistics_4 = {", LOGISTICS_3_VANILLA, LOGISTICS_3_MOD, 1),
 ])

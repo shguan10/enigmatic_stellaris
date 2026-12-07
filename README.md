@@ -14,7 +14,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
-| `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt` |
+| `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt`, `common/traditions/00_logistics.txt` |
 
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
@@ -38,6 +38,8 @@ and has no script, so it is out of date with vanilla. For example, current vanil
     Obsessional Directive, or any gestalt with consumer-goods upkeep); and Trade League, for
     those gestalts inside a Trade League (founding one sets it, as vanilla does for everyone
     else).
+  - Logistics tradition 3 (Autonomous Maintenance) and the finished-Logistics bonus now say
+    what they unlock: the new Logistics Policy options and the Trade League.
 
 - **Stricter machine-species vassal release** (replaces "every empire may release machine and
   mechanical species" from 2026-12-03). **AI too.** A machine or robot species may be released:
