@@ -17,7 +17,7 @@ chosen tech, because those act as hidden prerequisites.
 Assumptions: a regular (not gestalt) empire without bio-ships and with the normal starting techs;
 the random card draw is ignored, so any tech that can be offered is assumed to be pickable.
 Fillers come only from the core tech files (CORE below) and are never rare, dangerous,
-repeatable or limited by `potential`; a target may be anything.
+repeatable or limited by a `potential` a regular empire can fail; a target may be anything.
 
 Options:
   --global              count the tier gate across all areas instead of per area
@@ -44,7 +44,12 @@ CORE = {'00_eng_tech.txt', '00_eng_weapon_tech.txt', '00_phys_tech.txt', '00_phy
 START_WITH_POTENTIAL = {'tech_corvettes', 'tech_missiles_1'}
 # Weight-0 gates that act as prerequisites for a consumer-goods empire.
 DEFAULT_NEEDS = ['tech_global_production_strategy:tech_luxuries_1']
-BIO_SHIPS_NO = [('country_uses_bio_ships', '=', 'no')]
+# `potential` blocks a regular empire without bio-ships always passes.
+REGULAR_POTENTIALS = [
+    [('country_uses_bio_ships', '=', 'no')],
+    [('NOT', '=', [('has_ethic', '=', 'ethic_gestalt_consciousness')])],
+    [('is_gestalt', '=', 'no')],
+]
 TIER_GATE = 6
 AREAS = ('physics', 'society', 'engineering')
 
@@ -131,7 +136,7 @@ def load_techs(game):
                 tier=int(num['tier']) if num['tier'] is not None else None, prereqs=prereqs,
                 rare=get(v, 'is_rare') == 'yes', dangerous=get(v, 'is_dangerous') == 'yes',
                 start=get(v, 'start_tech') == 'yes', repeatable=get(v, 'levels') is not None,
-                potential=potential, potential_ok=potential is None or potential == BIO_SHIPS_NO,
+                potential=potential, potential_ok=potential is None or potential in REGULAR_POTENTIALS,
                 gates=gates)
     return techs
 
