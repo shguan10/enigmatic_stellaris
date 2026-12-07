@@ -37,11 +37,9 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   release the vassal becomes a machine intelligence with exactly its overlord's civics (special
   civics such as Galactic Emperor's excepted); its stray gestalt nodes, which it had been using as
   admirals, scientists and Galactic Community delegates, are removed and a council of four is
-  seated. If its species is nanite (released from the overlord's species after the nanotech
-  ascension), its machine leaders, council nodes included, get the nanite trait, now and when
-  recruited; a vassal released before the ascension keeps the old species and gets no nanite
-  leaders. For vassals released earlier, run `event enigmatic.11` once from the console: it repairs every subject of yours (and re-copies your civics into those that already
-  copied you).
+  seated. Its leaders and species are left as the release made them. For vassals released
+  earlier, run `event enigmatic.11` once from the console: it repairs every subject of yours (and
+  re-copies your civics into those that already copied you).
 
 - **Gestalt council nodes get their ascension's leader trait**, like every other machine leader:
   Nanite (Nanotech), Virtual (Virtuality) and Synthetic (Modularity), on finishing the ascension

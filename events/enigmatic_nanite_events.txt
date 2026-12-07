@@ -32,7 +32,7 @@ country_event = {
 	hide_window = yes
 
 	trigger = {
-		enigmatic_has_nanite_leaders = yes	# tr_nanotech_finish, or a copied overlord's
+    has_tradition = tr_nanotech_finish
 	}
 
 	immediate = {
@@ -98,7 +98,7 @@ country_event = {
 	hide_window = yes
 
 	trigger = {
-		enigmatic_has_nanite_leaders = yes	# tr_nanotech_finish, or a copied overlord's
+    has_tradition = tr_nanotech_finish
 
 		from = {
 			NOT = { leader_class = envoy }

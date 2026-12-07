@@ -35,8 +35,8 @@ country_event = {
 # civics (civics = random, as the unrest events do): change_government solves against the current
 # civics before remove_invalid_civics drops them, and regular civics exclude the gestalt ethic, so
 # the conversion fails outright (error.log: "Required ethic [ethic_gestalt_consciousness] is
-# excluded by other restrictions"). Then the unseated nodes are culled, paragon.605 seats a fresh
-# set, and nanites.1 gives the leaders the nanite trait if the vassal's species is nanite.
+# excluded by other restrictions"). Then the unseated nodes are culled and paragon.605 seats a fresh
+# set. Leader and species traits are left as the release made them.
 #
 # Scheduled by enigmatic.2; enigmatic.11 runs it on every subject from the console.
 # This = country
@@ -106,7 +106,6 @@ country_event = {
 			}
 			country_event = { id = paragon.605 }
 		}
-		country_event = { id = nanites.1 }	# its own trigger: enigmatic_has_nanite_leaders
 	}
 }
 
