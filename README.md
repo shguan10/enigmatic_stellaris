@@ -33,10 +33,12 @@ and has no script, so it is out of date with vanilla. For example, current vanil
   release the vassal becomes a machine intelligence with exactly its overlord's civics (special
   civics such as Galactic Emperor's excepted); its stray gestalt nodes, which it had been using as
   admirals, scientists and Galactic Community delegates, are removed and a council of four is
-  seated. Leaders and recruitment candidates with another background ethic get the gestalt one;
-  leader and species traits are left as the release made them. For vassals released earlier, run
-  `event enigmatic.11` once from the console: it repairs every subject of yours (and re-copies
-  your civics into those that already copied you).
+  seated. Leaders and recruitment candidates with another background ethic get the gestalt one,
+  and the vassal gets a new name for its new government (the release named it as a regular
+  empire); leader and species traits are left as the release made them. This runs once, for the
+  released vassal only. The general fix is the console command `event enigmatic.11`: it does the
+  same, renaming included, for every such vassal in the galaxy (released earlier, or whose
+  overlord has changed civics since).
 
 ### 2026-12-06
 

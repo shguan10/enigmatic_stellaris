@@ -14,109 +14,20 @@ country_event = {
 	}
 }
 
-# Gives a released machine vassal its overlord's government, or repairs a hybrid empire: the gestalt
-# ethic but neither a machine nor a hive authority.
-#
-# A machine or robot species released by a machine intelligence or an individualist machine empire
-# takes its overlord's ethics, authority and civics (enigmatic_copies_overlord,
-# enigmatic_copy_overlord_government), unless the species has Latent Individuality: that one could
-# be released by anybody, and goes as it is. A Driven Assimilator's vassal always copies it, so it is
-# another Driven Assimilator.
-#
-# The hybrid: the engine never creates a released vassal with a gestalt authority
-# (auth_machine_intelligence and auth_hive_mind have valid_for_released_vassal = no) and relies on
-# vanilla's set_origin_effect, run by action.229 on release, to convert it afterwards. A vassal can come out of that with the gestalt
-# ethic and a regular authority. It is then none of is_regular_empire, is_machine_empire or
-# is_hive_empire, so every vanilla check keyed on those fails for it, and vanilla's paragon.605 gives
-# it four gestalt node councilors every month that its government has no seats for.
-#
-# The conversion follows set_origin_effect: hive-minded species become a hive mind, machine units a
-# machine intelligence, anything else drops the gestalt ethic. Unlike set_origin_effect it rolls new
-# civics (civics = random, as the unrest events do): change_government solves against the current
-# civics before remove_invalid_civics drops them, and regular civics exclude the gestalt ethic, so
-# the conversion fails outright (error.log: "Required ethic [ethic_gestalt_consciousness] is
-# excluded by other restrictions"). Then the unseated nodes are culled, paragon.605 seats a fresh
-# set, and leaders without the gestalt background ethic get it. Leader and species traits are left as
-# the release made them.
-#
-# Scheduled by enigmatic.2; enigmatic.11 runs it on every subject from the console.
-# This = country
+# A day after release (scheduled by enigmatic.2), for the released vassal only: a machine vassal
+# that must copy its overlord, or a hybrid gestalt, is repaired (enigmatic_repair_vassal).
+# This = the released vassal
 country_event = {
 	id = enigmatic.3
 	hide_window = yes
 	is_triggered_only = yes
 
 	trigger = {
-		is_country_type = default
-		OR = {
-			enigmatic_copies_overlord = yes
-			AND = {
-				has_ethic = ethic_gestalt_consciousness
-				is_machine_empire = no
-				is_hive_empire = no
-			}
-		}
+		enigmatic_needs_vassal_repair = yes
 	}
 
 	immediate = {
-		if = {
-			limit = { enigmatic_copies_overlord = yes }
-			enigmatic_copy_overlord_government = yes
-		}
-		else_if = {
-			limit = { has_trait = trait_hive_mind }
-			change_government = {
-				authority = auth_hive_mind
-				civics = random
-				cooldown = no
-			}
-		}
-		else_if = {
-			limit = { has_trait = trait_machine_unit }
-			change_government = {
-				authority = auth_machine_intelligence
-				civics = random
-				cooldown = no
-			}
-		}
-		else = {
-			country_remove_ethic = ethic_gestalt_consciousness
-			shift_ethic = ethic_xenophobe
-			change_government = random
-		}
-		# Nodes made by country_create_gestalt_councilor are hidden and carry this flag; without a seat,
-		# is_gestalt_node (which reads the seat) does not match them, and the AI uses them as admirals,
-		# scientists and Galactic Community delegates. culled_node keeps paragon.600 from replacing them
-		# on death.
-		every_owned_leader = {
-			limit = {
-				is_councilor = no
-				is_hidden = yes
-				has_leader_flag = leader_death_events_blocked
-			}
-			set_leader_flag = culled_node
-			kill_leader = { show_notification = no }
-		}
-		# Only once the conversion took; on a hybrid, paragon.605 makes nodes it cannot seat.
-		if = {
-			limit = {
-				OR = {
-					is_machine_empire = yes
-					is_hive_empire = yes
-				}
-			}
-			country_event = { id = paragon.605 }
-			# A gestalt's leaders all have the gestalt background ethic, but a released vassal's leaders
-			# and recruitment candidates were rolled for its regular authority and can have another.
-			every_owned_leader = {
-				limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
-				change_background_ethic = ethic_gestalt_consciousness
-			}
-			every_pool_leader = {
-				limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
-				change_background_ethic = ethic_gestalt_consciousness
-			}
-		}
+		enigmatic_repair_vassal = yes
 	}
 }
 
@@ -273,18 +184,19 @@ pop_group_event = {
 	}
 }
 
-# From the console, for machine vassals released before enigmatic.3 could give them their overlord's
-# government: event enigmatic.11
-# Runs enigmatic.3 on each of the country's subjects; its trigger picks out the ones to change.
-# This = country (the player's, from the console)
-country_event = {
+# The general fix, from the console: event enigmatic.11
+# Repairs every country in the galaxy that enigmatic.3 would have repaired on release
+# (enigmatic_needs_vassal_repair): vassals released before it existed or before it worked, and
+# copied vassals whose overlord has changed civics since. Each one is renamed for its government too.
+event = {
 	id = enigmatic.11
 	hide_window = yes
 	is_triggered_only = yes
 
 	immediate = {
-		every_subject = {
-			country_event = { id = enigmatic.3 }
+		every_country = {
+			limit = { enigmatic_needs_vassal_repair = yes }
+			enigmatic_repair_vassal = yes
 		}
 	}
 }
