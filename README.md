@@ -15,6 +15,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
 | `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt`, `common/traditions/00_logistics.txt` |
+| `tools/make_civic_copy.py` | `common/scripted_effects/enigmatic_civic_copy_effects.txt` (not a vanilla copy: one check per vanilla civic) |
 
 `interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
 marked ENIGMATIC; recopy it after an update.
@@ -24,6 +25,18 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
 
 ## Changelog
+
+### 2026-12-07
+
+- **Machine vassals now really copy their overlord** (fixes "Stricter machine-species vassal
+  release" below, which never worked for a machine intelligence overlord). **AI too.** A day after
+  release the vassal becomes a machine intelligence with exactly its overlord's civics (special
+  civics such as Galactic Emperor's excepted); its stray gestalt nodes, which it had been using as
+  admirals, scientists and Galactic Community delegates, are removed and a council of four is
+  seated. If the overlord has finished the nanotech ascension, the vassal's machine leaders get the
+  nanite trait, now and when recruited, and also when the overlord finishes it later. For vassals
+  released earlier, run `event enigmatic.11` once from the console: it repairs every subject of
+  yours (and re-copies your civics into those that already copied you).
 
 ### 2026-12-06
 

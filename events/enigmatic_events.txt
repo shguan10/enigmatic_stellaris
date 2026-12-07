@@ -1,10 +1,8 @@
 namespace = enigmatic
 
 # on_released_as_vassal
-# A machine species released by a machine intelligence or an individualist machine empire must
-# match its overlord's ethics and civics, unless the species founded an individualist machine empire
-# (can_release_vassal_from_species lets that one go to anybody, as it is). A Driven Assimilator's
-# vassal always matches, so it is another Driven Assimilator. enigmatic.3 makes the copy.
+# Schedules enigmatic.3, a day later so that vanilla's own release events (action.229's
+# set_origin_effect among them) have finished whichever order the merged on_action list runs them in.
 # This = released vassal, From = overlord
 country_event = {
 	id = enigmatic.2
@@ -12,26 +10,22 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		if = {
-			limit = {
-				founder_species = { enigmatic_machine_species = yes }
-				from = { enigmatic_machine_releaser = yes }
-				OR = {
-					from = { has_valid_civic = civic_machine_assimilator }
-					founder_species = { enigmatic_individualist_machine_species = no }
-				}
-			}
-			set_country_flag = enigmatic_copy_overlord
-		}
 		country_event = { id = enigmatic.3 days = 1 }
 	}
 }
 
-# Repairs a hybrid empire: the gestalt ethic but neither a machine nor a hive authority.
+# Gives a released machine vassal its overlord's government, or repairs a hybrid empire: the gestalt
+# ethic but neither a machine nor a hive authority.
 #
-# The engine never creates a released vassal with a gestalt authority (auth_machine_intelligence and
-# auth_hive_mind have valid_for_released_vassal = no) and relies on vanilla's set_origin_effect, run
-# by action.229 on release, to convert it afterwards. A vassal can come out of that with the gestalt
+# A machine or robot species released by a machine intelligence or an individualist machine empire
+# takes its overlord's ethics, authority and civics (enigmatic_copies_overlord,
+# enigmatic_copy_overlord_government), unless the species has Latent Individuality: that one could
+# be released by anybody, and goes as it is. A Driven Assimilator's vassal always copies it, so it is
+# another Driven Assimilator.
+#
+# The hybrid: the engine never creates a released vassal with a gestalt authority
+# (auth_machine_intelligence and auth_hive_mind have valid_for_released_vassal = no) and relies on
+# vanilla's set_origin_effect, run by action.229 on release, to convert it afterwards. A vassal can come out of that with the gestalt
 # ethic and a regular authority. It is then none of is_regular_empire, is_machine_empire or
 # is_hive_empire, so every vanilla check keyed on those fails for it, and vanilla's paragon.605 gives
 # it four gestalt node councilors every month that its government has no seats for.
@@ -41,12 +35,10 @@ country_event = {
 # civics (civics = random, as the unrest events do): change_government solves against the current
 # civics before remove_invalid_civics drops them, and regular civics exclude the gestalt ethic, so
 # the conversion fails outright (error.log: "Required ethic [ethic_gestalt_consciousness] is
-# excluded by other restrictions"). Then the unseated nodes are culled
-# and paragon.605 seats a fresh set.
+# excluded by other restrictions"). Then the unseated nodes are culled, paragon.605 seats a fresh
+# set, and nanites.1 gives the leaders the nanite trait if the overlord's leaders have it.
 #
-# Runs once, a day after release (scheduled by enigmatic.2), so that vanilla's own release events
-# have finished whichever order the merged on_action list runs them in. For a vassal released
-# before this existed, fire it from the console with the vassal's country id.
+# Scheduled by enigmatic.2; enigmatic.11 runs it on every subject from the console.
 # This = country
 country_event = {
 	id = enigmatic.3
@@ -56,10 +48,7 @@ country_event = {
 	trigger = {
 		is_country_type = default
 		OR = {
-			AND = {	# flagged by enigmatic.2: copy the overlord instead
-				has_country_flag = enigmatic_copy_overlord
-				is_subject = yes
-			}
+			enigmatic_copies_overlord = yes
 			AND = {
 				has_ethic = ethic_gestalt_consciousness
 				is_machine_empire = no
@@ -70,11 +59,8 @@ country_event = {
 
 	immediate = {
 		if = {
-			limit = { has_country_flag = enigmatic_copy_overlord }
-			remove_country_flag = enigmatic_copy_overlord
-			# Civics come along too: vanilla's impose_ideology_effect strips civic_galactic_sovereign,
-			# which only the copied-from empire can hold, straight after this effect.
-			copy_ethos_and_authority = overlord
+			limit = { enigmatic_copies_overlord = yes }
+			enigmatic_copy_overlord_government = yes
 		}
 		else_if = {
 			limit = { has_trait = trait_hive_mind }
@@ -98,8 +84,9 @@ country_event = {
 			change_government = random
 		}
 		# Nodes made by country_create_gestalt_councilor are hidden and carry this flag; without a seat,
-		# is_gestalt_node (which reads the seat) does not match them. culled_node keeps paragon.600
-		# from replacing them on death.
+		# is_gestalt_node (which reads the seat) does not match them, and the AI uses them as admirals,
+		# scientists and Galactic Community delegates. culled_node keeps paragon.600 from replacing them
+		# on death.
 		every_owned_leader = {
 			limit = {
 				is_councilor = no
@@ -119,6 +106,7 @@ country_event = {
 			}
 			country_event = { id = paragon.605 }
 		}
+		country_event = { id = nanites.1 }	# its own trigger: enigmatic_has_nanite_leaders
 	}
 }
 
@@ -272,5 +260,21 @@ pop_group_event = {
 
 	immediate = {
 		from = { country_event = { id = enigmatic.6 days = 1 } }
+	}
+}
+
+# From the console, for machine vassals released before enigmatic.3 could give them their overlord's
+# government: event enigmatic.11
+# Runs enigmatic.3 on each of the country's subjects; its trigger picks out the ones to change.
+# This = country (the player's, from the console)
+country_event = {
+	id = enigmatic.11
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_subject = {
+			country_event = { id = enigmatic.3 }
+		}
 	}
 }

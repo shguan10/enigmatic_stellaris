@@ -51,3 +51,32 @@ enigmatic_lacks_latent_individuality = {
 	enigmatic_machine_species = yes
 	NOT = { has_trait = trait_enigmatic_latent_individuality }
 }
+
+# Scope: country. A subject that takes its overlord's government (enigmatic_copy_overlord_government):
+# its founder species is a machine or robot species and its overlord a machine intelligence or
+# individualist machine empire, and either the overlord is a Driven Assimilator or the species lacks
+# Latent Individuality. These are the vassals that only such an overlord may release
+# (can_release_vassal_from_species). enigmatic.3 checks it a day after release, and again whenever it
+# is fired from the console.
+enigmatic_copies_overlord = {
+	is_subject = yes
+	founder_species = { enigmatic_machine_species = yes }
+	overlord = { enigmatic_machine_releaser = yes }
+	OR = {
+		overlord = { has_valid_civic = civic_machine_assimilator }
+		founder_species = { enigmatic_individualist_machine_species = no }
+	}
+}
+
+# Scope: country. Its machine and robot leaders get leader_trait_nanite (nanites.1, nanites.2): it has
+# finished the nanotech ascension, or it took the government of an overlord that has.
+enigmatic_has_nanite_leaders = {
+	OR = {
+		has_tradition = tr_nanotech_finish
+		AND = {
+			has_country_flag = enigmatic_copied_overlord
+			is_subject = yes
+			overlord = { has_tradition = tr_nanotech_finish }
+		}
+	}
+}
