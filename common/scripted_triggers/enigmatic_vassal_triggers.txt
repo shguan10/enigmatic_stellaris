@@ -84,3 +84,11 @@ enigmatic_needs_vassal_repair = {
 		enigmatic_is_hybrid_gestalt = yes
 	}
 }
+
+# Scope: country. A Rogue Servitor machine empire with an overlord: the subject an Organic Haven
+# (zz_enigmatic_overlord_holdings.txt) fills with its organic trophies.
+enigmatic_servitor_machine_subject = {
+	is_subject = yes
+	is_machine_empire = yes
+	has_valid_civic = civic_machine_servitor
+}

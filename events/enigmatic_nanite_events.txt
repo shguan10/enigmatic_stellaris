@@ -14,12 +14,39 @@ country_event = {
 	}
 
 	immediate = {
-		modify_species = {
-			species = owner_main_species
-			add_trait = trait_robot_nanite
+		# create_species rather than modify_species: only create_species with is_mod = yes names
+		# the subspecies, so conquered pre-ascension pops are told apart. Without mod_name_affix
+		# the engine picks the name as it does for vanilla modified species: alternately a prefix
+		# from species_modification_prefix (Neo-, Trans-, ...) or a suffix from
+		# species_modification_postfix (Superior, ...), in common/random_names/base/00_random_names.txt.
+		owner_main_species = {
+			create_species = {
+				is_mod = yes
+				name = this
+				plural = this
+				class = this
+				portrait = this
+				can_be_modified = this
+				homeworld = this
+				namelist = this
+				gender = this
+				traits = this
+				effect = {
+					save_event_target_as = enigmatic_nanite_species
+					# Conditional so that rerunning nanites.0 from the console on a save that
+					# ascended before the rename only renames. Vanilla's cybernetic ascension adds
+					# its trait the same way.
+					if = {
+						limit = { NOT = { has_trait = trait_robot_nanite } }
+						change_species_characteristics = {
+							add_trait = trait_robot_nanite
+						}
+					}
+				}
+			}
 		}
 		change_dominant_species = {
-			species = last_created_species
+			species = event_target:enigmatic_nanite_species
 			change_all = yes
 		}
 	}
@@ -66,7 +93,12 @@ country_event = {
 	hide_window = yes
 
 	trigger = {
-		from = { enigmatic_gets_nanite_leader_trait = yes }
+		from = {
+			enigmatic_gets_nanite_leader_trait = yes
+			# A gestalt node is created hidden (vanilla country_create_gestalt_councilor,
+			# hide_leader = yes) and seated only afterwards, so is_gestalt_node is still no here.
+			is_hidden = no
+		}
 	}
 
 	immediate = {

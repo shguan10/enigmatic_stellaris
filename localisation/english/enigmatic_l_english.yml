@@ -64,3 +64,7 @@
  tr_logistics_finish_enigmatic_tt:0 "$mod_country_trade_produces_mult$: §G+10%§!\nGrants access to the §Y$trade_federation$§! Federation type. If we use $r_consumer_goods$, membership unlocks the §Y$logistics_policy_trade_league$§! §Y$logistics_policy_gestalt$§!.\n$TRADITIONS_FINISH_AP$"
  trait_enigmatic_latent_individuality:0 "Latent Individuality"
  trait_enigmatic_latent_individuality_desc:0 "These machines were first built as a society of individuals. Whatever network they serve now, each unit keeps the capacity to think for itself."
+ job_enigmatic_overlord_bio_trophy_servitor:0 "$job_overlord_bio_trophy$"
+ job_enigmatic_overlord_bio_trophy_servitor_plural:0 "$job_overlord_bio_trophy_plural$"
+ job_enigmatic_overlord_bio_trophy_servitor_desc:0 "Our Overlord keeps a sanctuary of its own on our world. The organics in our care are lent to it for a while, and are pampered there twice over."
+ mod_job_enigmatic_overlord_bio_trophy_servitor_add:0 "$job_overlord_bio_trophy$ Jobs"

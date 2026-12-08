@@ -28,9 +28,39 @@ marked ENIGMATIC; recopy it after an update.
 and has no script, so it is out of date with vanilla. For example, current vanilla
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
 
+## Disassembly
+
+`disasm/` (gitignored) holds `stellaris-4.0.23.asm`, the game binary's disassembly, for answering
+engine questions no script or log covers. Names in it are mangled; `nm -C` gives the demangled
+symbol table. Regenerate it after a game update (takes about a minute, ~450 MB):
+
+```bash
+objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/stellaris > disasm/stellaris-<version>.asm
+```
+
 ## Changelog
 
 ### 2026-12-07
+
+- **Organic Haven on Rogue Servitor vassals.** A Rogue Servitor overlord can build the Organic
+  Haven holding on a subject that is itself a Rogue Servitor machine empire (vanilla hides it on
+  every machine subject). There it adds 500 Overlord Bio-Trophy jobs that only the subject's
+  organic trophies can fill, not its drones, paying like the hive-mind version (1 unity to the
+  subject, 2 to the overlord) without the loyalty bonus. Other subjects are unchanged.
+
+- **The nanite ascension renames the species.** **AI too**, like the ascension itself. Finishing
+  the Nanotech traditions now makes a renamed subspecies, named the way the game names its own
+  modified species (a random prefix or suffix from vanilla's lists: Neo-Korinth, Korinth
+  Superior, …), and moves the empire onto it. Pops of the species that
+  were in other empires at the time stay on the old one and keep the old name, so ones you
+  conquer later are easy to tell apart. For a save that ascended before this change, the console
+  command `event nanites.0` does the renaming without adding Nanite Body a second time.
+
+- **Fix: gestalt council nodes no longer get the Nanite Leader trait.** **AI too.** A machine
+  vassal released from a Nanite Body species had it on all four of its nodes, because the trait was
+  handed out the moment a node was created, before the game seats it. New nodes are now skipped,
+  and two days after release any node that has the trait loses it. `event enigmatic.11` removes it
+  from every empire's nodes in an existing save.
 
 - **Machine vassals now really copy their overlord** (fixes "Stricter machine-species vassal
   release" below, which never worked for a machine intelligence overlord). **AI too.** A day after
