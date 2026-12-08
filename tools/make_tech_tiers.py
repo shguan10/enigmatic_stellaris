@@ -1,36 +1,27 @@
-"""Regenerate the technology-tier display.
+"""Regenerate the technology-tier name prefixes.
 
 Usage: python3 tools/make_tech_tiers.py <Stellaris install dir> <mod dir>
 
-Writes three files:
-- localisation/english/replace/enigmatic_tech_tiers_l_english.yml: every technology's English
-  name prefixed with its tier ("T3 Wormhole Stabilization"), and the Researched Technologies
-  panel's header (RESARCHED_TECHNOLOGY, vanilla's spelling) with a second line giving how many
-  of the shown area's techs of each tier the player has researched.
-- common/scripted_effects/enigmatic_tech_tier_effects.txt: enigmatic_count_tech_tiers, which
-  sets those counts as country variables enigmatic_tt_<Area>_<tier> (Area as the English area
-  name: enigmatic_tt_Physics_3).
-- interface/technology_view.gui: vanilla's file with the header box made wide and tall enough
-  for the second line, the edit marked ENIGMATIC.
+Writes localisation/english/replace/enigmatic_tech_tiers_l_english.yml: every technology name
+prefixed with its tier ("T3 Wormhole Stabilization"). The engine matches "/replace/" anywhere in
+a localisation path, and keys there override every other definition.
 
-Why it is done this way (4.0.23 disassembly):
-- The tech cards have no element the engine fills with the tier, and the GUI cannot read script
-  data, so the tier goes into the name, which every card shows.
-- CTechnologyView::UpdateResearched sets the header to PdxLocalize("RESARCHED_TECHNOLOGY",
-  AREA = the localised area name) with no scope, so [Root.…] means nothing there. But
-  CGameText::Promote looks an event_target: name up among the global saved event targets
-  (CGameState::GetSavedEventTarget) when the text has no scope of its own, and $AREA$ is
-  substituted before [ ] is evaluated (vanilla relies on that in ['technology:$KEY$', $TECH$]).
-  So the header reads [event_target:enigmatic_tech_tier_counter.enigmatic_tt_$AREA$_3], and
-  event enigmatic.13 saves the player's country as that target and runs the count.
+Why the name (4.0.23 disassembly): the tech cards have no element the engine fills with the
+tier, and GUI text cannot show script data at all. Every instantTextBox, static text or set by
+code, is localised through the GUI's callback PdxLocalize(CString) -> PdxLocalizeAndReplace,
+which substitutes $KEY$ and nothing else; [Scope.variable] is evaluated only where code calls
+CGameText::ProcessWithScope/ProcessWithoutScope, which the technology view never does. So
+counts of researched techs per tier cannot be drawn in the Researched Technologies panel.
+
+The keys a tech's name is shown from (CTechnology::GetName) are its own key or the name of its
+technology_swap that applies to the player, then that with "_<localization_postfix>" of the
+player's authority appended when such a key exists (Alpha Hub is
+tech_autocurating_vault_machine_intelligence). All of them get the tech's tier.
 
 Techs are read from vanilla's common/technology with the mod's same-named files replacing
 vanilla's and its other files added, later definitions winning; names from vanilla's English
-localisation, then the mod's. A name that embeds another tech's name ($tech_…$) gets that
+localisation, then the mod's. A name that embeds another prefixed name ($tech_…$) gets that
 name's text inlined, so it carries one tier prefix, not two.
-
-The GUI edit asserts the vanilla text it changes, so a game update that reshapes the header
-stops the script instead of producing a silently wrong copy.
 """
 import glob
 import os
@@ -41,11 +32,7 @@ from pdx_script import get, parse, tokenize
 
 vanilla, mod = sys.argv[1], sys.argv[2]
 LOC_OUT = 'localisation/english/replace/enigmatic_tech_tiers_l_english.yml'
-EFFECT_OUT = 'common/scripted_effects/enigmatic_tech_tier_effects.txt'
-GUI = 'interface/technology_view.gui'
-AREAS = {'physics': 'PHYSICS', 'society': 'SOCIETY', 'engineering': 'ENGINEERING'}  # -> loc key
-TARGET = 'enigmatic_tech_tier_counter'
-HEADER = 'Researched $AREA$ Technologies'
+AREAS = ('physics', 'society', 'engineering')
 
 
 def scripted_variables(root):
@@ -57,11 +44,11 @@ def scripted_variables(root):
 
 
 def load_techs():
-    """tech key -> (area, tier), in load order."""
+    """tech key -> (area, tier), in load order; and tech key -> its technology_swap names."""
     files = {os.path.basename(f): f for f in glob.glob(f'{vanilla}/common/technology/*.txt')}
     files.update({os.path.basename(f): f for f in glob.glob(f'{mod}/common/technology/*.txt')})
     global_vars = {**scripted_variables(vanilla), **scripted_variables(mod)}
-    techs = {}
+    techs, swaps = {}, {}
     for name in sorted(files):
         text = open(files[name], encoding='utf-8-sig').read()
         local_vars = dict(re.findall(r'^\s*(@\w+)\s*=\s*(\S+)', text, re.M))
@@ -76,7 +63,14 @@ def load_techs():
                 sys.exit(f'{key} ({name}): unreadable area {area!r} or tier {tier!r}; update this script')
             techs.pop(key, None)  # a redefinition moves to its new place in load order
             techs[key] = (area, int(tier))
-    return techs
+            swaps[key] = [get(sw, 'name') for k, _, sw in v if k == 'technology_swap' and isinstance(sw, list)]
+    return techs, swaps
+
+
+def postfixes(root):
+    """Authorities' localization_postfix values (hive_mind, machine_intelligence, corporate)."""
+    return {m for f in glob.glob(f'{root}/common/governments/authorities/*.txt')
+            for m in re.findall(r'^\s*localization_postfix\s*=\s*(\w+)', open(f, encoding='utf-8-sig').read(), re.M)}
 
 
 def load_loc(root, exclude=None):
@@ -89,72 +83,34 @@ def load_loc(root, exclude=None):
     return out
 
 
-techs = load_techs()
+techs, swaps = load_techs()
 loc = {**load_loc(vanilla), **load_loc(mod, exclude=os.path.join(mod, LOC_OUT))}
 missing = [k for k in techs if k not in loc]
 if missing:
     sys.exit(f'no English name for {missing}; update this script')
-area_names = {a: loc[k] for a, k in AREAS.items()}
-for a, n in area_names.items():
-    if not re.fullmatch(r'\w+', n):
-        sys.exit(f'area {a} is named {n!r}, which cannot be part of a variable name; update this script')
-if loc.get('RESARCHED_TECHNOLOGY') != HEADER:
-    sys.exit(f'vanilla RESARCHED_TECHNOLOGY is now {loc.get("RESARCHED_TECHNOLOGY")!r}; update HEADER')
+# Every key a tech's name can be shown from (see above); a tech's own key keeps its own tier.
+POSTFIXES = sorted(postfixes(vanilla) | postfixes(mod))
+named = {k: t for k, (_, t) in techs.items()}
+for k, (_, t) in techs.items():
+    for base in [k] + [n for n in swaps[k] if n]:
+        for key in [base] + [f'{base}_{p}' for p in POSTFIXES]:
+            if key in loc:
+                named.setdefault(key, t)
 
 
 def plain_name(key, depth=0):
-    """key's name with the names of other techs it embeds inlined."""
+    """key's name with the other tech names it embeds inlined."""
     if depth > 10:
         sys.exit(f'{key}: name references loop; update this script')
-    return re.sub(r'\$(tech_\w+)\$',
-                  lambda m: plain_name(m.group(1), depth + 1) if m.group(1) in techs else m.group(0),
+    return re.sub(r'\$(\w+)\$',
+                  lambda m: plain_name(m.group(1), depth + 1) if m.group(1) in named else m.group(0),
                   loc[key])
 
 
-tiers = sorted({t for _, t in techs.values()})
-counts = '   '.join(f'§HT{t}§! [event_target:{TARGET}.enigmatic_tt_$AREA$_{t}]' for t in tiers)
-lines = ['l_english:',
-         ' # Generated by tools/make_tech_tiers.py; rerun it instead of editing.',
-         f' RESARCHED_TECHNOLOGY:0 "{HEADER}\\n{counts}"']
-lines += [f' {k}:0 "§HT{tier}§! {plain_name(k)}"' for k, (_, tier) in sorted(techs.items())]
+lines = ['l_english:', ' # Generated by tools/make_tech_tiers.py; rerun it instead of editing.']
+lines += [f' {k}:0 "§HT{tier}§! {plain_name(k)}"' for k, tier in sorted(named.items())]
 os.makedirs(os.path.dirname(os.path.join(mod, LOC_OUT)), exist_ok=True)
 with open(os.path.join(mod, LOC_OUT), 'w', encoding='utf-8-sig', newline='\n') as f:
     f.write('\n'.join(lines) + '\n')
 
-out = ['# Generated by tools/make_tech_tiers.py; rerun it instead of editing.',
-       '# Sets enigmatic_tt_<Area>_<tier> on the country to its number of researched techs of',
-       '# that area and tier, read by RESARCHED_TECHNOLOGY (the Researched Technologies header).',
-       '# This = country',
-       'enigmatic_count_tech_tiers = {']
-for a in AREAS:
-    for t in tiers:
-        out.append(f'\tset_variable = {{ which = enigmatic_tt_{area_names[a]}_{t} value = 0 }}')
-for k, (a, t) in sorted(techs.items(), key=lambda kv: (list(AREAS).index(kv[1][0]), kv[1][1], kv[0])):
-    out += [f'\tif = {{',
-            f'\t\tlimit = {{ has_technology = {k} }}',
-            f'\t\tchange_variable = {{ which = enigmatic_tt_{area_names[a]}_{t} value = 1 }}',
-            f'\t}}']
-out.append('}')
-with open(os.path.join(mod, EFFECT_OUT), 'w', encoding='utf-8', newline='\n') as f:
-    f.write('\n'.join(out) + '\n')
-
-with open(os.path.join(vanilla, GUI), encoding='utf-8-sig', newline='') as f:
-    gui = f.read()
-nl = '\r\n' if '\r\n' in gui else '\n'
-old = nl.join(['\t\t\tinstantTextBoxType={',
-               '\t\t\t\tname = "header"',
-               '\t\t\t\tfont = "malgun_goth_24"',
-               '\t\t\t\ttext = ""',
-               '\t\t\t\tposition = { x = 20 y = 6 }',
-               '\t\t\t\tmaxWidth = 300',
-               '\t\t\t\tmaxHeight = 20'])
-researched = gui.index('name = "researched_window"')
-if gui.count(old, researched) != 1 or gui.index(old, researched) > gui.index('name = "list"', researched):
-    sys.exit('researched_window header not found as expected; update this script')
-new = old.replace('maxWidth = 300', 'maxWidth = 420\t# ENIGMATIC: second line, tier counts') \
-         .replace('maxHeight = 20', 'maxHeight = 50\t# ENIGMATIC')
-gui = gui[:researched] + gui[researched:].replace(old, new, 1)
-with open(os.path.join(mod, GUI), 'w', encoding='utf-8', newline='') as f:
-    f.write(gui)
-
-print(f'{len(techs)} techs, tiers {tiers}')
+print(f'{len(techs)} techs, {len(named)} names')
