@@ -64,3 +64,4 @@
  tr_logistics_finish_enigmatic_tt:0 "$mod_country_trade_produces_mult$: §G+10%§!\nGrants access to the §Y$trade_federation$§! Federation type. If we use $r_consumer_goods$, membership unlocks the §Y$logistics_policy_trade_league$§! §Y$logistics_policy_gestalt$§!.\n$TRADITIONS_FINISH_AP$"
  trait_enigmatic_latent_individuality:0 "Latent Individuality"
  trait_enigmatic_latent_individuality_desc:0 "These machines were first built as a society of individuals. Whatever network they serve now, each unit keeps the capacity to think for itself."
+ enigmatic_nanite_species_affix:0 "Trans-"

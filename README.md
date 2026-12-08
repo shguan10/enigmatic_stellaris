@@ -32,6 +32,13 @@ and has no script, so it is out of date with vanilla. For example, current vanil
 
 ### 2026-12-07
 
+- **The nanite ascension renames the species.** **AI too**, like the ascension itself. Finishing
+  the Nanotech traditions now makes a "Trans-" subspecies (Korinth → Trans-Korinth), the way the
+  game names its own modified species, and moves the empire onto it. Pops of the species that
+  were in other empires at the time stay on the old one and keep the old name, so ones you
+  conquer later are easy to tell apart. For a save that ascended before this change, the console
+  command `event nanites.0` does the renaming without adding Nanite Body a second time.
+
 - **Machine vassals now really copy their overlord** (fixes "Stricter machine-species vassal
   release" below, which never worked for a machine intelligence overlord). **AI too.** A day after
   release the vassal becomes a machine intelligence with exactly its overlord's civics (special

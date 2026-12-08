@@ -14,12 +14,38 @@ country_event = {
 	}
 
 	immediate = {
-		modify_species = {
-			species = owner_main_species
-			add_trait = trait_robot_nanite
+		# create_species rather than modify_species: only create_species with is_mod = yes names
+		# the subspecies, prefixing the parent's name with mod_name_affix ("$affix$$base$", vanilla's
+		# storm-fused species do the same), so conquered pre-ascension pops are told apart.
+		owner_main_species = {
+			create_species = {
+				is_mod = yes
+				mod_name_affix = "enigmatic_nanite_species_affix"
+				name = this
+				plural = this
+				class = this
+				portrait = this
+				can_be_modified = this
+				homeworld = this
+				namelist = this
+				gender = this
+				traits = this
+				effect = {
+					save_event_target_as = enigmatic_nanite_species
+					# Conditional so that rerunning nanites.0 from the console on a save that
+					# ascended before the rename only renames. Vanilla's cybernetic ascension adds
+					# its trait the same way.
+					if = {
+						limit = { NOT = { has_trait = trait_robot_nanite } }
+						change_species_characteristics = {
+							add_trait = trait_robot_nanite
+						}
+					}
+				}
+			}
 		}
 		change_dominant_species = {
-			species = last_created_species
+			species = event_target:enigmatic_nanite_species
 			change_all = yes
 		}
 	}
