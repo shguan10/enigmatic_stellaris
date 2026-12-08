@@ -37,6 +37,8 @@ import sys
 
 import pulp
 
+from pdx_script import get, parse, tokenize
+
 CORE = {'00_eng_tech.txt', '00_eng_weapon_tech.txt', '00_phys_tech.txt', '00_phys_weapon_tech.txt',
         '00_soc_tech.txt', '00_soc_weapon_tech.txt', '00_megastructures.txt',
         '00_strategic_resources_tech.txt'}
@@ -52,43 +54,6 @@ REGULAR_POTENTIALS = [
 ]
 TIER_GATE = 6
 AREAS = ('physics', 'society', 'engineering')
-
-TOKEN = re.compile(r'"[^"]*"|[{}=]|[<>]=?|[^\s{}=<>"]+')
-
-
-def tokenize(text):
-    text = re.sub(r'#[^\n]*', '', text)
-    return [t.strip('"') if t.startswith('"') else t for t in TOKEN.findall(text)]
-
-
-def parse(tokens, i=0):
-    """Parse Paradox script into a list of (key, op, value); value is a str or a nested list."""
-    out = []
-    while i < len(tokens):
-        t = tokens[i]
-        if t == '}':
-            return out, i + 1
-        if t == '{':
-            v, i = parse(tokens, i + 1)
-            out.append((None, None, v))
-        elif i + 1 < len(tokens) and tokens[i + 1] in ('=', '<', '>', '<=', '>='):
-            op = tokens[i + 1]
-            if tokens[i + 2] == '{':
-                v, i = parse(tokens, i + 3)
-            else:
-                v, i = tokens[i + 2], i + 3
-            out.append((t, op, v))
-        else:
-            out.append((t, None, None))
-            i += 1
-    return out, i
-
-
-def get(block, key, default=None):
-    for k, _, v in block:
-        if k == key:
-            return v
-    return default
 
 
 def fmt(block):

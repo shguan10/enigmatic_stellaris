@@ -17,6 +17,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_gestalt_trade.py` | `common/diplomatic_actions/00_actions.txt`, `common/federation_types/00_federation_types.txt`, `common/policies/00_policies.txt`, `common/traditions/00_logistics.txt` |
 | `tools/make_civic_copy.py` | `common/scripted_effects/enigmatic_civic_copy_effects.txt` (not a vanilla copy: one check per vanilla civic) |
 | `tools/make_node_trait_cleanup.py` | `common/scripted_effects/enigmatic_node_trait_effects.txt` (not a vanilla copy: one removal per non-councilor leader trait) |
+| `tools/make_tech_tiers.py` | `localisation/english/replace/enigmatic_tech_tiers_l_english.yml` (not a vanilla copy: every tech name with its tier, and the Research Record text), `common/scripted_effects/enigmatic_tech_tier_effects.txt` (one check per tech) |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
 techs, and produced `docs/tech-path-mega-engineering.md`.
@@ -41,6 +42,18 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ## Changelog
 
 ### 2026-12-08
+
+- **Technology tiers on screen.** Every technology's name starts with its tier ("T3 Wormhole
+  Stabilization"), including the names gestalt and corporate empires see (Alpha Hub) and the
+  alternative names some origins get, so it shows on the research cards, in the Researched
+  Technologies list and everywhere else the name appears. English only.
+
+- **Research Record.** Human empires get a modifier with no effect, "Research Record", in the
+  Government screen's modifiers. Hovering it lists how many technologies you have researched of
+  each tier, per area and in total. It updates whenever a research finishes. In a save started
+  before this change it appears after the next research, or at once with the console command
+  `event enigmatic.13`. (The Researched Technologies panel itself cannot show numbers from the
+  game's scripts, which is why the counts live here.)
 
 - **Nanite Leader commanders give +5 evasion instead of +10%.** **AI too.** Flat evasion is
   multiplied by every evasion bonus, so it is worth more with many of them: a cruiser with
