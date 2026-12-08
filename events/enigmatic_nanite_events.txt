@@ -15,12 +15,13 @@ country_event = {
 
 	immediate = {
 		# create_species rather than modify_species: only create_species with is_mod = yes names
-		# the subspecies, prefixing the parent's name with mod_name_affix ("$affix$$base$", vanilla's
-		# storm-fused species do the same), so conquered pre-ascension pops are told apart.
+		# the subspecies, so conquered pre-ascension pops are told apart. Without mod_name_affix
+		# the engine picks the name as it does for vanilla modified species: alternately a prefix
+		# from species_modification_prefix (Neo-, Trans-, ...) or a suffix from
+		# species_modification_postfix (Superior, ...), in common/random_names/base/00_random_names.txt.
 		owner_main_species = {
 			create_species = {
 				is_mod = yes
-				mod_name_affix = "enigmatic_nanite_species_affix"
 				name = this
 				plural = this
 				class = this
