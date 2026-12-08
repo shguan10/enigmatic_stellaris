@@ -40,6 +40,13 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ## Changelog
 
+### 2026-12-08
+
+- **Nanite Leader commanders give +5 evasion instead of +10%.** **AI too.** Flat evasion is
+  multiplied by every evasion bonus, so it is worth more with many of them: a cruiser with
+  Impulse Thrusters and Information Security reaches the 90% cap with 11 maxed Tactical
+  Algorithms Military Academies instead of 14.
+
 ### 2026-12-07
 
 - **Organic Haven on Rogue Servitor vassals.** A Rogue Servitor overlord can build the Organic
