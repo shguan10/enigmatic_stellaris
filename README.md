@@ -28,6 +28,16 @@ marked ENIGMATIC; recopy it after an update.
 and has no script, so it is out of date with vanilla. For example, current vanilla
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
 
+## Disassembly
+
+`disasm/` (gitignored) holds `stellaris-4.0.23.asm`, the game binary's disassembly, for answering
+engine questions no script or log covers. Names in it are mangled; `nm -C` gives the demangled
+symbol table. Regenerate it after a game update (takes about a minute, ~450 MB):
+
+```bash
+objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/stellaris > disasm/stellaris-<version>.asm
+```
+
 ## Changelog
 
 ### 2026-12-07
