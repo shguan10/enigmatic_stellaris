@@ -9,12 +9,14 @@ on_game_start = {
 on_tech_increased = {
 	events = {
 		enigmatic.7	# Latent Individuality on researching a machine-uprising tech
+		enigmatic.13	# Research Record modifier: researched techs per tier (human players)
 	}
 }
 
 on_game_start_country = {
 	events = {
 		enigmatic.4	# Human Technocracy: starting scientists get Computing expertise
+		enigmatic.13	# Research Record modifier: researched techs per tier (human players)
 	}
 }
 
