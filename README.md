@@ -42,6 +42,12 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-07
 
+- **Organic Haven on Rogue Servitor vassals.** A Rogue Servitor overlord can build the Organic
+  Haven holding on a subject that is itself a Rogue Servitor machine empire (vanilla hides it on
+  every machine subject). There it adds 500 Overlord Bio-Trophy jobs that only the subject's
+  organic trophies can fill, not its drones, paying like the hive-mind version (1 unity to the
+  subject, 2 to the overlord) without the loyalty bonus. Other subjects are unchanged.
+
 - **The nanite ascension renames the species.** **AI too**, like the ascension itself. Finishing
   the Nanotech traditions now makes a renamed subspecies, named the way the game names its own
   modified species (a random prefix or suffix from vanilla's lists: Neo-Korinth, Korinth

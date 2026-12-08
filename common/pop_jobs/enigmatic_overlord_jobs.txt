@@ -1,0 +1,60 @@
+# Overlord Bio-Trophy job of an Organic Haven on a Rogue Servitor machine subject
+# (zz_enigmatic_overlord_holdings.txt). Filled by the subject's organic trophies only, as its own
+# bio_trophy job is (00_other_jobs.txt); pays like vanilla's gestalt version,
+# overlord_bio_trophy_drone (08_overlord_jobs.txt).
+enigmatic_overlord_bio_trophy_servitor = {
+	category = bio_trophy
+	can_set_priority = no
+	can_be_automated = no
+	is_capped_by_modifier = yes
+
+	swappable_data = {
+		default = {
+			building_icon = building_organic_sanctuary
+			icon = bio_trophy
+		}
+	}
+
+	tags = { unity }
+
+	possible_pre_triggers = {
+		is_sapient = yes
+		is_robotic = no
+	}
+
+	possible = {
+		has_citizenship_type = { type = citizenship_organic_trophy country = owner }
+		OR = {
+			is_pop_category = bio_trophy
+			is_pop_category = bio_trophy_unemployment
+		}
+	}
+
+	resources = {
+		category = planet_overlord_bio_trophies
+		produces = {
+			unity = 1
+		}
+	}
+
+	overlord_resources = {
+		category = planet_overlord_bio_trophies
+		produces = {
+			unity = 2
+		}
+	}
+
+	weight = {
+		weight = @overlord_job_weight
+	}
+
+	promotion = {
+		time = 0
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = bio_trophy
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}

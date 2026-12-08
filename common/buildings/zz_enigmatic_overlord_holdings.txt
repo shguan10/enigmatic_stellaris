@@ -1,0 +1,65 @@
+# Overrides vanilla holding_organic_sanctuary (Organic Haven, 15_overlord_holdings.txt, 4.0.23) by key.
+# Vanilla hides it on any machine subject. A human Rogue Servitor overlord may also build it on a
+# Rogue Servitor machine subject, where it adds Overlord Bio-Trophy jobs that only the subject's
+# organic trophies can fill (enigmatic_overlord_bio_trophy_servitor): vanilla's drone version needs
+# can_fill_drone_job, which excludes trophies, so it would stay empty there. Everything else is
+# vanilla's.
+holding_organic_sanctuary = {
+	base_buildtime = @b2_time
+	owner_type = subject_holding
+	icon = building_organic_sanctuary
+	planet_limit = 1
+
+	category = unity
+
+	resources = {
+		category = planet_holdings
+		upkeep = {
+			consumer_goods = 10
+		}
+	}
+
+	potential = {
+		owner.overlord = { has_valid_civic = civic_machine_servitor }
+		OR = {
+			owner = { is_machine_empire = no }
+			AND = {
+				owner = { enigmatic_servitor_machine_subject = yes }
+				owner.overlord = { is_ai = no }
+			}
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = no_organic_sanctuary_wilderness
+			owner = { is_wilderness_empire = no }
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = planet.owner
+			planet.owner = { is_gestalt = no }
+		}
+		job_overlord_bio_trophy_add = 500
+		monthly_loyalty = 0.5
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = planet.owner
+			planet.owner = {
+				is_gestalt = yes
+				enigmatic_servitor_machine_subject = no
+			}
+		}
+		job_overlord_bio_trophy_drone_add = 500
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = planet.owner
+			planet.owner = { enigmatic_servitor_machine_subject = yes }
+		}
+		job_enigmatic_overlord_bio_trophy_servitor_add = 500
+	}
+}
