@@ -93,7 +93,12 @@ country_event = {
 	hide_window = yes
 
 	trigger = {
-		from = { enigmatic_gets_nanite_leader_trait = yes }
+		from = {
+			enigmatic_gets_nanite_leader_trait = yes
+			# A gestalt node is created hidden (vanilla country_create_gestalt_councilor,
+			# hide_leader = yes) and seated only afterwards, so is_gestalt_node is still no here.
+			is_hidden = no
+		}
 	}
 
 	immediate = {

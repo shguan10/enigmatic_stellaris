@@ -28,6 +28,16 @@ enigmatic_give_nanite_leader_traits = {
 			show_message = no
 		}
 	}
+	# A node that got it anyway loses it: nanites.2 runs when the node is created, before vanilla
+	# seats it (country_create_gestalt_councilor), so is_gestalt_node cannot screen it there. Seen on
+	# all four nodes of a machine vassal released from a Nanite Body species (2259.06.07_postrelease).
+	every_owned_leader = {
+		limit = {
+			is_gestalt_node = yes
+			has_trait = leader_trait_nanite
+		}
+		remove_trait = leader_trait_nanite
+	}
 }
 
 # Scope: country. A released vassal's starting leaders can come out with no trait at all (seen in

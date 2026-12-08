@@ -50,6 +50,12 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
   conquer later are easy to tell apart. For a save that ascended before this change, the console
   command `event nanites.0` does the renaming without adding Nanite Body a second time.
 
+- **Fix: gestalt council nodes no longer get the Nanite Leader trait.** **AI too.** A machine
+  vassal released from a Nanite Body species had it on all four of its nodes, because the trait was
+  handed out the moment a node was created, before the game seats it. New nodes are now skipped,
+  and two days after release any node that has the trait loses it. `event enigmatic.11` removes it
+  from every empire's nodes in an existing save.
+
 - **Machine vassals now really copy their overlord** (fixes "Stricter machine-species vassal
   release" below, which never worked for a machine intelligence overlord). **AI too.** A day after
   release the vassal becomes a machine intelligence with exactly its overlord's civics (special
