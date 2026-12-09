@@ -11,6 +11,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | Script | Writes |
 |---|---|
 | `tools/make_player_empire_modifier.py` | `common/static_modifiers/00_static_modifiers.txt` |
+| `tools/make_subjugation_cb.py` | `common/casus_belli/00_casus_belli.txt` |
 | `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
@@ -42,6 +43,12 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ## Changelog
 
 ### 2026-12-08
+
+- **Subjugate anyone.** A human empire can declare a war of subjugation (or of tribute) on
+  any regular empire, however strong it is; vanilla allows it only against empires you outrank
+  in power, and takes the claim away once you no longer do. Fallen empires, dormant or awakened,
+  still cannot be targeted. Every other condition is vanilla's (no federation partners, neither
+  side a subject, the Galactic Community and Inward Perfection limits).
 
 - **Technology tiers on screen.** Every technology's name starts with its tier ("T3 Wormhole
   Stabilization"), including the names gestalt and corporate empires see (Alpha Hub) and the
