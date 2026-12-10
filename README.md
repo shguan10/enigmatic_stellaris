@@ -42,6 +42,17 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ## Changelog
 
+### 2026-12-09
+
+- **Fix: robot vassals of a machine intelligence become machines too.** **AI too.** A vassal
+  released from a robot species (built robots, not a machine race) by a machine intelligence
+  came out half-converted: the gestalt ethic and its overlord's civics, but its old regular
+  government, because only a machine species can form a machine intelligence. Its robots now
+  become a machine species first: a copy of theirs with the same name, portrait and traits,
+  Machine Unit in place of Mechanical, which its pops, leaders, recruitment candidates and
+  assembly move onto. Other empires' robots of that species are untouched. For a vassal released
+  before this, run `event enigmatic.11` from the console.
+
 ### 2026-12-08
 
 - **Subjugate anyone.** A human empire can declare a war of subjugation (or of tribute) on

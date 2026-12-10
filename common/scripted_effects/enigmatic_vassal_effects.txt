@@ -61,6 +61,102 @@ enigmatic_give_latent_individuality = {
 	}
 }
 
+# Scope: country. Moves the country's robot species onto machine species, so that it can become a
+# machine intelligence: auth_machine_intelligence's possible requires species_archetype MACHINE, and
+# a robot species (class ROBOT, Mechanical) is archetype ROBOT. change_government to it then fails
+# without an error and leaves a hybrid gestalt. Used by enigmatic_copy_overlord_government.
+#
+# No effect changes a species' class (modify_species cannot), so each robot species is copied with
+# create_species and class = MACHINE, Mechanical swapped for Machine Unit as vanilla's crisis.10015
+# does, and the country's pop groups, leaders, recruitment candidates, own species and built species
+# are moved onto the copy (enigmatic_move_to_machine_copy). The robot species itself is untouched:
+# other empires' robots share it. A robot founder or robot template with no pops is not among the
+# owned species, hence the two single-species cases after the loop.
+enigmatic_robots_to_machines = {
+	save_event_target_as = enigmatic_robot_owner
+	every_owned_species = {
+		limit = { is_archetype = ROBOT }
+		enigmatic_make_machine_copy = yes
+		event_target:enigmatic_robot_owner = { enigmatic_move_to_machine_copy = yes }
+		remove_species_flag = enigmatic_robot_old
+	}
+	if = {
+		limit = { species = { is_archetype = ROBOT } }
+		species = {
+			save_event_target_as = enigmatic_robot_old_species
+			enigmatic_make_machine_copy = yes
+		}
+		enigmatic_move_to_machine_copy = yes
+		event_target:enigmatic_robot_old_species = { remove_species_flag = enigmatic_robot_old }
+	}
+	if = {
+		limit = {
+			has_built_species = yes
+			built_species = { is_archetype = ROBOT }
+		}
+		built_species = {
+			save_event_target_as = enigmatic_robot_old_species
+			enigmatic_make_machine_copy = yes
+		}
+		enigmatic_move_to_machine_copy = yes
+		event_target:enigmatic_robot_old_species = { remove_species_flag = enigmatic_robot_old }
+	}
+}
+
+# Scope: a robot species. Flags it enigmatic_robot_old and saves a machine copy of it (same name,
+# portrait, homeworld, name list and traits, Machine Unit for Mechanical) as
+# event_target:enigmatic_machine_new.
+enigmatic_make_machine_copy = {
+	set_species_flag = enigmatic_robot_old
+	create_species = {
+		name = this
+		plural = this
+		class = MACHINE
+		portrait = this
+		homeworld = this
+		namelist = this
+		gender = this
+		can_be_modified = this
+		traits = this
+		effect = {
+			remove_species_flag = enigmatic_robot_old	# in case the copy took the flag along
+			save_event_target_as = enigmatic_machine_new
+			change_species_characteristics = {
+				remove_trait = trait_mechanical
+				add_trait = trait_machine_unit
+			}
+		}
+	}
+}
+
+# Scope: country. Moves everything of the species flagged enigmatic_robot_old onto
+# event_target:enigmatic_machine_new (see enigmatic_robots_to_machines).
+enigmatic_move_to_machine_copy = {
+	every_owned_pop_group = {
+		limit = { species = { has_species_flag = enigmatic_robot_old } }
+		change_species = event_target:enigmatic_machine_new
+	}
+	every_owned_leader = {
+		limit = { species = { has_species_flag = enigmatic_robot_old } }
+		change_species = event_target:enigmatic_machine_new
+	}
+	every_pool_leader = {
+		limit = { species = { has_species_flag = enigmatic_robot_old } }
+		change_species = event_target:enigmatic_machine_new
+	}
+	if = {
+		limit = { species = { has_species_flag = enigmatic_robot_old } }
+		change_species = event_target:enigmatic_machine_new
+	}
+	if = {
+		limit = {
+			has_built_species = yes
+			built_species = { has_species_flag = enigmatic_robot_old }
+		}
+		set_built_species = event_target:enigmatic_machine_new
+	}
+}
+
 # Scope: a subject for which enigmatic_copies_overlord holds. Gives it its overlord's ethics, authority
 # and civics.
 #
@@ -68,7 +164,8 @@ enigmatic_give_latent_individuality = {
 # it validates without a species, so the authority's possible = { species_archetype = { value =
 # MACHINE } } always fails (error.log: "CopyEthosAndAuthority: Result authority
 # [auth_machine_intelligence] is not valid"; 4.0.23 CCountry::CopyEthosAndAuthority, which also
-# rolls random civics rather than copying them). change_government fills the species in.
+# rolls random civics rather than copying them). change_government fills the species in, which must
+# be a machine one: robots are converted first (enigmatic_robots_to_machines).
 # civics = random keeps change_government from starting from the subject's current civics, which as
 # regular civics exclude the gestalt ethic; enigmatic_copy_overlord_civics then replaces the random
 # ones with the overlord's.
@@ -81,6 +178,7 @@ enigmatic_copy_overlord_government = {
 				limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
 				shift_ethic = ethic_gestalt_consciousness
 			}
+			enigmatic_robots_to_machines = yes
 			change_government = {
 				authority = auth_machine_intelligence
 				civics = random
