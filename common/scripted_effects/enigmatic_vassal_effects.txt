@@ -285,19 +285,15 @@ enigmatic_repair_vassal = {
 # node, as vanilla's country_create_gestalt_councilor makes them (hidden, immortal, flagged
 # leader_death_events_blocked). The release seats the vassal's ordinary leaders on its council, and
 # change_government to a gestalt authority carries them over into the gestalt seats; vanilla's
-# paragon.605 then never replaces them, because it runs only when all four seats are empty. So an
-# ordinary leader in a gestalt seat is unassigned (it stays the country's leader), and every empty
-# seat gets a node.
+# paragon.605 then never replaces them, because it runs only when all four seats are empty.
+# unassign_leader cannot take them off (4.0.23 CUnassignLeaderEffect clears only CLeader's location,
+# not its council location; tried in-game 2026-12-09), so a node is created for every seat that holds
+# no node, empty or not, and its set_council_position seats it in the occupant's place:
+# CLeaderLocation::SetLeader fires on_leader_unassigned for a seat's previous leader. The displaced
+# leader stays the country's.
 enigmatic_seat_gestalt_nodes = {
-	every_owned_leader = {
-		limit = {
-			is_gestalt_node = yes
-			NOT = { has_leader_flag = leader_death_events_blocked }
-		}
-		unassign_leader = this
-	}
 	if = {
-		limit = { NOT = { has_councilor = { COUNCILOR = councilor_gestalt_growth } } }
+		limit = { enigmatic_lacks_gestalt_node = { POS = councilor_gestalt_growth } }
 		country_create_gestalt_councilor = {
 			CLASS = official
 			COUNCIL_POS = councilor_gestalt_growth
@@ -305,7 +301,7 @@ enigmatic_seat_gestalt_nodes = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_councilor = { COUNCILOR = councilor_gestalt_cognitive } } }
+		limit = { enigmatic_lacks_gestalt_node = { POS = councilor_gestalt_cognitive } }
 		country_create_gestalt_councilor = {
 			CLASS = scientist
 			COUNCIL_POS = councilor_gestalt_cognitive
@@ -313,7 +309,7 @@ enigmatic_seat_gestalt_nodes = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_councilor = { COUNCILOR = councilor_gestalt_legion } } }
+		limit = { enigmatic_lacks_gestalt_node = { POS = councilor_gestalt_legion } }
 		country_create_gestalt_councilor = {
 			CLASS = commander
 			COUNCIL_POS = councilor_gestalt_legion
@@ -321,7 +317,7 @@ enigmatic_seat_gestalt_nodes = {
 		}
 	}
 	if = {
-		limit = { NOT = { has_councilor = { COUNCILOR = councilor_gestalt_regulatory } } }
+		limit = { enigmatic_lacks_gestalt_node = { POS = councilor_gestalt_regulatory } }
 		country_create_gestalt_councilor = {
 			CLASS = official
 			COUNCIL_POS = councilor_gestalt_regulatory

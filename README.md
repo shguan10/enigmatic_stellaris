@@ -54,8 +54,8 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
   before this, run `event enigmatic.11` from the console.
 - **Fix: a converted vassal's council holds real gestalt nodes.** **AI too.** The conversion kept
   the vassal's ordinary leaders in its four gestalt council seats, and vanilla seats nodes only
-  when all four are empty. Those leaders are now taken off the council (they stay the vassal's
-  leaders) and each seat gets a node. `event enigmatic.11` does it for vassals converted earlier.
+  when all four are empty. Every seat without a node now gets one, which replaces the ordinary
+  leader holding it (that leader stays the vassal's). `event enigmatic.11` does it for vassals converted earlier.
 
 ### 2026-12-08
 
