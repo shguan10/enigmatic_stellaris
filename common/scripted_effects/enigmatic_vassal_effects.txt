@@ -214,8 +214,9 @@ enigmatic_copy_overlord_government = {
 # exclude the gestalt ethic, so the conversion fails outright (error.log: "Required ethic
 # [ethic_gestalt_consciousness] is excluded by other restrictions").
 #
-# Then the unseated nodes are culled, paragon.605 seats a fresh set, leaders and recruitment
-# candidates without the gestalt background ethic get it, and the country gets a new random name,
+# Then the unseated nodes are culled, every gestalt seat gets a real node
+# (enigmatic_seat_gestalt_nodes), leaders and recruitment candidates without the gestalt background
+# ethic get it, and the country gets a new random name,
 # which vanilla's empire_name_format picks for its new government (the release named it for the
 # regular one). Leader and species traits are left as the release made them.
 enigmatic_repair_vassal = {
@@ -257,7 +258,7 @@ enigmatic_repair_vassal = {
 		set_leader_flag = culled_node
 		kill_leader = { show_notification = no }
 	}
-	# Only once the conversion took; on a hybrid, paragon.605 makes nodes it cannot seat.
+	# Only once the conversion took; on a hybrid, nodes cannot be seated.
 	if = {
 		limit = {
 			OR = {
@@ -265,7 +266,7 @@ enigmatic_repair_vassal = {
 				is_hive_empire = yes
 			}
 		}
-		country_event = { id = paragon.605 }
+		enigmatic_seat_gestalt_nodes = yes
 		# A gestalt's leaders all have the gestalt background ethic, but a released vassal's leaders
 		# and recruitment candidates were rolled for its regular authority and can have another.
 		every_owned_leader = {
@@ -278,4 +279,53 @@ enigmatic_repair_vassal = {
 		}
 	}
 	set_name = random	# as vanilla's country_events_1.txt does for a country
+}
+
+# Scope: a machine intelligence or hive mind. Gives each of the four gestalt council seats a real
+# node, as vanilla's country_create_gestalt_councilor makes them (hidden, immortal, flagged
+# leader_death_events_blocked). The release seats the vassal's ordinary leaders on its council, and
+# change_government to a gestalt authority carries them over into the gestalt seats; vanilla's
+# paragon.605 then never replaces them, because it runs only when all four seats are empty. So an
+# ordinary leader in a gestalt seat is unassigned (it stays the country's leader), and every empty
+# seat gets a node.
+enigmatic_seat_gestalt_nodes = {
+	every_owned_leader = {
+		limit = {
+			is_gestalt_node = yes
+			NOT = { has_leader_flag = leader_death_events_blocked }
+		}
+		unassign_leader = this
+	}
+	if = {
+		limit = { NOT = { has_councilor = { COUNCILOR = councilor_gestalt_growth } } }
+		country_create_gestalt_councilor = {
+			CLASS = official
+			COUNCIL_POS = councilor_gestalt_growth
+			DESC = councilor_gestalt_growth_desc
+		}
+	}
+	if = {
+		limit = { NOT = { has_councilor = { COUNCILOR = councilor_gestalt_cognitive } } }
+		country_create_gestalt_councilor = {
+			CLASS = scientist
+			COUNCIL_POS = councilor_gestalt_cognitive
+			DESC = councilor_gestalt_cognitive_desc
+		}
+	}
+	if = {
+		limit = { NOT = { has_councilor = { COUNCILOR = councilor_gestalt_legion } } }
+		country_create_gestalt_councilor = {
+			CLASS = commander
+			COUNCIL_POS = councilor_gestalt_legion
+			DESC = councilor_gestalt_legion_desc
+		}
+	}
+	if = {
+		limit = { NOT = { has_councilor = { COUNCILOR = councilor_gestalt_regulatory } } }
+		country_create_gestalt_councilor = {
+			CLASS = official
+			COUNCIL_POS = councilor_gestalt_regulatory
+			DESC = councilor_gestalt_regulatory_desc
+		}
+	}
 }

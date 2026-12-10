@@ -52,6 +52,10 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
   Machine Unit in place of Mechanical, which its pops, leaders, recruitment candidates and
   assembly move onto. Other empires' robots of that species are untouched. For a vassal released
   before this, run `event enigmatic.11` from the console.
+- **Fix: a converted vassal's council holds real gestalt nodes.** **AI too.** The conversion kept
+  the vassal's ordinary leaders in its four gestalt council seats, and vanilla seats nodes only
+  when all four are empty. Those leaders are now taken off the council (they stay the vassal's
+  leaders) and each seat gets a node. `event enigmatic.11` does it for vassals converted earlier.
 
 ### 2026-12-08
 
