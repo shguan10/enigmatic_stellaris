@@ -57,6 +57,14 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
   when all four are empty. Every seat without a node now gets one, which replaces the ordinary
   leader holding it (that leader stays the vassal's). `event enigmatic.11` does it for vassals converted earlier.
 
+### 2026-12-11
+
+- **Fix: a converted vassal's leaders are all its own species.** **AI too.** A vassal converted
+  to a machine intelligence or hive mind could keep leaders of another species from its release,
+  such as an organic official and envoys in a machine intelligence. Its leaders, envoys and
+  recruitment candidates of another species now become its own species. `event enigmatic.11`
+  does it for vassals converted earlier.
+
 ### 2026-12-08
 
 - **Subjugate anyone.** A human empire can declare a war of subjugation (or of tribute) on
