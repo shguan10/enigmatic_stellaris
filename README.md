@@ -68,7 +68,9 @@ What the script relies on, from the 4.0.23 binary (`RunGame`, `CFrontEndIdler::U
 - `-userdir=<dir>` moves everything the game writes; the playset is that directory's
   `dlc_load.json` and `mod/*.mod`; the launcher is not involved.
 - The game ignores SIGTERM while a game is loaded; the script follows it with SIGKILL.
-- `debug_dumpgamestate <x>` writes `save games/dump_<x>.sav.txt` in the user directory.
+- `debug_dumpgamestate <x>` writes `save games/dump_<x>.sav.txt` in the user directory. Only the
+  last one of a session survives: `debug_dumpgamestate t0` followed later by `--dump` left only
+  `dump_harness`. To compare two moments, run twice.
 - Unused so far: `commands_at_date.txt` (read through the VFS when the game state is created;
   statements `<date> = "<command>"`, run on day ticks, not in multiplayer), `-quick=<save>`,
   `rng_seed=`, the `run <file>` and `effect_file` console commands (a bare file name in the user
