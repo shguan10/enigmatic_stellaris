@@ -122,6 +122,17 @@ while [ $(( $(date +%s) - t0 )) -lt "$timeout" ]; do
 done
 echo "== $status after $(( $(date +%s) - t0 ))s ($(basename "$save"), mod at $MOD)"
 
+# debug_dumpgamestate finishes writing after the commands after it have run: wait for the file to
+# appear and stop growing (killing the game first loses it).
+if [ $dump = 1 ] && [ $status = done ]; then
+  f="$UD/save games/dump_harness.sav.txt" last=-1
+  for _ in $(seq 120); do
+    size=$(stat -c %s "$f" 2>/dev/null || echo -1)
+    [ "$size" -gt 0 ] && [ "$size" = "$last" ] && break
+    last=$size; sleep 1
+  done
+fi
+
 [ -n "$shot" ] && [ $status = done ] && { sleep 2; DISPLAY=$dpy import -window root "$shot" && echo "== screenshot: $shot"; }
 
 if [ $keep = 0 ] || [ $status != done ]; then
