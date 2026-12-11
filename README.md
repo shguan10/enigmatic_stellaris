@@ -42,15 +42,20 @@ tools/ingame.sh korinthsupervisors10_-299008119/2290.04.05post2.sav 'event enigm
   'effect every_subject = { if = { limit = { is_gestalt = yes is_machine_empire = no } log = "hybrid [This.GetName]" } }'
 ```
 
+**The game writes each distinct `log` text once per session** (tried: five `log` calls, three
+distinct texts, three lines), so a repeated line such as `log = "councilor"` silently vanishes after
+its first use. Put something unique in every line, such as `[This.GetName]`, or read the dump.
+
 `fast_forward <days>` passes time synchronously, so day-delayed events can be tested in the same
 run. `--dump` also writes the whole gamestate as text (46 MB for a 2290 save; read it with
 `tools/pdx_script.py`), `--shot FILE` screenshots the game, `--keep` leaves it running.
 
 It uses its own user directory (`~/.local/share/Paradox Interactive/Stellaris-harness`), so the
 real profile's settings, saves and continue button are untouched, and it points that profile's mod
-at the checkout the script sits in, so a worktree tests its own branch without switching the one
-the real game loads. It renders in an invisible Xvfb on the NVIDIA card when `Xvfb` and VirtualGL's
-`vglrun` are installed, otherwise in a Xephyr window (software rendering, ~40 s to load).
+at the checkout the script sits in (or `$STELLARIS_MOD`), so a worktree tests its own branch
+without switching the one the real game loads. It renders in an invisible Xvfb on the NVIDIA card
+through VirtualGL's `vglrun` when both are installed (system.log then shows `OpenGL Version: 4.6.0
+NVIDIA`; ~40–50 s a run), otherwise in a Xephyr window with software rendering.
 
 What the script relies on, from the 4.0.23 binary (`RunGame`, `CFrontEndIdler::UpdateInternal`,
 `CInGameIdler::RestoreDeviceObjects`) and tried:

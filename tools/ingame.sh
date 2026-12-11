@@ -17,8 +17,8 @@
 # --keep      leave the game running instead of killing it (to look at it, or take more shots)
 #
 # The game runs with its own user directory ($STELLARIS_HARNESS_DIR), so Shane's settings, saves,
-# logs and continue button are untouched, and it loads the mod from the checkout this script is in,
-# so a worktree tests its own branch. Display: Xvfb + VirtualGL on the NVIDIA card when both are
+# logs and continue button are untouched, and it loads the mod from the checkout this script is in
+# (or $STELLARIS_MOD), so a worktree tests its own branch. Display: Xvfb + VirtualGL on the NVIDIA card when both are
 # installed (invisible, accelerated), else a Xephyr window (software rendering, ~40 s to load a
 # late-game save), else HARNESS_DISPLAY if set.
 set -u
@@ -26,7 +26,7 @@ set -u
 GAME=${STELLARIS_GAME:-$HOME/.local/share/Steam/steamapps/common/Stellaris}
 REAL=$HOME/.local/share/Paradox\ Interactive/Stellaris
 UD=${STELLARIS_HARNESS_DIR:-$HOME/.local/share/Paradox Interactive/Stellaris-harness}
-MOD=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+MOD=${STELLARIS_MOD:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel)}
 DPY_NUM=55
 
 keep=0 dump=0 shot= timeout=300
