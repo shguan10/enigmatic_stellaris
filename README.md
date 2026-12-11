@@ -86,6 +86,29 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ## Changelog
 
+### 2026-12-09
+
+- **Fix: robot vassals of a machine intelligence become machines too.** **AI too.** A vassal
+  released from a robot species (built robots, not a machine race) by a machine intelligence
+  came out half-converted: the gestalt ethic and its overlord's civics, but its old regular
+  government, because only a machine species can form a machine intelligence. Its robots now
+  become a machine species first: a copy of theirs with the same name, portrait and traits,
+  Machine Unit in place of Mechanical, which its pops, leaders, recruitment candidates and
+  assembly move onto. Other empires' robots of that species are untouched. For a vassal released
+  before this, run `event enigmatic.11` from the console.
+- **Fix: a converted vassal's council holds real gestalt nodes.** **AI too.** The conversion kept
+  the vassal's ordinary leaders in its four gestalt council seats, and vanilla seats nodes only
+  when all four are empty. Every seat without a node now gets one, which replaces the ordinary
+  leader holding it (that leader stays the vassal's). `event enigmatic.11` does it for vassals converted earlier.
+
+### 2026-12-11
+
+- **Fix: a converted vassal's leaders are all its own species.** **AI too.** A vassal converted
+  to a machine intelligence or hive mind could keep leaders of another species from its release,
+  such as an organic official and envoys in a machine intelligence. Its leaders, envoys and
+  recruitment candidates of another species now become its own species. `event enigmatic.11`
+  does it for vassals converted earlier.
+
 ### 2026-12-08
 
 - **Subjugate anyone.** A human empire can declare a war of subjugation (or of tribute) on

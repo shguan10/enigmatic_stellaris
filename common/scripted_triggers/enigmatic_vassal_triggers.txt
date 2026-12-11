@@ -92,3 +92,15 @@ enigmatic_servitor_machine_subject = {
 	is_machine_empire = yes
 	has_valid_civic = civic_machine_servitor
 }
+
+# Scope: country. Its $POS$ gestalt council seat (councilor_gestalt_growth and the like) holds no real
+# node, one made by vanilla's country_create_gestalt_councilor (flagged leader_death_events_blocked):
+# the seat is empty or an ordinary leader holds it. Used by enigmatic_seat_gestalt_nodes.
+enigmatic_lacks_gestalt_node = {
+	NOT = {
+		any_owned_leader = {
+			is_councilor_type = $POS$
+			has_leader_flag = leader_death_events_blocked
+		}
+	}
+}

@@ -61,6 +61,102 @@ enigmatic_give_latent_individuality = {
 	}
 }
 
+# Scope: country. Moves the country's robot species onto machine species, so that it can become a
+# machine intelligence: auth_machine_intelligence's possible requires species_archetype MACHINE, and
+# a robot species (class ROBOT, Mechanical) is archetype ROBOT. change_government to it then fails
+# without an error and leaves a hybrid gestalt. Used by enigmatic_copy_overlord_government.
+#
+# No effect changes a species' class (modify_species cannot), so each robot species is copied with
+# create_species and class = MACHINE, Mechanical swapped for Machine Unit as vanilla's crisis.10015
+# does, and the country's pop groups, leaders, recruitment candidates, own species and built species
+# are moved onto the copy (enigmatic_move_to_machine_copy). The robot species itself is untouched:
+# other empires' robots share it. A robot founder or robot template with no pops is not among the
+# owned species, hence the two single-species cases after the loop.
+enigmatic_robots_to_machines = {
+	save_event_target_as = enigmatic_robot_owner
+	every_owned_species = {
+		limit = { is_archetype = ROBOT }
+		enigmatic_make_machine_copy = yes
+		event_target:enigmatic_robot_owner = { enigmatic_move_to_machine_copy = yes }
+		remove_species_flag = enigmatic_robot_old
+	}
+	if = {
+		limit = { species = { is_archetype = ROBOT } }
+		species = {
+			save_event_target_as = enigmatic_robot_old_species
+			enigmatic_make_machine_copy = yes
+		}
+		enigmatic_move_to_machine_copy = yes
+		event_target:enigmatic_robot_old_species = { remove_species_flag = enigmatic_robot_old }
+	}
+	if = {
+		limit = {
+			has_built_species = yes
+			built_species = { is_archetype = ROBOT }
+		}
+		built_species = {
+			save_event_target_as = enigmatic_robot_old_species
+			enigmatic_make_machine_copy = yes
+		}
+		enigmatic_move_to_machine_copy = yes
+		event_target:enigmatic_robot_old_species = { remove_species_flag = enigmatic_robot_old }
+	}
+}
+
+# Scope: a robot species. Flags it enigmatic_robot_old and saves a machine copy of it (same name,
+# portrait, homeworld, name list and traits, Machine Unit for Mechanical) as
+# event_target:enigmatic_machine_new.
+enigmatic_make_machine_copy = {
+	set_species_flag = enigmatic_robot_old
+	create_species = {
+		name = this
+		plural = this
+		class = MACHINE
+		portrait = this
+		homeworld = this
+		namelist = this
+		gender = this
+		can_be_modified = this
+		traits = this
+		effect = {
+			remove_species_flag = enigmatic_robot_old	# in case the copy took the flag along
+			save_event_target_as = enigmatic_machine_new
+			change_species_characteristics = {
+				remove_trait = trait_mechanical
+				add_trait = trait_machine_unit
+			}
+		}
+	}
+}
+
+# Scope: country. Moves everything of the species flagged enigmatic_robot_old onto
+# event_target:enigmatic_machine_new (see enigmatic_robots_to_machines).
+enigmatic_move_to_machine_copy = {
+	every_owned_pop_group = {
+		limit = { species = { has_species_flag = enigmatic_robot_old } }
+		change_species = event_target:enigmatic_machine_new
+	}
+	every_owned_leader = {
+		limit = { species = { has_species_flag = enigmatic_robot_old } }
+		change_species = event_target:enigmatic_machine_new
+	}
+	every_pool_leader = {
+		limit = { species = { has_species_flag = enigmatic_robot_old } }
+		change_species = event_target:enigmatic_machine_new
+	}
+	if = {
+		limit = { species = { has_species_flag = enigmatic_robot_old } }
+		change_species = event_target:enigmatic_machine_new
+	}
+	if = {
+		limit = {
+			has_built_species = yes
+			built_species = { has_species_flag = enigmatic_robot_old }
+		}
+		set_built_species = event_target:enigmatic_machine_new
+	}
+}
+
 # Scope: a subject for which enigmatic_copies_overlord holds. Gives it its overlord's ethics, authority
 # and civics.
 #
@@ -68,7 +164,8 @@ enigmatic_give_latent_individuality = {
 # it validates without a species, so the authority's possible = { species_archetype = { value =
 # MACHINE } } always fails (error.log: "CopyEthosAndAuthority: Result authority
 # [auth_machine_intelligence] is not valid"; 4.0.23 CCountry::CopyEthosAndAuthority, which also
-# rolls random civics rather than copying them). change_government fills the species in.
+# rolls random civics rather than copying them). change_government fills the species in, which must
+# be a machine one: robots are converted first (enigmatic_robots_to_machines).
 # civics = random keeps change_government from starting from the subject's current civics, which as
 # regular civics exclude the gestalt ethic; enigmatic_copy_overlord_civics then replaces the random
 # ones with the overlord's.
@@ -81,6 +178,7 @@ enigmatic_copy_overlord_government = {
 				limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
 				shift_ethic = ethic_gestalt_consciousness
 			}
+			enigmatic_robots_to_machines = yes
 			change_government = {
 				authority = auth_machine_intelligence
 				civics = random
@@ -116,8 +214,10 @@ enigmatic_copy_overlord_government = {
 # exclude the gestalt ethic, so the conversion fails outright (error.log: "Required ethic
 # [ethic_gestalt_consciousness] is excluded by other restrictions").
 #
-# Then the unseated nodes are culled, paragon.605 seats a fresh set, leaders and recruitment
-# candidates without the gestalt background ethic get it, and the country gets a new random name,
+# Then the unseated nodes are culled, every gestalt seat gets a real node
+# (enigmatic_seat_gestalt_nodes), leaders and recruitment candidates without the gestalt background
+# ethic get it, those of another species are moved onto the country's species, and the country gets
+# a new random name,
 # which vanilla's empire_name_format picks for its new government (the release named it for the
 # regular one). Leader and species traits are left as the release made them.
 enigmatic_repair_vassal = {
@@ -159,7 +259,7 @@ enigmatic_repair_vassal = {
 		set_leader_flag = culled_node
 		kill_leader = { show_notification = no }
 	}
-	# Only once the conversion took; on a hybrid, paragon.605 makes nodes it cannot seat.
+	# Only once the conversion took; on a hybrid, nodes cannot be seated.
 	if = {
 		limit = {
 			OR = {
@@ -167,7 +267,7 @@ enigmatic_repair_vassal = {
 				is_hive_empire = yes
 			}
 		}
-		country_event = { id = paragon.605 }
+		enigmatic_seat_gestalt_nodes = yes
 		# A gestalt's leaders all have the gestalt background ethic, but a released vassal's leaders
 		# and recruitment candidates were rolled for its regular authority and can have another.
 		every_owned_leader = {
@@ -178,6 +278,66 @@ enigmatic_repair_vassal = {
 			limit = { NOT = { has_ethic = ethic_gestalt_consciousness } }
 			change_background_ethic = ethic_gestalt_consciousness
 		}
+		# A gestalt's leaders are its own species, but the release can leave it leaders and candidates
+		# of other species (an organic official and envoys in a machine intelligence).
+		species = { save_event_target_as = enigmatic_main_species }
+		every_owned_leader = {
+			limit = { NOT = { is_same_species = event_target:enigmatic_main_species } }
+			change_species = event_target:enigmatic_main_species
+		}
+		every_pool_leader = {
+			limit = { NOT = { is_same_species = event_target:enigmatic_main_species } }
+			change_species = event_target:enigmatic_main_species
+		}
+		every_envoy = {	# every_owned_leader leaves envoys out (tried in-game 2026-12-11)
+			limit = { NOT = { is_same_species = event_target:enigmatic_main_species } }
+			change_species = event_target:enigmatic_main_species
+		}
 	}
 	set_name = random	# as vanilla's country_events_1.txt does for a country
+}
+
+# Scope: a machine intelligence or hive mind. Gives each of the four gestalt council seats a real
+# node, as vanilla's country_create_gestalt_councilor makes them (hidden, immortal, flagged
+# leader_death_events_blocked). The release seats the vassal's ordinary leaders on its council, and
+# change_government to a gestalt authority carries them over into the gestalt seats; vanilla's
+# paragon.605 then never replaces them, because it runs only when all four seats are empty.
+# unassign_leader cannot take them off (4.0.23 CUnassignLeaderEffect clears only CLeader's location,
+# not its council location; tried in-game 2026-12-09), so a node is created for every seat that holds
+# no node, empty or not, and its set_council_position seats it in the occupant's place:
+# CLeaderLocation::SetLeader fires on_leader_unassigned for a seat's previous leader. The displaced
+# leader stays the country's.
+enigmatic_seat_gestalt_nodes = {
+	if = {
+		limit = { enigmatic_lacks_gestalt_node = { POS = councilor_gestalt_growth } }
+		country_create_gestalt_councilor = {
+			CLASS = official
+			COUNCIL_POS = councilor_gestalt_growth
+			DESC = councilor_gestalt_growth_desc
+		}
+	}
+	if = {
+		limit = { enigmatic_lacks_gestalt_node = { POS = councilor_gestalt_cognitive } }
+		country_create_gestalt_councilor = {
+			CLASS = scientist
+			COUNCIL_POS = councilor_gestalt_cognitive
+			DESC = councilor_gestalt_cognitive_desc
+		}
+	}
+	if = {
+		limit = { enigmatic_lacks_gestalt_node = { POS = councilor_gestalt_legion } }
+		country_create_gestalt_councilor = {
+			CLASS = commander
+			COUNCIL_POS = councilor_gestalt_legion
+			DESC = councilor_gestalt_legion_desc
+		}
+	}
+	if = {
+		limit = { enigmatic_lacks_gestalt_node = { POS = councilor_gestalt_regulatory } }
+		country_create_gestalt_councilor = {
+			CLASS = official
+			COUNCIL_POS = councilor_gestalt_regulatory
+			DESC = councilor_gestalt_regulatory_desc
+		}
+	}
 }
