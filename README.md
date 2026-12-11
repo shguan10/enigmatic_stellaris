@@ -30,6 +30,45 @@ marked ENIGMATIC; recopy it after an update.
 and has no script, so it is out of date with vanilla. For example, current vanilla
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
 
+## Testing in-game
+
+`tools/ingame.sh <save> [console command]...` loads a save in a private game instance, runs the
+commands once it has loaded, prints every `log` effect line (tagged with the game date) and the
+`error.log` lines written meanwhile, then kills the game. About a minute a run, with no clicks.
+Assertions are console effects that log:
+
+```bash
+tools/ingame.sh korinthsupervisors10_-299008119/2290.04.05post2.sav 'event enigmatic.11' \
+  'effect every_subject = { if = { limit = { is_gestalt = yes is_machine_empire = no } log = "hybrid [This.GetName]" } }'
+```
+
+`fast_forward <days>` passes time synchronously, so day-delayed events can be tested in the same
+run. `--dump` also writes the whole gamestate as text (46 MB for a 2290 save; read it with
+`tools/pdx_script.py`), `--shot FILE` screenshots the game, `--keep` leaves it running.
+
+It uses its own user directory (`~/.local/share/Paradox Interactive/Stellaris-harness`), so the
+real profile's settings, saves and continue button are untouched, and it points that profile's mod
+at the checkout the script sits in, so a worktree tests its own branch without switching the one
+the real game loads. It renders in an invisible Xvfb on the NVIDIA card when `Xvfb` and VirtualGL's
+`vglrun` are installed, otherwise in a Xephyr window (software rendering, ~40 s to load).
+
+What the script relies on, from the 4.0.23 binary (`RunGame`, `CFrontEndIdler::UpdateInternal`,
+`CInGameIdler::RestoreDeviceObjects`) and tried:
+
+- `-igc=<command>` queues a console command; the queue runs once a loaded game starts rendering,
+  still paused on the save's date. `-overnight` queues `overnight` and `game_paused false` the same way.
+- `--continuelastsave` needs two dashes (one dash leaves the game at the main menu). It loads
+  `continue_game.json`'s `title` (relative to the user directory, no `.sav`), which the game
+  rewrites to point at every save or dump it writes.
+- `-userdir=<dir>` moves everything the game writes; the playset is that directory's
+  `dlc_load.json` and `mod/*.mod`; the launcher is not involved.
+- The game ignores SIGTERM while a game is loaded; the script follows it with SIGKILL.
+- `debug_dumpgamestate <x>` writes `save games/dump_<x>.sav.txt` in the user directory.
+- Unused so far: `commands_at_date.txt` (read through the VFS when the game state is created;
+  statements `<date> = "<command>"`, run on day ticks, not in multiplayer), `-quick=<save>`,
+  `rng_seed=`, the `run <file>` and `effect_file` console commands (a bare file name in the user
+  directory was not found).
+
 ## Disassembly
 
 `disasm/` (gitignored) holds `stellaris-4.0.23.asm`, the game binary's disassembly, for answering
