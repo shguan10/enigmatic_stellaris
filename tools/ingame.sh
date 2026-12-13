@@ -19,7 +19,8 @@
 # The game runs with its own user directory ($STELLARIS_HARNESS_DIR), so Shane's settings, saves,
 # logs and continue button are untouched, and it loads the mod from the checkout this script is in
 # (or $STELLARIS_MOD), so a worktree tests its own branch. STELLARIS_WITHOUT_MODS="mod/ugc_<id>.mod ..."
-# leaves those entries of the real playset out. Display: Xvfb + VirtualGL on the NVIDIA card when both are
+# leaves those entries of the real playset out; $STELLARIS_EXTRA_MODS (directories, colon-separated)
+# loads more mods after the playset's. Display: Xvfb + VirtualGL on the NVIDIA card when both are
 # installed (invisible, accelerated), else a Xephyr window (software rendering, ~40 s to load a
 # late-game save), else HARNESS_DISPLAY if set.
 set -u
@@ -78,6 +79,17 @@ grep -o '"mod/[^"]*\.mod"' "$UD/dlc_load.json" | tr -d '"' | while read -r m; do
 done
 sed -i "s|^path=.*|path=\"$MOD\"|" "$UD/mod/enigmatic.mod"
 grep -q "^path=\"$MOD\"" "$UD/mod/enigmatic.mod" || { echo "mod/enigmatic.mod not in the playset" >&2; exit 2; }
+# More mods, loaded after the playset's, from $STELLARIS_EXTRA_MODS (directories, colon-separated).
+n=0
+IFS=: read -r -a extra <<<"${STELLARIS_EXTRA_MODS:-}"
+for dir in "${extra[@]}"; do
+  [ -f "$dir/descriptor.mod" ] || { echo "no descriptor.mod in $dir" >&2; exit 2; }
+  n=$((n + 1))
+  { grep -v '^path=' "$dir/descriptor.mod"; echo; echo "path=\"$dir\""; } >"$UD/mod/harness_extra_$n.mod"
+  python3 -I -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p))
+d["enabled_mods"].append(sys.argv[2]); json.dump(d, open(p, "w"), indent=2)' \
+    "$UD/dlc_load.json" "mod/harness_extra_$n.mod"
+done
 
 cp "$save" "$UD/save games/harness/$(basename "$save")"
 # The game repoints continue_game.json at every save or dump it writes, so set it on every run.
