@@ -18,7 +18,8 @@
 #
 # The game runs with its own user directory ($STELLARIS_HARNESS_DIR), so Shane's settings, saves,
 # logs and continue button are untouched, and it loads the mod from the checkout this script is in
-# (or $STELLARIS_MOD), so a worktree tests its own branch. Display: Xvfb + VirtualGL on the NVIDIA card when both are
+# (or $STELLARIS_MOD), so a worktree tests its own branch; $STELLARIS_EXTRA_MODS (directories,
+# colon-separated) loads more mods after the playset's. Display: Xvfb + VirtualGL on the NVIDIA card when both are
 # installed (invisible, accelerated), else a Xephyr window (software rendering, ~40 s to load a
 # late-game save), else HARNESS_DISPLAY if set.
 set -u
@@ -36,14 +37,14 @@ while [ $# -gt 0 ]; do
     --dump) dump=1 ;;
     --shot) shot=$2; shift ;;
     --timeout) timeout=$2; shift ;;
-    -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
     --) shift; break ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) break ;;
   esac
   shift
 done
-[ $# -ge 1 ] || { sed -n '2,25p' "$0"; exit 2; }
+[ $# -ge 1 ] || { sed -n '2,24p' "$0"; exit 2; }
 save=$1; shift
 case $save in /*) ;; *) save="$REAL/save games/$save" ;; esac
 [ -f "$save" ] || { echo "no save at $save" >&2; exit 2; }
@@ -71,6 +72,17 @@ grep -o '"mod/[^"]*\.mod"' "$REAL/dlc_load.json" | tr -d '"' | while read -r m; 
 done
 sed -i "s|^path=.*|path=\"$MOD\"|" "$UD/mod/enigmatic.mod"
 grep -q "^path=\"$MOD\"" "$UD/mod/enigmatic.mod" || { echo "mod/enigmatic.mod not in the playset" >&2; exit 2; }
+# More mods, loaded after the playset's, from $STELLARIS_EXTRA_MODS (directories, colon-separated).
+n=0
+IFS=: read -r -a extra <<<"${STELLARIS_EXTRA_MODS:-}"
+for dir in "${extra[@]}"; do
+  [ -f "$dir/descriptor.mod" ] || { echo "no descriptor.mod in $dir" >&2; exit 2; }
+  n=$((n + 1))
+  { grep -v '^path=' "$dir/descriptor.mod"; echo; echo "path=\"$dir\""; } >"$UD/mod/harness_extra_$n.mod"
+  python3 -I -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p))
+d["enabled_mods"].append(sys.argv[2]); json.dump(d, open(p, "w"), indent=2)' \
+    "$UD/dlc_load.json" "mod/harness_extra_$n.mod"
+done
 
 cp "$save" "$UD/save games/harness/$(basename "$save")"
 # The game repoints continue_game.json at every save or dump it writes, so set it on every run.

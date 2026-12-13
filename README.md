@@ -53,7 +53,9 @@ run. `--dump` also writes the whole gamestate as text (46 MB for a 2290 save; re
 It uses its own user directory (`~/.local/share/Paradox Interactive/Stellaris-harness`), so the
 real profile's settings, saves and continue button are untouched, and it points that profile's mod
 at the checkout the script sits in (or `$STELLARIS_MOD`), so a worktree tests its own branch
-without switching the one the real game loads. It renders in an invisible Xvfb on the NVIDIA card
+without switching the one the real game loads. `STELLARIS_EXTRA_MODS=<dir>[:<dir>...]` loads
+more mods after the playset's, in that order, each from its own `descriptor.mod` (used to test
+the Gigastructures backport beside this mod). It renders in an invisible Xvfb on the NVIDIA card
 through VirtualGL's `vglrun` when both are installed (system.log then shows `OpenGL Version: 4.6.0
 NVIDIA`; ~40–50 s a run), otherwise in a Xephyr window with software rendering.
 
