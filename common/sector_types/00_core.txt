@@ -1,0 +1,42 @@
+# Hand copy of vanilla common/sector_types/00_core.txt (4.0.23), edits marked ENIGMATIC; recopy after
+# a game update. Same-named, so it replaces vanilla's file.
+core_sector = {
+
+	system_scores = {
+		base = 100
+		# ENIGMATIC: a human empire's core sector is its capital system only, so its other systems
+		# can found or join ordinary sectors and be released as vassals. A score at or below -1
+		# keeps a system out of a sector: NSectorManager::AddSystemToBestSector needs a score above
+		# -1 and CanSectorBeCreated skips scores below 0 (4.0.23 disassembly). Scope is the system.
+		modifier = {
+			factor = -1
+			exists = owner
+			owner = { is_ai = no }
+			NOT = {
+				any_system_planet = {
+					is_capital = yes
+					owner = { is_ai = no }
+				}
+			}
+		}
+	}
+
+	local_capital_scores = {
+		base = -1
+		modifier = {
+			factor = -100
+			is_capital = yes
+		}
+	}
+
+	resource_conversion_table = {
+		energy = 1
+		minerals = 1
+	}
+
+	resources = {
+		category = sector
+	}
+
+	max_jumps = 4
+}

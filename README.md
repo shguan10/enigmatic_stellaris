@@ -23,8 +23,17 @@ script after a game update, or the copy keeps the old vanilla text:
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
 techs, and produced `docs/tech-path-mega-engineering.md`.
 
-`interface/assign_trait_view.gui` is a hand copy of vanilla's file (4.0.23) with its edits
-marked ENIGMATIC; recopy it after an update.
+`interface/assign_trait_view.gui` and `common/sector_types/00_core.txt` are hand copies of
+vanilla's files (4.0.23) with their edits marked ENIGMATIC; recopy them after an update.
+
+## Binary patch
+
+`tools/patch_sector_spacing.py` edits the game binary itself, not the mod: it removes Create
+Sector's 4-jump spacing between sector capitals, a hardcoded literal no script can reach. Steam
+restores the original binary on every game update or file verification, so rerun it then
+(`--check` reports the state, `--revert` undoes it; the game must be closed). It refuses a binary
+whose bytes it does not recognise. The patch applies to AI empires too, and in multiplayer every
+player needs the same binary.
 
 `common/technology/00_fallen_empire_tech.txt` is a hand-edited copy of the 2025 vanilla file
 and has no script, so it is out of date with vanilla. For example, current vanilla
@@ -87,6 +96,20 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ```
 
 ## Changelog
+
+### 2026-12-13
+
+- **Release vassals from planets near your capital.** Vanilla forbids it twice over: the core
+  sector (every system within 4 jumps of the capital) can never be released, and Create Sector
+  refuses any planet within 4 jumps of another sector capital, your capital included ("Sector
+  Capitals need to be at least 5 jumps apart"). Your core sector is now your capital system
+  alone; systems you gain join an ordinary sector in range or stay outside any sector. AI
+  empires' core sectors are unchanged. The spacing rule is engine code: run
+  `tools/patch_sector_spacing.py` (see "Binary patch"; **AI too**), after which Create Sector
+  works on any planet outside a sector, and that sector can be released. In a game started
+  before this, the core keeps the systems it already has: remove a system from it in Edit Sector
+  mode, then create a sector there. (Console `rebuild_sectors` is no shortcut: it deletes every
+  sector of yours, the core included, and nothing recreates them.)
 
 ### 2026-12-09
 
