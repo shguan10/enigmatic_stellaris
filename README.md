@@ -97,6 +97,17 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ## Changelog
 
+### 2026-12-15
+
+- **Nanite Harvesters can be rebuilt where an old one left its deposits.** A harvester that
+  disappears without being dismantled, such as with a starbase that is captured or destroyed,
+  leaves its Nanotech Deposits behind on every rocky body. Vanilla then refuses a new harvester
+  in that system, because it needs a rocky body *without* such a deposit. For human empires it
+  now needs only a rocky body. The leftover deposits keep their growth stage, so the new
+  harvester's Nanotech-finish growth (every 5 years) carries on from where the old one stopped,
+  and its energy upkeep counts those stages as vanilla's does. Still one harvester per starbase
+  (the engine refuses a second, built or queued). AI empires keep vanilla's rule.
+
 ### 2026-12-13
 
 - **Release vassals from planets near your capital.** Vanilla forbids it twice over: the core

@@ -1,0 +1,84 @@
+# Vanilla nanite_harvester (common/starbase_buildings/00_starbase_buildings.txt, 4.0.23),
+# overridden by key. ENIGMATIC: for a human owner, a system whose rocky bodies all carry
+# Nanotech Deposits (left behind by an earlier harvester, e.g. in a captured or rebuilt system)
+# no longer refuses the building. The engine itself refuses a second harvester on the same
+# starbase ("Building already built on this Starbase"). AI owners keep vanilla's rule.
+
+nanite_harvester = {
+	icon = "GFX_starbase_nanite_harvester"
+	construction_days = 360
+
+	potential = {
+		exists = owner
+		owner = {
+			has_tradition = tr_nanotech_adopt
+		}
+		is_normal_starbase = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			fail_text = "requires_starport"
+			has_starbase_size >= starbase_starport
+		}
+
+		if = {
+			limit = {
+				owner = { is_ai = no }
+			}
+			custom_tooltip = {
+				fail_text = enigmatic_requires_planetoids_for_nanites
+				solar_system = {
+					any_system_planet = {
+						can_have_mineral_deposits = yes
+					}
+				}
+			}
+		}
+		else = {
+			custom_tooltip = {
+				fail_text = requires_planetoids_for_nanites
+				solar_system = {
+					any_system_planet = {
+						can_have_mineral_deposits = yes
+						NOT = { has_deposit = d_nanite_harvester_deposit }
+					}
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 500
+		}
+		upkeep = {
+			energy = 4
+			mult = value:nanotech_harvester_deposit_num
+		}
+	}
+
+	on_finished = {
+		solar_system = {
+			system_event = {
+				id = cybernetics.5050
+			}
+		}
+	}
+
+	on_destroyed = {
+		solar_system = {
+			system_event = {
+				id = cybernetics.5051
+			}
+		}
+	}
+
+	custom_tooltip = nanite_harvester_tooltip
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+		modifier = {}
+	}
+}

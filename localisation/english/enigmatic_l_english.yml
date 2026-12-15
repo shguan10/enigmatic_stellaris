@@ -68,3 +68,4 @@
  job_enigmatic_overlord_bio_trophy_servitor_plural:0 "$job_overlord_bio_trophy_plural$"
  job_enigmatic_overlord_bio_trophy_servitor_desc:0 "Our Overlord keeps a sanctuary of its own on our world. The organics in our care are lent to it for a while, and are pampered there twice over."
  mod_job_enigmatic_overlord_bio_trophy_servitor_add:0 "$job_overlord_bio_trophy$ Jobs"
+ enigmatic_requires_planetoids_for_nanites:0 "Requires an asteroid or a barren, toxic, molten or broken world."
