@@ -12,6 +12,7 @@ script after a game update, or the copy keeps the old vanilla text:
 |---|---|
 | `tools/make_player_empire_modifier.py` | `common/static_modifiers/00_static_modifiers.txt` |
 | `tools/make_subjugation_cb.py` | `common/casus_belli/00_casus_belli.txt` |
+| `tools/make_horror_stabilized.py` | `events/situation_events.txt` |
 | `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
@@ -98,6 +99,14 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ## Changelog
 
 ### 2026-12-15
+
+- **The Horrific Inverse Mass always stabilizes on a human planet.** If you kept studying (or
+  deifying) it past "Threshold to the Void", vanilla's "An End" turns the planet into a black
+  hole two times in three (the colony is destroyed), and otherwise gives it Inverse Mass
+  Stabilized (+50% unity and research from jobs). On a human-owned planet it is now always
+  stabilized, and the option's tooltip says so. This also applies to saves where the black
+  hole was already rolled, since the outcome is only applied when "An End" fires. AI planets
+  keep vanilla's odds.
 
 - **Nanite Harvesters can be rebuilt where an old one left its deposits.** A harvester that
   disappears without being dismantled, such as with a starbase that is captured or destroyed,
