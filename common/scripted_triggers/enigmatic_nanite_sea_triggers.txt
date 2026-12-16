@@ -1,0 +1,14 @@
+# ENIGMATIC. Planet scope: has one of the Nanite Sea deposits (common/deposits/enigmatic_nanite_sea_deposits.txt).
+enigmatic_has_nanite_sea = {
+	OR = {
+		has_deposit = d_enigmatic_nanite_sea_1
+		has_deposit = d_enigmatic_nanite_sea_2
+		has_deposit = d_enigmatic_nanite_sea_3
+		has_deposit = d_enigmatic_nanite_sea_4
+		has_deposit = d_enigmatic_nanite_sea_5
+		has_deposit = d_enigmatic_nanite_sea_6
+		has_deposit = d_enigmatic_nanite_sea_7
+		has_deposit = d_enigmatic_nanite_sea_8
+		has_deposit = d_enigmatic_nanite_sea_9
+	}
+}
