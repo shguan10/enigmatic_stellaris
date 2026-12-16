@@ -208,3 +208,66 @@ event = {
 		}
 	}
 }
+
+### Nanite Seas: every Nanite World gets a mining-station nanite deposit sized like a fully grown
+# Nanite Harvester deposit (common/deposits/enigmatic_nanite_sea_deposits.txt).
+# ENIGMATIC. on_planet_class_changed (This = planet). Vanilla changes the class in the middle of
+# effects that clear the planet's deposits next (Cetana's worlds: change_pc, then clear_deposits or
+# reset_planet), so the deposit is settled a day later.
+planet_event = {
+	id = nanites.12
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			is_planet_class = pc_gray_goo
+			enigmatic_has_nanite_sea = yes
+		}
+	}
+
+	immediate = {
+		planet_event = { id = nanites.13 days = 1 }
+	}
+}
+
+# A Nanite World without a Nanite Sea gets one; a planet with one that is no longer a Nanite World
+# (terraformed) loses it. Also on_planet_surveyed (This = planet), which catches the L-Cluster's
+# worlds: spawn_system creates them without a class change.
+planet_event = {
+	id = nanites.13
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			is_planet_class = pc_gray_goo
+			enigmatic_has_nanite_sea = yes
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = { is_planet_class = pc_gray_goo }
+			enigmatic_add_nanite_sea = yes
+		}
+		else = {
+			enigmatic_remove_nanite_sea = yes
+		}
+	}
+}
+
+# Every Nanite World already in the galaxy. on_game_start, and the console (`event nanites.14`)
+# for an older save.
+event = {
+	id = nanites.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_galaxy_planet = {
+			limit = { is_planet_class = pc_gray_goo }
+			enigmatic_add_nanite_sea = yes
+		}
+	}
+}

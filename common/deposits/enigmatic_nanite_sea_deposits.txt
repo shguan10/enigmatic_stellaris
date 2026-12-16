@@ -1,0 +1,131 @@
+# ENIGMATIC. Nanite Seas: the mining-station nanite deposit every Nanite World (pc_gray_goo: the
+# L-Cluster's, Cetana's, the Gray Tempest's) gets. One type per Nanite Harvester growth stage, each
+# producing what a fully grown harvester deposit (vanilla cybernetics.5054) makes on a body of that
+# size; enigmatic_add_nanite_sea picks the type by planet size:
+#   stage 1  size < 3     2 small deposits    0.2
+#   stage 2  size 3-6     4 small             0.4
+#   stage 3  size 7-8     8 small             0.8
+#   stage 4  size 9-11    1 regular           1.6
+#   stage 5  size 12-14   2 regular           3.2
+#   stage 6  size 15-17   4 regular           6.4
+#   stage 7  size 18-20   8 regular          12.8
+#   stage 8  size 21-24   1 large            25.6
+#   stage 9  size 25+     2 large            51.2
+# orbital_mining_deposits, like the harvester's, so the same station modifiers apply. AI too.
+
+d_enigmatic_nanite_sea_1 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 0.2
+		}
+	}
+	drop_weight = { weight = 0 }
+}
+
+d_enigmatic_nanite_sea_2 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 0.4
+		}
+	}
+	drop_weight = { weight = 0 }
+}
+
+d_enigmatic_nanite_sea_3 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 0.8
+		}
+	}
+	drop_weight = { weight = 0 }
+}
+
+d_enigmatic_nanite_sea_4 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 1.6
+		}
+	}
+	drop_weight = { weight = 0 }
+}
+
+d_enigmatic_nanite_sea_5 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 3.2
+		}
+	}
+	drop_weight = { weight = 0 }
+}
+
+d_enigmatic_nanite_sea_6 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 6.4
+		}
+	}
+	drop_weight = { weight = 0 }
+}
+
+d_enigmatic_nanite_sea_7 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 12.8
+		}
+	}
+	drop_weight = { weight = 0 }
+}
+
+d_enigmatic_nanite_sea_8 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 25.6
+		}
+	}
+	drop_weight = { weight = 0 }
+}
+
+d_enigmatic_nanite_sea_9 = {
+	icon = d_nanite_corpses
+	station = shipclass_mining_station
+	is_for_colonizable = no
+	resources = {
+		category = orbital_mining_deposits
+		produces = {
+			nanites = 51.2
+		}
+	}
+	drop_weight = { weight = 0 }
+}

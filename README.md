@@ -114,6 +114,13 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-16
 
+- **Nanite Worlds have a Nanite Sea to mine. AI too.** Every Nanite World (the L-Cluster's,
+  Cetana's, the Gray Tempest's) gets a deposit a mining station harvests for as many nanites as a
+  fully grown Nanite Harvester deposit makes on a body of that size: 3.2 at size 12, 12.8 at 18–20,
+  25.6 at 21–24, 51.2 at 25 and up. Station output modifiers apply to it as to the harvester's.
+  It replaces the small research-station nanite deposit some of them had. The worlds keep their
+  other deposits and stay terraforming candidates; terraforming one away removes its Nanite Sea. In a game already under way, run `event nanites.14` in the console once
+  to give the existing Nanite Worlds theirs.
 - **Nanite Harvesters grow every three years instead of five. AI too.** With the Nanotech traditions
   finished, each rocky body's deposit in a Nanite Harvester system now grows one stage every
   three years (it was every five), up to the same size-dependent cap. The finisher's tooltip

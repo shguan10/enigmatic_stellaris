@@ -1,0 +1,70 @@
+# ENIGMATIC. Nanite Seas (common/deposits/enigmatic_nanite_sea_deposits.txt). Planet scope.
+
+# Gives a planet without one the Nanite Sea for its size: the stage a Nanite Harvester deposit
+# stops growing at there (the size thresholds of vanilla cybernetics.5054). Also removes vanilla's
+# small research-station nanite deposit (d_nanites_deposit: rolled on L-Cluster bodies, added
+# outright to Cetana's worlds), so the Nanite Sea is the world's only nanite deposit and the Arc
+# Furnace, which skips bodies with a research deposit, counts the world.
+enigmatic_add_nanite_sea = {
+	every_deposit = {
+		limit = { is_deposit_type = d_nanites_deposit }
+		remove_deposit = yes
+	}
+	if = {
+		limit = { enigmatic_has_nanite_sea = no }
+		if = {
+			limit = { planet_size >= 25 }
+			add_deposit = d_enigmatic_nanite_sea_9
+		}
+		else_if = {
+			limit = { planet_size >= 21 }
+			add_deposit = d_enigmatic_nanite_sea_8
+		}
+		else_if = {
+			limit = { planet_size >= 18 }
+			add_deposit = d_enigmatic_nanite_sea_7
+		}
+		else_if = {
+			limit = { planet_size >= 15 }
+			add_deposit = d_enigmatic_nanite_sea_6
+		}
+		else_if = {
+			limit = { planet_size >= 12 }
+			add_deposit = d_enigmatic_nanite_sea_5
+		}
+		else_if = {
+			limit = { planet_size >= 9 }
+			add_deposit = d_enigmatic_nanite_sea_4
+		}
+		else_if = {
+			limit = { planet_size > 6 }
+			add_deposit = d_enigmatic_nanite_sea_3
+		}
+		else_if = {
+			limit = { planet_size >= 3 }
+			add_deposit = d_enigmatic_nanite_sea_2
+		}
+		else = {
+			add_deposit = d_enigmatic_nanite_sea_1
+		}
+	}
+}
+
+enigmatic_remove_nanite_sea = {
+	every_deposit = {
+		limit = {
+			OR = {
+				is_deposit_type = d_enigmatic_nanite_sea_1
+				is_deposit_type = d_enigmatic_nanite_sea_2
+				is_deposit_type = d_enigmatic_nanite_sea_3
+				is_deposit_type = d_enigmatic_nanite_sea_4
+				is_deposit_type = d_enigmatic_nanite_sea_5
+				is_deposit_type = d_enigmatic_nanite_sea_6
+				is_deposit_type = d_enigmatic_nanite_sea_7
+				is_deposit_type = d_enigmatic_nanite_sea_8
+				is_deposit_type = d_enigmatic_nanite_sea_9
+			}
+		}
+		remove_deposit = yes
+	}
+}
