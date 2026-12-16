@@ -1,0 +1,103 @@
+# ENIGMATIC: scoring for the Ideal System Locator's Arc Furnace search (sba_system_search.21).
+#
+# An Arc Furnace multiplies station_gatherers_produces_mult (+25% per level, +100% fully
+# upgraded) on every body that is not a star, not colonizable, not an astral scar and holds no
+# research deposit (enigmatic_af_boosted). ISL ranked systems by how many such bodies they have.
+#
+# A country that has adopted Nanotech (tr_nanotech_adopt) gets first the systems where a boosted
+# body already holds a nanite mining-station deposit, ordered by the nanites the boosted bodies
+# make once fully grown: the Nanite Harvester locator's model (enigmatic_nh_planet_state in
+# enigmatic_nanite_locator_effects.txt) over every boosted body a harvester grows
+# (enigmatic_nh_grows), plus each Nanite Sea, which is made at its world's full size. Their
+# current output is worked out too, for the text:
+#
+#   d_nanite_harvester_deposit          0.1   (Nanite Harvester growth, vanilla)
+#   d_nanite_harvester_deposit_regular  1.6
+#   d_nanite_harvester_deposit_large   25.6
+#   d_enigmatic_nanite_sea_<1..9>       0.2 * 2^(n-1)   (one per Nanite World, enigmatic_nanite_sea_effects.txt)
+#
+# The research-station d_nanites_deposit is left out: the furnace does not boost a body with one.
+
+# Planet scope. Sets enigmatic_af_n: nanites per month from this body's mining deposits now.
+enigmatic_af_planet_nanites = {
+	set_variable = { which = enigmatic_af_n value = 0 }
+	export_trigger_value_to_variable = {
+		trigger = count_deposits
+		parameters = { type = d_nanite_harvester_deposit }
+		variable = enigmatic_af_x
+	}
+	multiply_variable = { which = enigmatic_af_x value = 0.1 }
+	change_variable = { which = enigmatic_af_n value = enigmatic_af_x }
+	export_trigger_value_to_variable = {
+		trigger = count_deposits
+		parameters = { type = d_nanite_harvester_deposit_regular }
+		variable = enigmatic_af_x
+	}
+	multiply_variable = { which = enigmatic_af_x value = 1.6 }
+	change_variable = { which = enigmatic_af_n value = enigmatic_af_x }
+	export_trigger_value_to_variable = {
+		trigger = count_deposits
+		parameters = { type = d_nanite_harvester_deposit_large }
+		variable = enigmatic_af_x
+	}
+	multiply_variable = { which = enigmatic_af_x value = 25.6 }
+	change_variable = { which = enigmatic_af_n value = enigmatic_af_x }
+	enigmatic_af_planet_sea = yes
+	change_variable = { which = enigmatic_af_n value = enigmatic_af_s }
+}
+
+# Planet scope. Sets enigmatic_af_s: nanites per month from this body's Nanite Sea (0 without one).
+enigmatic_af_planet_sea = {
+	set_variable = { which = enigmatic_af_s value = 0 }
+	if = { limit = { has_deposit = d_enigmatic_nanite_sea_9 } set_variable = { which = enigmatic_af_s value = 51.2 } }
+	else_if = { limit = { has_deposit = d_enigmatic_nanite_sea_8 } set_variable = { which = enigmatic_af_s value = 25.6 } }
+	else_if = { limit = { has_deposit = d_enigmatic_nanite_sea_7 } set_variable = { which = enigmatic_af_s value = 12.8 } }
+	else_if = { limit = { has_deposit = d_enigmatic_nanite_sea_6 } set_variable = { which = enigmatic_af_s value = 6.4 } }
+	else_if = { limit = { has_deposit = d_enigmatic_nanite_sea_5 } set_variable = { which = enigmatic_af_s value = 3.2 } }
+	else_if = { limit = { has_deposit = d_enigmatic_nanite_sea_4 } set_variable = { which = enigmatic_af_s value = 1.6 } }
+	else_if = { limit = { has_deposit = d_enigmatic_nanite_sea_3 } set_variable = { which = enigmatic_af_s value = 0.8 } }
+	else_if = { limit = { has_deposit = d_enigmatic_nanite_sea_2 } set_variable = { which = enigmatic_af_s value = 0.4 } }
+	else_if = { limit = { has_deposit = d_enigmatic_nanite_sea_1 } set_variable = { which = enigmatic_af_s value = 0.2 } }
+}
+
+# System scope, ROOT = the searching country. Sets:
+#   sba_arc_furnace_bodies  bodies the furnace would boost (ISL's old score)
+#   enigmatic_af_max        nanites per month from those bodies once fully grown (0 unless the
+#                           country has Nanotech and one of them holds a nanite mining deposit)
+#   enigmatic_af_nanites    the same now
+#   sba_arc_furnace_var     the sort key: bodies, plus 1000 per fully grown nanite, so any nanite
+#                           system (0.1 or more, i.e. 100+) outranks every other one
+enigmatic_af_system_score = {
+	export_trigger_value_to_variable = {
+		trigger = count_system_planet
+		parameters = {
+			limit = { enigmatic_af_boosted = yes }
+		}
+		variable = sba_arc_furnace_bodies
+	}
+	set_variable = { which = enigmatic_af_max value = 0 }
+	set_variable = { which = enigmatic_af_nanites value = 0 }
+	if = {
+		limit = {
+			root = { has_tradition = tr_nanotech_adopt }
+			any_system_planet = {
+				enigmatic_af_boosted = yes
+				enigmatic_af_has_nanite_mining_deposit = yes
+			}
+		}
+		every_system_planet = {
+			limit = { enigmatic_af_boosted = yes }
+			enigmatic_af_planet_nanites = yes
+			prev = { change_variable = { which = enigmatic_af_nanites value = prev.enigmatic_af_n } }
+			prev = { change_variable = { which = enigmatic_af_max value = prev.enigmatic_af_s } }
+			if = {
+				limit = { enigmatic_nh_grows = yes }
+				enigmatic_nh_planet_state = yes
+				prev = { change_variable = { which = enigmatic_af_max value = prev.enigmatic_nh_out } }
+			}
+		}
+	}
+	set_variable = { which = sba_arc_furnace_var value = enigmatic_af_max }
+	multiply_variable = { which = sba_arc_furnace_var value = 1000 }
+	change_variable = { which = sba_arc_furnace_var value = sba_arc_furnace_bodies }
+}

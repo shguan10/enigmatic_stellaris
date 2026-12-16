@@ -35,12 +35,16 @@
 
 # Arc Furnace Site Locator
  sba_system_search.21.name: "$orbital_arc_furnace_4$ Sites Located"
- sba_system_search.21.desc: "$orbital_arc_furnace_4$ capacity: $sba_arc_furnace_cap$\n\nThese are the systems with the most potential value for an $orbital_arc_furnace_4$.\n\nKeep in mind that an $orbital_arc_furnace_4$ does not improve the output of mining stations built over stars.\n\n$sba_change_goto_system$"
- sba_system_search.21.a: "[event_target:sba_arc_furnace_system_0.GetName] (§Y[event_target:sba_arc_furnace_system_0.sba_arc_furnace_var]§! minable bodies)"
- sba_system_search.21.b: "[event_target:sba_arc_furnace_system_1.GetName] (§Y[event_target:sba_arc_furnace_system_1.sba_arc_furnace_var]§! minable bodies)"
- sba_system_search.21.c: "[event_target:sba_arc_furnace_system_2.GetName] (§Y[event_target:sba_arc_furnace_system_2.sba_arc_furnace_var]§! minable bodies)"
- sba_system_search.21.d: "[event_target:sba_arc_furnace_system_3.GetName] (§Y[event_target:sba_arc_furnace_system_3.sba_arc_furnace_var]§! minable bodies)"
- sba_system_search.21.e: "[event_target:sba_arc_furnace_system_4.GetName] (§Y[event_target:sba_arc_furnace_system_4.sba_arc_furnace_var]§! minable bodies)"
+ sba_system_search.21.desc: "$orbital_arc_furnace_4$ capacity: $sba_arc_furnace_cap$\n\nThese are the systems with the most potential value for an $orbital_arc_furnace_4$.\n\nKeep in mind that an $orbital_arc_furnace_4$ does not improve the output of mining stations built over stars.\n\n[Root.EnigmaticArcFurnaceNaniteNote]$sba_change_goto_system$"
+ sba_system_search.21.a: "[event_target:sba_arc_furnace_system_0.EnigmaticArcFurnaceString]"
+ sba_system_search.21.b: "[event_target:sba_arc_furnace_system_1.EnigmaticArcFurnaceString]"
+ sba_system_search.21.c: "[event_target:sba_arc_furnace_system_2.EnigmaticArcFurnaceString]"
+ sba_system_search.21.d: "[event_target:sba_arc_furnace_system_3.EnigmaticArcFurnaceString]"
+ sba_system_search.21.e: "[event_target:sba_arc_furnace_system_4.EnigmaticArcFurnaceString]"
+ enigmatic_af_option: "[solar_system.GetName] (§Y[solar_system.sba_arc_furnace_bodies]§! minable bodies)"
+ enigmatic_af_option_nanites: "[solar_system.GetName] (§Y[solar_system.sba_arc_furnace_bodies]§! minable bodies, £nanites£§Y[solar_system.enigmatic_af_max]§! when grown, §Y[solar_system.enigmatic_af_nanites]§! now)"
+ enigmatic_af_nanite_note: "Because we have adopted Nanotech, systems whose minable bodies already hold nanite mining deposits ($sm_nanite_harvester$ deposits or Nanite Seas) are listed first, by the £nanites£ those bodies make once every $sm_nanite_harvester$ deposit has grown as far as its body's size allows (as in the $sm_nanite_harvester$ search). A fully upgraded $orbital_arc_furnace_4$ doubles it.\n\n"
+ enigmatic_af_empty: ""
 
 # Dyson Swarm Site Locator
 #  decision_locate_dyson_swarm_systems: "$dyson_swarm_3$ System Locator"
