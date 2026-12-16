@@ -21,9 +21,15 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_civic_copy.py` | `common/scripted_effects/enigmatic_civic_copy_effects.txt` (not a vanilla copy: one check per vanilla civic) |
 | `tools/make_node_trait_cleanup.py` | `common/scripted_effects/enigmatic_node_trait_effects.txt` (not a vanilla copy: one removal per non-councilor leader trait) |
 | `tools/make_tech_tiers.py` | `localisation/english/replace/enigmatic_tech_tiers_l_english.yml` (not a vanilla copy: every tech name with its tier, and the Research Record text), `common/scripted_effects/enigmatic_tech_tier_effects.txt` (one check per tech) |
+| `tools/make_nanite_locator_cdf.py` | `common/scripted_effects/enigmatic_nanite_locator_cdf.txt` (not a vanilla copy: the chance a Nanotech Deposit has finished growing after so many pulses, for the Nanite Harvester site search) |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
 techs, and produced `docs/tech-path-mega-engineering.md`.
+
+The `sba_*` files are the Ideal System Locator 1.09 (Workshop 3243319558, by its own author),
+folded in verbatim at its own paths (English only) and then edited where marked ENIGMATIC. Keep
+the Workshop item out of the playset: loaded after this mod, its same-named files would replace
+the edited ones.
 
 `interface/assign_trait_view.gui` and `common/sector_types/00_core.txt` are hand copies of
 vanilla's files (4.0.23) with their edits marked ENIGMATIC; recopy them after an update.
@@ -56,6 +62,12 @@ tools/ingame.sh korinthsupervisors10_-299008119/2290.04.05post2.sav 'event enigm
 **The game writes each distinct `log` text once per session** (tried: five `log` calls, three
 distinct texts, three lines), so a repeated line such as `log = "councilor"` silently vanishes after
 its first use. Put something unique in every line, such as `[This.GetName]`, or read the dump.
+
+`STELLARIS_WITHOUT_MODS="mod/ugc_<id>.mod ..."` leaves those entries of the real playset out of
+the run. A console `effect` that reads variables logs "Variable … is not set" for each read even
+when the variable is set and the value read is right; the same effect run from an event logs
+nothing (tried 2026-12-15; presumably the console evaluates the effect once for its tooltip
+first). Fire an event when error.log matters.
 
 `fast_forward <days>` passes time synchronously, so day-delayed events can be tested in the same
 run. `--dump` also writes the whole gamestate as text (46 MB for a 2290 save; read it with
@@ -100,6 +112,16 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ## Changelog
 
 ### 2026-12-15
+
+- **The Ideal System Locator is part of this mod**, so remove the Workshop item from the playset.
+  Its Nanite Harvester search now ranks systems by what their Nanotech Deposits make once fully
+  grown, instead of by how many rocky bodies they have. With Nanotech finished, each body's
+  deposit grows a stage every five years while it has a mining station, up to a cap set by its
+  size, so a system of size-25 worlds ends up far ahead of one with more but smaller bodies. Each
+  listed system shows that final monthly nanite output and how many years after the harvester
+  is finished it takes to get there: the expected time (stages past the fourth succeed only half
+  the time) and the time if every roll succeeds. Bodies left at a stage by an earlier harvester
+  count from that stage, and systems that already have or are building a harvester are left out.
 
 - **Shroudwalker divinations always end (AI too, a vanilla bug fix).** A Sign of the Visitor or
   Locus divination during which no divination event happened ends with "Opaque Veil" (the

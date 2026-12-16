@@ -18,7 +18,8 @@
 #
 # The game runs with its own user directory ($STELLARIS_HARNESS_DIR), so Shane's settings, saves,
 # logs and continue button are untouched, and it loads the mod from the checkout this script is in
-# (or $STELLARIS_MOD), so a worktree tests its own branch. Display: Xvfb + VirtualGL on the NVIDIA card when both are
+# (or $STELLARIS_MOD), so a worktree tests its own branch. STELLARIS_WITHOUT_MODS="mod/ugc_<id>.mod ..."
+# leaves those entries of the real playset out. Display: Xvfb + VirtualGL on the NVIDIA card when both are
 # installed (invisible, accelerated), else a Xephyr window (software rendering, ~40 s to load a
 # late-game save), else HARNESS_DISPLAY if set.
 set -u
@@ -65,8 +66,14 @@ if [ ! -f "$UD/settings.txt" ]; then
 fi
 # Same playset as the real profile, with this checkout as the mod.
 cp "$REAL/dlc_load.json" "$UD/dlc_load.json"
+# STELLARIS_WITHOUT_MODS="mod/ugc_123.mod ...": leave those playset entries out.
+for m in ${STELLARIS_WITHOUT_MODS:-}; do
+  grep -q "\"$m\"" "$UD/dlc_load.json" || { echo "$m is not in the playset" >&2; exit 2; }
+  sed -i "\|\"$m\"|d" "$UD/dlc_load.json"
+done
+sed -i -z 's/,\(\n[[:space:]]*\]\)/\1/' "$UD/dlc_load.json"  # the entry removed may have been the last
 rm -f "$UD"/mod/*.mod
-grep -o '"mod/[^"]*\.mod"' "$REAL/dlc_load.json" | tr -d '"' | while read -r m; do
+grep -o '"mod/[^"]*\.mod"' "$UD/dlc_load.json" | tr -d '"' | while read -r m; do
   cp "$REAL/$m" "$UD/$m"
 done
 sed -i "s|^path=.*|path=\"$MOD\"|" "$UD/mod/enigmatic.mod"

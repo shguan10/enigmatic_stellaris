@@ -1,0 +1,6 @@
+# ENIGMATIC: a body a Nanite Harvester gives a Nanotech Deposit (vanilla cybernetics.5050's test,
+# less its "not already holding one": leftover deposits keep growing from their stage).
+enigmatic_nh_grows = {
+	can_have_mineral_deposits = yes
+	NOT = { has_deposit_for = shipclass_research_station }
+}
