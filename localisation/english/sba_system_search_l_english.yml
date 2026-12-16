@@ -66,12 +66,15 @@
 
 # Nanite Harvester site locator
  sba_system_search.51.name: "$sm_nanite_harvester$ Sites Located"
- sba_system_search.51.desc: "These are the systems which will get the most deposits from a $sm_nanite_harvester$.\n\nKeep in mind that which systems are the best depends on the size of their planets, since the maximum potential of a nanite deposit doubles every £planetsize£ §Y+3§! planet size up to £planetsize£ §Y21§!, and once more at £planetsize£ §Y25§!. Asteroids and most moons will never reach the minimum £planetsize£ §Y12§! planet size required to spawn $nanite_swarmer_plural$.\n\n$sba_change_goto_system$"
- sba_system_search.51.a: "[event_target:sba_nanite_harvester_system_0.GetName] (§Y[event_target:sba_nanite_harvester_system_0.sba_nanite_harvester_var]§! harvestable bodies)"
- sba_system_search.51.b: "[event_target:sba_nanite_harvester_system_1.GetName] (§Y[event_target:sba_nanite_harvester_system_1.sba_nanite_harvester_var]§! harvestable bodies)"
- sba_system_search.51.c: "[event_target:sba_nanite_harvester_system_2.GetName] (§Y[event_target:sba_nanite_harvester_system_2.sba_nanite_harvester_var]§! harvestable bodies)"
- sba_system_search.51.d: "[event_target:sba_nanite_harvester_system_3.GetName] (§Y[event_target:sba_nanite_harvester_system_3.sba_nanite_harvester_var]§! harvestable bodies)"
- sba_system_search.51.e: "[event_target:sba_nanite_harvester_system_4.GetName] (§Y[event_target:sba_nanite_harvester_system_4.sba_nanite_harvester_var]§! harvestable bodies)"
+ sba_system_search.51.desc: "These are the systems whose $sm_nanite_harvester$ deposits will be worth the most once fully grown.\n\n[Root.EnigmaticNaniteFinisherNote]With Nanotech finished, every five years each rocky body's deposit grows one stage while the body has a mining station, until it reaches the last stage its size allows. Fully grown output per body by £planetsize£ size: §Y25+§! £nanites£§Y51.2§!, §Y21§! §Y25.6§!, §Y18§! §Y12.8§!, §Y15§! §Y6.4§!, §Y12§! §Y3.2§!, §Y9§! §Y1.6§!, §Y7§! §Y0.8§!, §Y3§! §Y0.4§!, smaller §Y0.2§!.\n\nThe first four stages come one per five-year pulse; each later stage has a 50% chance per pulse. So the years shown are the expected time until every body in the system has finished, and the time if every roll succeeds, counted from the harvester's completion. Bodies left at a stage by an earlier harvester carry on from it. Systems that already have a harvester are not listed.\n\n$sba_change_goto_system$"
+ sba_system_search.51.a: "[event_target:sba_nanite_harvester_system_0.EnigmaticNaniteHarvesterString]"
+ sba_system_search.51.b: "[event_target:sba_nanite_harvester_system_1.EnigmaticNaniteHarvesterString]"
+ sba_system_search.51.c: "[event_target:sba_nanite_harvester_system_2.EnigmaticNaniteHarvesterString]"
+ sba_system_search.51.d: "[event_target:sba_nanite_harvester_system_3.EnigmaticNaniteHarvesterString]"
+ sba_system_search.51.e: "[event_target:sba_nanite_harvester_system_4.EnigmaticNaniteHarvesterString]"
+ enigmatic_nh_option: "[solar_system.GetName]: £nanites£§Y[solar_system.enigmatic_nh_max]§! when grown, in ~§Y[solar_system.enigmatic_nh_exp_years]§! years (§Y[solar_system.enigmatic_nh_best_years]§! at best)"
+ enigmatic_nh_no_finisher: "§RWe have not finished the Nanotech tradition, so deposits will not grow yet.§!\n\n"
+ enigmatic_nh_empty: ""
 
 
  sba_system_search.52.desc: "These are the best systems for potential $sm_nanite_harvester_plural$.\n\n$sba_change_goto_system$"

@@ -1,0 +1,164 @@
+# ENIGMATIC: long-term scoring for the Ideal System Locator's Nanite Harvester search
+# (sba_system_search.51, via sba_nanite_harvester_site_search_effect).
+#
+# Model of vanilla (4.0.23) growth: cybernetics.5050 gives every body passing
+# enigmatic_nh_grows a Nanotech Deposit when the harvester is finished (stage 0), and
+# cybernetics.5054, on every five-year pulse while the owner has tr_nanotech_finish and the body
+# has a mining station, moves it one stage on, recorded in the flag nanites_doubled_<stage>:
+#
+#   stage   deposits     nanites   needs planet size   chance per pulse
+#     0     1 small        0.1
+#     1     2 small        0.2           any                 100%
+#     2     4 small        0.4           >= 3                100%
+#     3     8 small        0.8           >= 7                100%
+#     4     1 regular      1.6           >= 9                100%
+#     5     2 regular      3.2           >= 12                50%
+#     6     4 regular      6.4           >= 15                50%
+#     7     8 regular     12.8           >= 18                50%
+#     8     1 large       25.6           >= 21                50%
+#     9     2 large       51.2           >= 25                50%
+#
+# Deposit outputs are d_nanite_harvester_deposit (0.1), _regular (1.6) and _large (25.6).
+# A body carrying leftover stages from an earlier harvester (see
+# common/starbase_buildings/zz_enigmatic_nanite_harvester.txt) carries on from its flag.
+
+# Planet scope. Sets:
+#   enigmatic_nh_s    current stage (0 without a flag)
+#   enigmatic_nh_f    final stage: the last one the planet's size allows, or the current one
+#   enigmatic_nh_d    pulses still needed for the certain stages (up to 4)
+#   enigmatic_nh_r    50% stages still to go (past 4)
+#   enigmatic_nh_out  nanites per month once at the final stage
+enigmatic_nh_planet_state = {
+	set_variable = { which = enigmatic_nh_s value = 0 }
+	if = { limit = { has_planet_flag = nanites_doubled_1 } set_variable = { which = enigmatic_nh_s value = 1 } }
+	if = { limit = { has_planet_flag = nanites_doubled_2 } set_variable = { which = enigmatic_nh_s value = 2 } }
+	if = { limit = { has_planet_flag = nanites_doubled_3 } set_variable = { which = enigmatic_nh_s value = 3 } }
+	if = { limit = { has_planet_flag = nanites_doubled_4 } set_variable = { which = enigmatic_nh_s value = 4 } }
+	if = { limit = { has_planet_flag = nanites_doubled_5 } set_variable = { which = enigmatic_nh_s value = 5 } }
+	if = { limit = { has_planet_flag = nanites_doubled_6 } set_variable = { which = enigmatic_nh_s value = 6 } }
+	if = { limit = { has_planet_flag = nanites_doubled_7 } set_variable = { which = enigmatic_nh_s value = 7 } }
+	if = { limit = { has_planet_flag = nanites_doubled_8 } set_variable = { which = enigmatic_nh_s value = 8 } }
+	if = { limit = { has_planet_flag = nanites_doubled_9 } set_variable = { which = enigmatic_nh_s value = 9 } }
+
+	# Last stage the size allows.
+	if = { limit = { planet_size >= 25 } set_variable = { which = enigmatic_nh_f value = 9 } }
+	else_if = { limit = { planet_size >= 21 } set_variable = { which = enigmatic_nh_f value = 8 } }
+	else_if = { limit = { planet_size >= 18 } set_variable = { which = enigmatic_nh_f value = 7 } }
+	else_if = { limit = { planet_size >= 15 } set_variable = { which = enigmatic_nh_f value = 6 } }
+	else_if = { limit = { planet_size >= 12 } set_variable = { which = enigmatic_nh_f value = 5 } }
+	else_if = { limit = { planet_size >= 9 } set_variable = { which = enigmatic_nh_f value = 4 } }
+	else_if = { limit = { planet_size >= 7 } set_variable = { which = enigmatic_nh_f value = 3 } }
+	else_if = { limit = { planet_size >= 3 } set_variable = { which = enigmatic_nh_f value = 2 } }
+	else = { set_variable = { which = enigmatic_nh_f value = 1 } }
+	# A body already past that keeps its stage.
+	set_variable = { which = enigmatic_nh_x value = enigmatic_nh_s }
+	subtract_variable = { which = enigmatic_nh_x value = enigmatic_nh_f }
+	if = {
+		limit = { check_variable = { which = enigmatic_nh_x value > 0 } }
+		set_variable = { which = enigmatic_nh_f value = enigmatic_nh_s }
+	}
+
+	# d = max(0, min(f, 4) - s)
+	set_variable = { which = enigmatic_nh_d value = enigmatic_nh_f }
+	if = {
+		limit = { check_variable = { which = enigmatic_nh_d value > 4 } }
+		set_variable = { which = enigmatic_nh_d value = 4 }
+	}
+	subtract_variable = { which = enigmatic_nh_d value = enigmatic_nh_s }
+	if = {
+		limit = { check_variable = { which = enigmatic_nh_d value < 0 } }
+		set_variable = { which = enigmatic_nh_d value = 0 }
+	}
+	# r = max(0, f - max(s, 4))
+	set_variable = { which = enigmatic_nh_x value = enigmatic_nh_s }
+	if = {
+		limit = { check_variable = { which = enigmatic_nh_x value < 4 } }
+		set_variable = { which = enigmatic_nh_x value = 4 }
+	}
+	set_variable = { which = enigmatic_nh_r value = enigmatic_nh_f }
+	subtract_variable = { which = enigmatic_nh_r value = enigmatic_nh_x }
+	if = {
+		limit = { check_variable = { which = enigmatic_nh_r value < 0 } }
+		set_variable = { which = enigmatic_nh_r value = 0 }
+	}
+
+	# Output at the final stage.
+	if = { limit = { check_variable = { which = enigmatic_nh_f value = 9 } } set_variable = { which = enigmatic_nh_out value = 51.2 } }
+	else_if = { limit = { check_variable = { which = enigmatic_nh_f value = 8 } } set_variable = { which = enigmatic_nh_out value = 25.6 } }
+	else_if = { limit = { check_variable = { which = enigmatic_nh_f value = 7 } } set_variable = { which = enigmatic_nh_out value = 12.8 } }
+	else_if = { limit = { check_variable = { which = enigmatic_nh_f value = 6 } } set_variable = { which = enigmatic_nh_out value = 6.4 } }
+	else_if = { limit = { check_variable = { which = enigmatic_nh_f value = 5 } } set_variable = { which = enigmatic_nh_out value = 3.2 } }
+	else_if = { limit = { check_variable = { which = enigmatic_nh_f value = 4 } } set_variable = { which = enigmatic_nh_out value = 1.6 } }
+	else_if = { limit = { check_variable = { which = enigmatic_nh_f value = 3 } } set_variable = { which = enigmatic_nh_out value = 0.8 } }
+	else_if = { limit = { check_variable = { which = enigmatic_nh_f value = 2 } } set_variable = { which = enigmatic_nh_out value = 0.4 } }
+	else = { set_variable = { which = enigmatic_nh_out value = 0.2 } }
+	# Past stage 3 no stage removes small deposits, and cybernetics.5050 gives a body without one
+	# a new one, so a body already past it keeps at least one.
+	if = {
+		limit = { check_variable = { which = enigmatic_nh_s value >= 4 } }
+		export_trigger_value_to_variable = {
+			trigger = count_deposits
+			parameters = { type = d_nanite_harvester_deposit }
+			variable = enigmatic_nh_x
+		}
+		if = {
+			limit = { check_variable = { which = enigmatic_nh_x value < 1 } }
+			set_variable = { which = enigmatic_nh_x value = 1 }
+		}
+		multiply_variable = { which = enigmatic_nh_x value = 0.1 }
+		change_variable = { which = enigmatic_nh_out value = enigmatic_nh_x }
+	}
+}
+
+# System scope. Sets:
+#   enigmatic_nh_max    nanites per month once every body has finished growing
+#   enigmatic_nh_best   pulses until then if every 50% roll succeeds
+enigmatic_nh_system_score = {
+	set_variable = { which = enigmatic_nh_max value = 0 }
+	set_variable = { which = enigmatic_nh_best value = 0 }
+	every_system_planet = {
+		limit = { enigmatic_nh_grows = yes }
+		enigmatic_nh_planet_state = yes
+		prev = { change_variable = { which = enigmatic_nh_max value = prev.enigmatic_nh_out } }
+		set_variable = { which = enigmatic_nh_x value = enigmatic_nh_d }
+		change_variable = { which = enigmatic_nh_x value = enigmatic_nh_r }
+		set_variable = { which = enigmatic_nh_y value = enigmatic_nh_x }
+		subtract_variable = { which = enigmatic_nh_y value = prev.enigmatic_nh_best }
+		if = {
+			limit = { check_variable = { which = enigmatic_nh_y value > 0 } }
+			prev = { set_variable = { which = enigmatic_nh_best value = prev.enigmatic_nh_x } }
+		}
+	}
+}
+
+# System scope, after enigmatic_nh_system_score. Sets, in years after the harvester is finished
+# (five per pulse):
+#   enigmatic_nh_exp_years   expected time until every body has finished growing, rounded:
+#                            E[max over bodies] = sum over t >= 0 of (1 - prod P(body done by t))
+#   enigmatic_nh_best_years  the same if every 50% roll succeeds
+enigmatic_nh_system_years = {
+	set_variable = { which = enigmatic_nh_exp_years value = 0 }
+	set_variable = { which = enigmatic_nh_t value = 0 }
+	set_variable = { which = enigmatic_nh_prod value = 0 }
+	while = {
+		limit = {
+			check_variable = { which = enigmatic_nh_prod value < 1 }
+			check_variable = { which = enigmatic_nh_t value < 60 }
+		}
+		set_variable = { which = enigmatic_nh_prod value = 1 }
+		every_system_planet = {
+			limit = { enigmatic_nh_grows = yes }
+			set_variable = { which = enigmatic_nh_m value = prev.enigmatic_nh_t }
+			subtract_variable = { which = enigmatic_nh_m value = enigmatic_nh_d }
+			enigmatic_nh_cdf = yes
+			prev = { multiply_variable = { which = enigmatic_nh_prod value = prev.enigmatic_nh_cdf } }
+		}
+		change_variable = { which = enigmatic_nh_exp_years value = 1 }
+		subtract_variable = { which = enigmatic_nh_exp_years value = enigmatic_nh_prod }
+		change_variable = { which = enigmatic_nh_t value = 1 }
+	}
+	multiply_variable = { which = enigmatic_nh_exp_years value = 5 }
+	round_variable = enigmatic_nh_exp_years
+	set_variable = { which = enigmatic_nh_best_years value = enigmatic_nh_best }
+	multiply_variable = { which = enigmatic_nh_best_years value = 5 }
+}

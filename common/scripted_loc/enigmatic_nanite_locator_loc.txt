@@ -1,0 +1,17 @@
+# ENIGMATIC: texts for the Ideal System Locator's Nanite Harvester search (sba_system_search.51).
+
+defined_text = {
+	name = EnigmaticNaniteHarvesterString
+	default = enigmatic_nh_option
+}
+
+defined_text = {
+	name = EnigmaticNaniteFinisherNote
+	text = {
+		trigger = {
+			NOT = { has_tradition = tr_nanotech_finish }
+		}
+		localization_key = enigmatic_nh_no_finisher
+	}
+	default = enigmatic_nh_empty
+}

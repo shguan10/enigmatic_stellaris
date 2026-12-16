@@ -280,11 +280,15 @@ sba_dyson_swarm_site_search_effect_3 = {
 	}
 }
 
+# ENIGMATIC: ranks systems by their Nanotech Deposits' output once fully grown (Nanotech
+# finisher, every 5 years, capped by each body's size) instead of by how many rocky bodies they
+# have, skips systems that already have or are building a harvester, and works out how long the
+# growth takes for the five it lists. The model is in enigmatic_nanite_locator_effects.txt.
 sba_nanite_harvester_site_search_effect = {
 	optimize_memory
-	set_variable = {
-		which = sba_num_nanite_harvester_systems
-		value = 0
+	every_system = {
+		limit = { has_star_flag = sba_nanite_harvester_search_flag@root }
+		remove_star_flag = sba_nanite_harvester_search_flag@root
 	}
 	every_system = { # every_system_within_border = {
 		limit = {
@@ -294,118 +298,46 @@ sba_nanite_harvester_site_search_effect = {
 			which = sba_nanite_harvester_var
 			value = 0
 		}
-		export_trigger_value_to_variable = {
-			trigger = count_system_planet
-			parameters = {
-				limit = {
-					can_have_mineral_deposits = yes
-					NOR = {
-						has_deposit_for = shipclass_research_station
-						has_deposit = d_nanite_harvester_deposit
+		if = {
+			limit = {
+				NAND = {
+					exists = starbase
+					starbase = {
+						OR = {
+							has_starbase_building = nanite_harvester
+							is_starbase_building_building = nanite_harvester
+						}
 					}
 				}
 			}
-			variable = sba_nanite_harvester_var
-		}
-		if = {
-			limit = {
-				check_variable = {
-					which = sba_nanite_harvester_var
-					value > 0
-				}
-			}
-			prev = {
-				change_variable = {
-					which = sba_num_nanite_harvester_systems
-					value = 1
-				}
-			}
+			enigmatic_nh_system_score = yes
+			# Ties go to the system that gets there sooner.
+			set_variable = { which = sba_nanite_harvester_var value = enigmatic_nh_best }
+			multiply_variable = { which = sba_nanite_harvester_var value = -0.001 }
+			change_variable = { which = sba_nanite_harvester_var value = enigmatic_nh_max }
 		}
 	}
-	if = {
+	sba_nanite_harvester_site_pick = { POSITION = 0 }
+	sba_nanite_harvester_site_pick = { POSITION = 1 }
+	sba_nanite_harvester_site_pick = { POSITION = 2 }
+	sba_nanite_harvester_site_pick = { POSITION = 3 }
+	sba_nanite_harvester_site_pick = { POSITION = 4 }
+}
+sba_nanite_harvester_site_pick = {
+	ordered_system = {
+		position = $POSITION$
+		order_by = sba_nanite_harvester_var
 		limit = {
+			sba_should_search_system = yes
+			is_variable_set = sba_nanite_harvester_var
 			check_variable = {
-				which = sba_num_nanite_harvester_systems
+				which = sba_nanite_harvester_var
 				value > 0
 			}
 		}
-		ordered_system = { # ordered_system_within_border = {
-			position = 0
-			order_by = sba_nanite_harvester_var
-			save_event_target_as = sba_nanite_harvester_system_0
-			set_star_flag = sba_nanite_harvester_search_flag@root
-			limit = {
-				sba_should_search_system = yes
-			}
-		}
-	}
-	if = {
-		limit = {
-			check_variable = {
-				which = sba_num_nanite_harvester_systems
-				value > 1
-			}
-		}
-		ordered_system = { # ordered_system_within_border = {
-			position = 1
-			order_by = sba_nanite_harvester_var
-			save_event_target_as = sba_nanite_harvester_system_1
-			set_star_flag = sba_nanite_harvester_search_flag@root
-			limit = {
-				sba_should_search_system = yes
-			}
-		}
-	}
-	if = {
-		limit = {
-			check_variable = {
-				which = sba_num_nanite_harvester_systems
-				value > 2
-			}
-		}
-		ordered_system = { # ordered_system_within_border = {
-			position = 2
-			order_by = sba_nanite_harvester_var
-			save_event_target_as = sba_nanite_harvester_system_2
-			set_star_flag = sba_nanite_harvester_search_flag@root
-			limit = {
-				sba_should_search_system = yes
-			}
-		}
-	}
-	if = {
-		limit = {
-			check_variable = {
-				which = sba_num_nanite_harvester_systems
-				value > 3
-			}
-		}
-		ordered_system = { # ordered_system_within_border = {
-			position = 3
-			order_by = sba_nanite_harvester_var
-			save_event_target_as = sba_nanite_harvester_system_3
-			set_star_flag = sba_nanite_harvester_search_flag@root
-			limit = {
-				sba_should_search_system = yes
-			}
-		}
-	}
-	if = {
-		limit = {
-			check_variable = {
-				which = sba_num_nanite_harvester_systems
-				value > 4
-			}
-		}
-		ordered_system = { # ordered_system_within_border = {
-			position = 4
-			order_by = sba_nanite_harvester_var
-			save_event_target_as = sba_nanite_harvester_system_4
-			set_star_flag = sba_nanite_harvester_search_flag@root
-			limit = {
-				sba_should_search_system = yes
-			}
-		}
+		save_event_target_as = sba_nanite_harvester_system_$POSITION$
+		set_star_flag = sba_nanite_harvester_search_flag@root
+		enigmatic_nh_system_years = yes
 	}
 }
 # effect every_system = { set_variable = { which = sba_harvester_max_nanites value = value:sba_system_harvested_nanites_max } set_variable = { which = sba_harvester_max_swarmers value = value:sba_system_harvested_swarmers_max } }
