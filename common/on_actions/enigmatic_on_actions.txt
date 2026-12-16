@@ -11,6 +11,14 @@ on_tech_increased = {
 	events = {
 		enigmatic.7	# Latent Individuality on researching a machine-uprising tech
 		enigmatic.13	# Research Record modifier: researched techs per tier (human players)
+		enigmatic.14	# Unlimited Arc Furnaces and Dyson Swarms (human players)
+	}
+}
+
+# This = country
+on_ascension_perk_picked = {
+	events = {
+		enigmatic.14	# Master Builders: unlimited megastructure build capacity (human players)
 	}
 }
 

@@ -89,3 +89,7 @@
  d_enigmatic_nanite_sea_8_desc:0 "$d_enigmatic_nanite_sea_1_desc$"
  d_enigmatic_nanite_sea_9:0 "$d_enigmatic_nanite_sea_1$"
  d_enigmatic_nanite_sea_9_desc:0 "$d_enigmatic_nanite_sea_1_desc$"
+ enigmatic_unlimited_arc_dyson:0 "Boundless Industry"
+ enigmatic_unlimited_arc_dyson_desc:0 "There is no limit on how many $orbital_arc_furnace_4$s and $dyson_swarm_3$s we may build."
+ enigmatic_master_builders_unlimited:0 "Master Builders"
+ enigmatic_master_builders_unlimited_desc:0 "There is no limit on how many Megastructures we may build at once."

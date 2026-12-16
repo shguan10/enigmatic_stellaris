@@ -1,0 +1,17 @@
+# Added to human empires by event enigmatic.14 (events/enigmatic_events.txt).
+
+# Arc Furnaces and Dyson Swarms without a count limit. Vanilla's arc_furnace_limit / dyson_swarm_limit
+# script values, and Gigastructures' replacements of them, both sum these two modifiers, so a
+# number far above any galaxy's system count removes the limit under either.
+enigmatic_unlimited_arc_dyson = {
+	icon = "gfx/interface/icons/modifiers/mod_country_megastructure_build_cap_add.dds"
+	arc_furnace_limit_add = 1000
+	dyson_swarm_limit_add = 1000
+}
+
+# Master Builders without a build capacity limit: the perk's own +1 becomes as many megastructures
+# under construction at once as you like (Gigastructures' "no build cap" option uses the same 1000).
+enigmatic_master_builders_unlimited = {
+	icon = "gfx/interface/icons/modifiers/mod_country_megastructure_build_cap_add.dds"
+	country_megastructure_build_cap_add = 1000
+}
