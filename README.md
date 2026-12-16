@@ -13,6 +13,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_player_empire_modifier.py` | `common/static_modifiers/00_static_modifiers.txt` |
 | `tools/make_subjugation_cb.py` | `common/casus_belli/00_casus_belli.txt` |
 | `tools/make_horror_stabilized.py` | `events/situation_events.txt` |
+| `tools/make_divination_fixes.py` | `events/overlord_enclaves_events.txt` |
 | `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
 | `tools/make_megastructure_caps.py` | `common/technology/00_megastructures.txt`, `common/megastructures/*` |
 | `tools/make_automation_tiers.py` | `common/buildings/enigmatic_nanite_automation.txt` |
@@ -99,6 +100,17 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ## Changelog
 
 ### 2026-12-15
+
+- **Shroudwalker divinations always end (AI too, a vanilla bug fix).** A Sign of the Visitor or
+  Locus divination during which no divination event happened ends with "Opaque Veil" (the
+  energy refund), but vanilla never closed the situation then: it stayed in the Situation Log at
+  full progress for good. It now closes once you answer "Opaque Veil". Separately, Wayward
+  Pilgrims marked a divination event as running and never cleared the mark, so Wayward Pilgrims
+  and Rogue Shaman could never start again; the Pilgrims chain now clears it when it ends. A
+  situation or mark already stuck in a save stays stuck, since the moment that fixes it has
+  passed; clear it once from the console:
+  `effect remove_country_flag = active_divination_event every_situation = { limit = { is_situation_type = divination_visitors } destroy_situation = this }`
+  (use `divination_locus` for a stuck Locus).
 
 - **The Horrific Inverse Mass always stabilizes on a human planet.** If you kept studying (or
   deifying) it past "Threshold to the Void", vanilla's "An End" turns the planet into a black
