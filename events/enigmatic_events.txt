@@ -248,3 +248,52 @@ country_event = {
 		}
 	}
 }
+
+# on_tech_increased and on_ascension_perk_picked, or from the console for a save started before
+# this existed: event enigmatic.14
+# A human empire that has the Arc Furnace or Dyson Swarm technology may build as many of each as it
+# likes; one with Master Builders has no megastructure build capacity limit
+# (enigmatic_megastructure_modifiers.txt).
+# This = country
+country_event = {
+	id = enigmatic.14
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = no
+		OR = {
+			AND = {
+				NOT = { has_modifier = enigmatic_unlimited_arc_dyson }
+				OR = {
+					has_technology = tech_orbital_arc_furnace
+					has_technology = tech_dyson_swarm
+				}
+			}
+			AND = {
+				NOT = { has_modifier = enigmatic_master_builders_unlimited }
+				has_ascension_perk = ap_master_builders
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_modifier = enigmatic_unlimited_arc_dyson }
+				OR = {
+					has_technology = tech_orbital_arc_furnace
+					has_technology = tech_dyson_swarm
+				}
+			}
+			add_modifier = { modifier = enigmatic_unlimited_arc_dyson days = -1 }
+		}
+		if = {
+			limit = {
+				NOT = { has_modifier = enigmatic_master_builders_unlimited }
+				has_ascension_perk = ap_master_builders
+			}
+			add_modifier = { modifier = enigmatic_master_builders_unlimited days = -1 }
+		}
+	}
+}

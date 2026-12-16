@@ -114,6 +114,14 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-16
 
+- **No limit on Arc Furnaces and Dyson Swarms, and Master Builders removes the build capacity
+  limit. Human players only.** Once a player has the Arc Furnace or Dyson Swarm technology, the
+  "Boundless Industry" modifier adds 1000 to both counts, so the per-empire limit never binds
+  (one per system still applies). With Master Builders, a second modifier adds 1000 megastructure
+  build capacity in place of the perk's +1 alone; the perk's description says so. Both arrive at
+  the next technology researched or ascension perk picked. In a game already under way, run
+  `event enigmatic.14` in the console once to get them at once. They work with Gigastructures too, whose
+  own limits read the same modifiers.
 - **Nanite Worlds have a Nanite Sea to mine. AI too.** Every Nanite World (the L-Cluster's,
   Cetana's, the Gray Tempest's) gets a deposit a mining station harvests for as many nanites as a
   fully grown Nanite Harvester deposit makes on a body of that size: 3.2 at size 12, 12.8 at 18–20,
