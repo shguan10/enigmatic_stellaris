@@ -176,3 +176,35 @@ planet_event = {
 		}
 	}
 }
+
+### Nanite Harvester growth: every three years instead of vanilla's five. AI too.
+# ENIGMATIC. Fired from on_yearly_pulse (no scope). The timed flag outlasts the next two yearly
+# pulses (730 days) but not the third (1095), so the growth runs every third year. Vanilla's
+# cybernetics.5053 (on_five_year_pulse) now does nothing: see tools/make_nanite_pulse.py.
+event = {
+	id = nanites.11
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = enigmatic_nanite_pulse_wait }
+	}
+
+	immediate = {
+		set_timed_global_flag = { flag = enigmatic_nanite_pulse_wait days = 1000 }
+		every_system = {
+			limit = {
+				exists = owner
+				owner = {
+					has_tradition = tr_nanotech_finish
+				}
+				exists = starbase
+				starbase = {
+					has_starbase_building = nanite_harvester
+				}
+			}
+			system_event = { id = cybernetics.5054 }
+		}
+	}
+}

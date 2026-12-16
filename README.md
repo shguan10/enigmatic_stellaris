@@ -22,6 +22,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_node_trait_cleanup.py` | `common/scripted_effects/enigmatic_node_trait_effects.txt` (not a vanilla copy: one removal per non-councilor leader trait) |
 | `tools/make_tech_tiers.py` | `localisation/english/replace/enigmatic_tech_tiers_l_english.yml` (not a vanilla copy: every tech name with its tier, and the Research Record text), `common/scripted_effects/enigmatic_tech_tier_effects.txt` (one check per tech) |
 | `tools/make_nanite_locator_cdf.py` | `common/scripted_effects/enigmatic_nanite_locator_cdf.txt` (not a vanilla copy: the chance a Nanotech Deposit has finished growing after so many pulses, for the Nanite Harvester site search) |
+| `tools/make_nanite_pulse.py` | `events/machine_age_events_2.txt` |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
 techs, and produced `docs/tech-path-mega-engineering.md`.
@@ -110,6 +111,13 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ```
 
 ## Changelog
+
+### 2026-12-16
+
+- **Nanite Harvesters grow every three years instead of five. AI too.** With the Nanotech traditions
+  finished, each rocky body's deposit in a Nanite Harvester system now grows one stage every
+  three years (it was every five), up to the same size-dependent cap. The finisher's tooltip
+  says three years, and the Nanite Harvester site search counts three years per stage.
 
 ### 2026-12-15
 

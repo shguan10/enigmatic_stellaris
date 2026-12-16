@@ -3,8 +3,9 @@
 #
 # Model of vanilla (4.0.23) growth: cybernetics.5050 gives every body passing
 # enigmatic_nh_grows a Nanotech Deposit when the harvester is finished (stage 0), and
-# cybernetics.5054, on every five-year pulse while the owner has tr_nanotech_finish and the body
-# has a mining station, moves it one stage on, recorded in the flag nanites_doubled_<stage>:
+# cybernetics.5054, on every three-year growth pulse (nanites.11; vanilla's is five years)
+# while the owner has tr_nanotech_finish and the body has a mining station, moves it one stage
+# on, recorded in the flag nanites_doubled_<stage>:
 #
 #   stage   deposits     nanites   needs planet size   chance per pulse
 #     0     1 small        0.1
@@ -132,7 +133,7 @@ enigmatic_nh_system_score = {
 }
 
 # System scope, after enigmatic_nh_system_score. Sets, in years after the harvester is finished
-# (five per pulse):
+# (three per pulse, nanites.11):
 #   enigmatic_nh_exp_years   expected time until every body has finished growing, rounded:
 #                            E[max over bodies] = sum over t >= 0 of (1 - prod P(body done by t))
 #   enigmatic_nh_best_years  the same if every 50% roll succeeds
@@ -157,8 +158,8 @@ enigmatic_nh_system_years = {
 		subtract_variable = { which = enigmatic_nh_exp_years value = enigmatic_nh_prod }
 		change_variable = { which = enigmatic_nh_t value = 1 }
 	}
-	multiply_variable = { which = enigmatic_nh_exp_years value = 5 }
+	multiply_variable = { which = enigmatic_nh_exp_years value = 3 }
 	round_variable = enigmatic_nh_exp_years
 	set_variable = { which = enigmatic_nh_best_years value = enigmatic_nh_best }
-	multiply_variable = { which = enigmatic_nh_best_years value = 5 }
+	multiply_variable = { which = enigmatic_nh_best_years value = 3 }
 }
