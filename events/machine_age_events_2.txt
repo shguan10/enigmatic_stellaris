@@ -1289,8 +1289,8 @@ event = {
 		every_system = {
 			limit = {
 				exists = owner
+				always = no	# ENIGMATIC: growth runs every three years instead, from nanites.11
 				owner = {
-					is_ai = yes	# ENIGMATIC: human owners grow every three years, from nanites.11
 					has_tradition = tr_nanotech_finish
 				}
 				exists = starbase

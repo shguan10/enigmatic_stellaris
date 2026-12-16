@@ -1,4 +1,4 @@
-"""Regenerate the Machine Age events override that hands human players' nanite growth to a
+"""Regenerate the Machine Age events override that moves Nanite Harvester growth to a
 three-year pulse.
 
 Usage: python3 tools/make_nanite_pulse.py <Stellaris install dir> <mod dir>
@@ -10,8 +10,8 @@ arises) with one edit.
 Vanilla grows Nanotech Deposits from on_five_year_pulse: cybernetics.5053 fires
 cybernetics.5054 in every system whose owner has finished the Nanotech traditions and has a
 Nanite Harvester. on_actions lists merge across files, so a mod cannot take 5053 off that
-pulse; instead its system filter now also requires an AI owner. Human owners' systems get the
-same cybernetics.5054 every three years from nanites.11 (events/enigmatic_nanite_events.txt,
+pulse; instead its system filter now matches nothing. Every owner's systems, AI included, get
+the same cybernetics.5054 every three years from nanites.11 (events/enigmatic_nanite_events.txt,
 on_yearly_pulse).
 
 The edit is marked ENIGMATIC and asserts the vanilla text it replaces, so a game update that
@@ -31,8 +31,8 @@ EDITS = [
         "\t\t\t\towner = {\n"
         "\t\t\t\t\thas_tradition = tr_nanotech_finish\n"
         "\t\t\t\t}\n",
+        "\t\t\t\talways = no\t# ENIGMATIC: growth runs every three years instead, from nanites.11\n"
         "\t\t\t\towner = {\n"
-        "\t\t\t\t\tis_ai = yes\t# ENIGMATIC: human owners grow every three years, from nanites.11\n"
         "\t\t\t\t\thas_tradition = tr_nanotech_finish\n"
         "\t\t\t\t}\n",
     ),

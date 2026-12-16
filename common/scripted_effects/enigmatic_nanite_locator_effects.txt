@@ -3,7 +3,7 @@
 #
 # Model of vanilla (4.0.23) growth: cybernetics.5050 gives every body passing
 # enigmatic_nh_grows a Nanotech Deposit when the harvester is finished (stage 0), and
-# cybernetics.5054, on every growth pulse (every three years for a human owner: nanites.11)
+# cybernetics.5054, on every three-year growth pulse (nanites.11; vanilla's is five years)
 # while the owner has tr_nanotech_finish and the body has a mining station, moves it one stage
 # on, recorded in the flag nanites_doubled_<stage>:
 #
@@ -133,7 +133,7 @@ enigmatic_nh_system_score = {
 }
 
 # System scope, after enigmatic_nh_system_score. Sets, in years after the harvester is finished
-# (three per pulse: the search is for human players, whose pulse is nanites.11):
+# (three per pulse, nanites.11):
 #   enigmatic_nh_exp_years   expected time until every body has finished growing, rounded:
 #                            E[max over bodies] = sum over t >= 0 of (1 - prod P(body done by t))
 #   enigmatic_nh_best_years  the same if every 50% roll succeeds

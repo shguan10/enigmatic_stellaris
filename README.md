@@ -114,11 +114,10 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-16
 
-- **Nanite Harvesters grow every three years instead of five.** With the Nanotech traditions
+- **Nanite Harvesters grow every three years instead of five. AI too.** With the Nanotech traditions
   finished, each rocky body's deposit in a Nanite Harvester system now grows one stage every
   three years (it was every five), up to the same size-dependent cap. The finisher's tooltip
-  says three years, and the Nanite Harvester site search counts three years per stage. AI
-  empires keep vanilla's five years.
+  says three years, and the Nanite Harvester site search counts three years per stage.
 
 ### 2026-12-15
 

@@ -1,3 +1,3 @@
 ﻿l_english:
- # ENIGMATIC: human players' Nanite Harvesters grow every three years (nanites.11); vanilla text otherwise.
+ # ENIGMATIC: Nanite Harvesters grow every three years (nanites.11); vanilla text otherwise.
  tr_nanotech_finish_modifier_desc: "§YUnlocks Ship:§! Nanite Interdictor\n§Y$sm_nanite_harvester_plural$§! yield improvements every §Y3§! years, either increasing the size of $r_nanites$ deposits or yielding a sum of nanites. This effect is limited by the size of the planet that deposits are created upon."

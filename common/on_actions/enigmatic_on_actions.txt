@@ -59,6 +59,6 @@ on_slave_sold_on_market = {
 # No scope
 on_yearly_pulse = {
 	events = {
-		nanites.11	# Nanite Harvester growth for human owners, every third year
+		nanites.11	# Nanite Harvester growth every third year (AI too; replaces vanilla's five-year cybernetics.5053)
 	}
 }
