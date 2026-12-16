@@ -606,18 +606,9 @@ country_event = { # Arc Furnace system selector dialogue
 						sba_is_valid_arc_furnace_planet = yes
 					}
 				}
-				export_trigger_value_to_variable = {
-					trigger = count_system_planet
-					parameters = {
-						limit = {
-							NOT = { has_deposit_for = shipclass_research_station }
-							is_star = no
-							is_astral_scar = no
-							colonizable_planet = no
-						}
-					}
-					variable = sba_arc_furnace_var
-				}
+				# ENIGMATIC: with Nanotech, systems with nanite mining deposits on the bodies the
+				# furnace boosts come first (enigmatic_arc_furnace_locator_effects.txt).
+				enigmatic_af_system_score = yes
 				# prev = {
 				# 	change_variable = {
 				# 		which = sba_num_arc_furnace_systems

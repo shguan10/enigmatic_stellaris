@@ -114,6 +114,15 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-16
 
+- **With Nanotech, the System Locator's Arc Furnace search puts nanite systems first.** Once the
+  Nanotech tradition is adopted, systems whose furnace-boosted bodies already hold nanite mining
+  deposits (Nanite Harvester deposits or Nanite Seas) are listed ahead of all others, by the
+  monthly nanites those bodies make once every harvester deposit has grown as far as its body's
+  size allows (the Nanite Harvester search's model), which a fully upgraded furnace doubles. Each
+  such system shows that figure and today's beside its minable bodies, and the search's text
+  says why they come first. The rest are still
+  ordered by how many bodies the furnace would boost. Without Nanotech the search is unchanged.
+
 - **No limit on Arc Furnaces and Dyson Swarms, and Master Builders removes the build capacity
   limit. Human players only.** Once a player has the Arc Furnace or Dyson Swarm technology, the
   "Boundless Industry" modifier adds 1000 to both counts, so the per-empire limit never binds

@@ -1,0 +1,26 @@
+# ENIGMATIC: for the Ideal System Locator's Arc Furnace search (sba_system_search.21).
+
+# A body an Arc Furnace boosts (ISL's filter, from the furnace's own modifier placement).
+enigmatic_af_boosted = {
+	NOT = { has_deposit_for = shipclass_research_station }
+	is_star = no
+	is_astral_scar = no
+	colonizable_planet = no
+}
+
+enigmatic_af_has_nanite_mining_deposit = {
+	OR = {
+		has_deposit = d_nanite_harvester_deposit
+		has_deposit = d_nanite_harvester_deposit_regular
+		has_deposit = d_nanite_harvester_deposit_large
+		has_deposit = d_enigmatic_nanite_sea_1
+		has_deposit = d_enigmatic_nanite_sea_2
+		has_deposit = d_enigmatic_nanite_sea_3
+		has_deposit = d_enigmatic_nanite_sea_4
+		has_deposit = d_enigmatic_nanite_sea_5
+		has_deposit = d_enigmatic_nanite_sea_6
+		has_deposit = d_enigmatic_nanite_sea_7
+		has_deposit = d_enigmatic_nanite_sea_8
+		has_deposit = d_enigmatic_nanite_sea_9
+	}
+}

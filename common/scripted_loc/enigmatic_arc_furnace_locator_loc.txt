@@ -1,0 +1,25 @@
+# ENIGMATIC: texts for the Ideal System Locator's Arc Furnace search (sba_system_search.21).
+
+# System scope.
+defined_text = {
+	name = EnigmaticArcFurnaceString
+	text = {
+		trigger = {
+			check_variable = { which = enigmatic_af_max value > 0 }
+		}
+		localization_key = enigmatic_af_option_nanites
+	}
+	default = enigmatic_af_option
+}
+
+# Country scope.
+defined_text = {
+	name = EnigmaticArcFurnaceNaniteNote
+	text = {
+		trigger = {
+			has_tradition = tr_nanotech_adopt
+		}
+		localization_key = enigmatic_af_nanite_note
+	}
+	default = enigmatic_af_empty
+}
