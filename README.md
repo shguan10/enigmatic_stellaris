@@ -24,7 +24,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_nanite_locator_cdf.py` | `common/scripted_effects/enigmatic_nanite_locator_cdf.txt` (not a vanilla copy: the chance a Nanotech Deposit has finished growing after so many pulses, for the Nanite Harvester site search) |
 | `tools/make_nanite_pulse.py` | `events/machine_age_events_2.txt` |
 | `tools/make_fe_building_grant.py` | `common/scripted_effects/zz_enigmatic_fe_building_grant.txt` (vanilla's `grant_random_fe_building` only, overriding it by key) |
-| `tools/make_fe_building_keep.py` | `common/buildings/zzz_enigmatic_fe_building_keep.txt` (every tech-gated fallen-empire building, from vanilla or from `zz_fallen_empire_buildings.txt` where the mod overrides it; rerun after editing that file too) |
+| `tools/make_fe_building_keep.py` | `common/buildings/zzz_enigmatic_fe_building_keep.txt` (every tech-gated fallen-empire building, from vanilla or from `zz_fallen_empire_buildings.txt` where the mod overrides it, and the unity buildings' conversion between owner types; rerun after editing that file too) |
 | `tools/make_system_query.py` | `common/scripted_effects/enigmatic_system_query_sums.txt`, `common/scripted_loc/enigmatic_system_query_resources_loc.txt`, `localisation/english/enigmatic_system_query_resources_l_english.yml` (not vanilla copies: one line per resource for the single-system report) |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
@@ -139,6 +139,13 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
   without the building's tech or schematic fails them. A planet that already has the
   building now passes. Buildings the new zone does not accept are still removed, and
   building a new copy still needs the tech or a schematic.
+- **Conquered fallen-empire unity buildings convert instead of vanishing. AI too.** The
+  Fallen Empire's temple, its administration building and their machine and hive versions
+  (both tiers) already turn into one another when a planet changes hands, but only into one
+  whose tech or schematic the new owner has; otherwise the building was demolished, so a
+  machine empire taking the spiritualist capital lost both its temples. Each now becomes
+  the version for the new owner's type, keeping its tier: administration for a regular
+  empire, temple for a spiritualist one, machine or hive for a gestalt.
 - **Ideal System Locator: report on one system. Human players.** Open any star or uncolonized
   body of a system we own and take its **Assess This System** decision for a report on that
   system:

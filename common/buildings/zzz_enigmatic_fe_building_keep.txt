@@ -1876,6 +1876,19 @@ building_fe_administration_1 = {
 	potential = {
 		OR = {	# ENIGMATIC: kept when its zone is replaced on a planet that has it
 			has_building = building_fe_administration_1
+			AND = {	# ENIGMATIC: converted from another fallen-empire unity building of its tier
+				OR = {
+					has_building = building_fe_temple_1
+					has_building = building_fe_administration_machine_1
+					has_building = building_fe_administration_hive_1
+				}
+				exists = owner
+				owner = {
+					is_regular_empire = yes
+					is_spiritualist = no
+					has_make_spiritualist_perk = no
+				}
+			}
 			AND = {
 				exists = owner
 				owner = {
@@ -2031,6 +2044,19 @@ building_fe_administration_2 = {
 	potential = {
 		OR = {	# ENIGMATIC: kept when its zone is replaced on a planet that has it
 			has_building = building_fe_administration_2
+			AND = {	# ENIGMATIC: converted from another fallen-empire unity building of its tier
+				OR = {
+					has_building = building_fe_temple_2
+					has_building = building_fe_administration_machine_2
+					has_building = building_fe_administration_hive_2
+				}
+				exists = owner
+				owner = {
+					is_regular_empire = yes
+					is_spiritualist = no
+					has_make_spiritualist_perk = no
+				}
+			}
 			AND = {
 				exists = owner
 				owner = {
@@ -2186,6 +2212,17 @@ building_fe_administration_hive_1 = {
 	potential = {
 		OR = {	# ENIGMATIC: kept when its zone is replaced on a planet that has it
 			has_building = building_fe_administration_hive_1
+			AND = {	# ENIGMATIC: converted from another fallen-empire unity building of its tier
+				OR = {
+					has_building = building_fe_administration_1
+					has_building = building_fe_temple_1
+					has_building = building_fe_administration_machine_1
+				}
+				exists = owner
+				owner = {
+					is_hive_empire = yes
+				}
+			}
 			AND = {
 				exists = owner
 				owner = {
@@ -2332,6 +2369,17 @@ building_fe_administration_hive_2 = {
 	potential = {
 		OR = {	# ENIGMATIC: kept when its zone is replaced on a planet that has it
 			has_building = building_fe_administration_hive_2
+			AND = {	# ENIGMATIC: converted from another fallen-empire unity building of its tier
+				OR = {
+					has_building = building_fe_administration_2
+					has_building = building_fe_temple_2
+					has_building = building_fe_administration_machine_2
+				}
+				exists = owner
+				owner = {
+					is_hive_empire = yes
+				}
+			}
 			AND = {
 				exists = owner
 				owner = {
@@ -2482,6 +2530,17 @@ building_fe_administration_machine_1 = {
 	potential = {
 		OR = {	# ENIGMATIC: kept when its zone is replaced on a planet that has it
 			has_building = building_fe_administration_machine_1
+			AND = {	# ENIGMATIC: converted from another fallen-empire unity building of its tier
+				OR = {
+					has_building = building_fe_administration_1
+					has_building = building_fe_temple_1
+					has_building = building_fe_administration_hive_1
+				}
+				exists = owner
+				owner = {
+					is_machine_empire = yes
+				}
+			}
 			AND = {
 				exists = owner
 				owner = {
@@ -2625,6 +2684,17 @@ building_fe_administration_machine_2 = {
 	potential = {
 		OR = {	# ENIGMATIC: kept when its zone is replaced on a planet that has it
 			has_building = building_fe_administration_machine_2
+			AND = {	# ENIGMATIC: converted from another fallen-empire unity building of its tier
+				OR = {
+					has_building = building_fe_administration_2
+					has_building = building_fe_temple_2
+					has_building = building_fe_administration_hive_2
+				}
+				exists = owner
+				owner = {
+					is_machine_empire = yes
+				}
+			}
 			AND = {
 				exists = owner
 				owner = {
@@ -2774,6 +2844,17 @@ building_fe_temple_1 = {
 	potential = {
 		OR = {	# ENIGMATIC: kept when its zone is replaced on a planet that has it
 			has_building = building_fe_temple_1
+			AND = {	# ENIGMATIC: converted from another fallen-empire unity building of its tier
+				OR = {
+					has_building = building_fe_administration_1
+					has_building = building_fe_administration_machine_1
+					has_building = building_fe_administration_hive_1
+				}
+				exists = owner
+				owner = {
+					is_spiritualist = yes
+				}
+			}
 			AND = {
 				exists = owner
 				owner = {
@@ -2919,6 +3000,17 @@ building_fe_temple_2 = {
 	potential = {
 		OR = {	# ENIGMATIC: kept when its zone is replaced on a planet that has it
 			has_building = building_fe_temple_2
+			AND = {	# ENIGMATIC: converted from another fallen-empire unity building of its tier
+				OR = {
+					has_building = building_fe_administration_2
+					has_building = building_fe_administration_machine_2
+					has_building = building_fe_administration_hive_2
+				}
+				exists = owner
+				owner = {
+					is_spiritualist = yes
+				}
+			}
 			AND = {
 				exists = owner
 				owner = {

@@ -17,6 +17,12 @@ the flag, so every such building was demolished, even one the new zone accepts.
 Applies to AI empires too. allow is left alone, so building a new copy still needs the
 tech or a schematic.
 
+The eight unity buildings (administration, temple, machine and hive, two tiers) each list
+the other three of their tier in convert_to; a building whose destroy_trigger fires after an
+owner change becomes the first of those whose potential passes, and is demolished if none
+does. So each of them is also potential on a planet holding a sibling of its tier when the
+owner is of its type: a conquered temple becomes the conqueror's version, tech or not.
+
 Each building's potential must have the expected shape, or the script stops, so a game
 update that changes the file is noticed; rerun the script after any update that touches
 either source file.
@@ -31,6 +37,36 @@ MOD = "common/buildings/zz_fallen_empire_buildings.txt"
 PATH = "common/buildings/zzz_enigmatic_fe_building_keep.txt"
 BLOCK = re.compile(r"^(building_[a-z_0-9]+) = \{\n.*?^\}\n", re.S | re.M)
 POTENTIAL = re.compile(r"^\tpotential = \{\n(.*?)^\t\}\n", re.S | re.M)
+# The fallen-empire unity buildings, one per owner type and tier, with the owner test each
+# gets as a conversion target (these match the destroy_triggers, so a converted building stays).
+UNITY = {
+    "building_fe_administration_{}": ["is_regular_empire = yes", "is_spiritualist = no",
+                                      "has_make_spiritualist_perk = no"],
+    "building_fe_temple_{}": ["is_spiritualist = yes"],
+    "building_fe_administration_machine_{}": ["is_machine_empire = yes"],
+    "building_fe_administration_hive_{}": ["is_hive_empire = yes"],
+}
+
+
+def unity_clause(name):
+    """For a unity building: also potential beside a sibling of its tier, under an owner of its type."""
+    for pattern, owner in UNITY.items():
+        for tier in "12":
+            if name != pattern.format(tier):
+                continue
+            siblings = [p.format(tier) for p in UNITY if p != pattern]
+            return (
+                "\t\t\tAND = {\t# ENIGMATIC: converted from another fallen-empire unity building of its tier\n"
+                "\t\t\t\tOR = {\n"
+                + "".join(f"\t\t\t\t\thas_building = {s}\n" for s in siblings)
+                + "\t\t\t\t}\n"
+                "\t\t\t\texists = owner\n"
+                "\t\t\t\towner = {\n"
+                + "".join(f"\t\t\t\t\t{t}\n" for t in owner)
+                + "\t\t\t\t}\n"
+                "\t\t\t}\n"
+            )
+    return ""
 
 
 def blocks(path):
@@ -61,6 +97,7 @@ for name, block in source.items():
         "\tpotential = {\n"
         "\t\tOR = {\t# ENIGMATIC: kept when its zone is replaced on a planet that has it\n"
         f"\t\t\thas_building = {name}\n"
+        f"{unity_clause(name)}"
         "\t\t\tAND = {\n"
         f"{inner}"
         "\t\t\t}\n"
@@ -70,6 +107,9 @@ for name, block in source.items():
     out.append("\n" + block[: m.start()] + potential + block[m.end():])
     names.append(name)
 
+missing = [p.format(t) for p in UNITY for t in "12" if p.format(t) not in names]
+if missing:
+    sys.exit(f"unity buildings no longer tech-gated, update this script: {missing}")
 if len(names) < 30:
     sys.exit(f"only {len(names)} gated buildings found; vanilla {VANILLA} changed shape, update this script")
 dest = os.path.join(mod, PATH)
