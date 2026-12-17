@@ -173,3 +173,56 @@ can_trade_leader = {
 		has_trait = leader_trait_fotd_commander
 	}
 }
+
+# Vanilla colonist rule (common/game_rules/00_rules.txt) with the edit marked ENIGMATIC. The engine
+# checks this rule again before it completes a colony, with the colony's owner as root. A colony
+# that changed hands mid-colonization (conquered, ceded, released) therefore never completes when
+# its new owner forbids colonization with the colonists' species, e.g. bio-trophies under a Rogue
+# Servitor: its pops pass 100 and colonization goes on forever. The ENIGMATIC branch also accepts a
+# species while root owns an inherited colony (original_owner = no) still under colonization with
+# pops of it, for every empire, AI included. While such a colony exists, root's colony ships may
+# also carry that species.
+can_colonize_with_species = {
+	OR = {
+		AND = {
+			has_colonization_control = {
+				type = colonization_control_no
+				country = root
+			}
+			OR = {
+				NOT = { has_trait = trait_self_modified }
+				is_same_species = root
+			}
+			NOR = {
+				has_trait = trait_pathogenic_genes
+				has_trait = trait_limited_cybernetic
+			}
+			if = {
+				limit = {
+					OR = {
+						is_sapient = no
+						has_trait = trait_zombie
+					}
+				}
+				custom_tooltip = {
+					always = no
+				}
+			}
+			else_if = {
+				limit = { has_trait = trait_hive_mind }
+				root = { is_hive_empire = yes }
+			}
+			else = {
+				always = yes
+			}
+		}
+		# ENIGMATIC: an inherited colony may finish with its own colonists.
+		root = {
+			any_owned_planet = {
+				is_under_colonization = yes
+				original_owner = no
+				any_owned_pop_group = { is_same_species = prevprevprev }
+			}
+		}
+	}
+}
