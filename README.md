@@ -24,6 +24,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_nanite_locator_cdf.py` | `common/scripted_effects/enigmatic_nanite_locator_cdf.txt` (not a vanilla copy: the chance a Nanotech Deposit has finished growing after so many pulses, for the Nanite Harvester site search) |
 | `tools/make_nanite_pulse.py` | `events/machine_age_events_2.txt` |
 | `tools/make_fe_building_grant.py` | `common/scripted_effects/zz_enigmatic_fe_building_grant.txt` (vanilla's `grant_random_fe_building` only, overriding it by key) |
+| `tools/make_fe_building_keep.py` | `common/buildings/zzz_enigmatic_fe_building_keep.txt` (every tech-gated fallen-empire building, from vanilla or from `zz_fallen_empire_buildings.txt` where the mod overrides it; rerun after editing that file too) |
 | `tools/make_system_query.py` | `common/scripted_effects/enigmatic_system_query_sums.txt`, `common/scripted_loc/enigmatic_system_query_resources_loc.txt`, `localisation/english/enigmatic_system_query_resources_l_english.yml` (not vanilla copies: one line per resource for the single-system report) |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
@@ -130,6 +131,13 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
   trade one: +15% for hive minds (as vanilla's swap), +20% for machines (whose capital bonus
   is 5 points higher). Like vanilla's, a trade capital is only ever chosen by hand, and an AI
   needs 25 years and 5 planets first.
+- **Fallen-empire buildings survive a zone change. AI too.** On a conquered fallen-empire
+  planet, replacing a district's zone (Urban Expansion to Research, say) demolished every
+  fallen-empire building in it, even one the new zone accepts, such as an FE lab in a
+  research zone: the game re-checks each moved building's requirements, and an empire
+  without the building's tech or schematic fails them. A planet that already has the
+  building now passes. Buildings the new zone does not accept are still removed, and
+  building a new copy still needs the tech or a schematic.
 - **Ideal System Locator: report on one system. Human players.** Open any star or uncolonized
   body of a system we own and take its **Assess This System** decision for a report on that
   system:
