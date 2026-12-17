@@ -297,3 +297,17 @@ country_event = {
 		}
 	}
 }
+
+# on_tech_increased
+# Sticky repeatables: the repeatable technology a human empire last researched in an area becomes
+# the one auto-research keeps researching there (tools/make_sticky_repeatables.py).
+# This = country
+country_event = {
+	id = enigmatic.15
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { is_ai = no }
+
+	immediate = { enigmatic_sticky_repeatable_update = yes }
+}

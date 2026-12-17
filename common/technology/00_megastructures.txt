@@ -224,11 +224,26 @@ tech_science_nexus = {
 			script = technologies/rare_technologies_weight_modifiers
 			TECHNOLOGY = tech_science_nexus
 		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 1000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_science_nexus
+		}
 	}
 
 	ai_weight = {
 		factor = @best_megastructure_ai_tech_factor
 
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			add = 2000000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_science_nexus
+		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 50
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_science_nexus
+		}
 	}
 
 	modifier = {	# ENIGMATIC: each level allows one more
@@ -288,10 +303,25 @@ tech_sentry_array = {
 			script = technologies/rare_technologies_weight_modifiers
 			TECHNOLOGY = tech_sentry_array
 		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 1000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_sentry_array
+		}
 	}
 
 	ai_weight = {
 
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			add = 2000000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_sentry_array
+		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 50
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_sentry_array
+		}
 	}
 
 	modifier = {	# ENIGMATIC: each level allows one more
@@ -359,10 +389,25 @@ tech_strategic_coordination = {
 			script = technologies/rare_technologies_weight_modifiers
 			TECHNOLOGY = tech_strategic_coordination
 		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 1000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_strategic_coordination
+		}
 	}
 
 	ai_weight = {
 
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			add = 2000000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_strategic_coordination
+		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 50
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_strategic_coordination
+		}
 	}
 
 	modifier = {	# ENIGMATIC: each level allows one more
@@ -426,10 +471,25 @@ tech_interstellar_assembly = {
 			script = technologies/rare_technologies_weight_modifiers
 			TECHNOLOGY = tech_interstellar_assembly
 		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 1000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_interstellar_assembly
+		}
 	}
 
 	ai_weight = {
 
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			add = 2000000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_interstellar_assembly
+		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 50
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_interstellar_assembly
+		}
 	}
 
 	modifier = {	# ENIGMATIC: each level allows one more
@@ -497,10 +557,25 @@ tech_mega_art = {
 			script = technologies/rare_technologies_weight_modifiers
 			TECHNOLOGY = tech_mega_art
 		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 1000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_mega_art
+		}
 	}
 
 	ai_weight = {
 
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			add = 2000000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_mega_art
+		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 50
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_mega_art
+		}
 	}
 
 	modifier = {	# ENIGMATIC: each level allows one more
@@ -665,11 +740,26 @@ tech_dyson_sphere = {
 			factor = 0
 			NOT = { has_technology = tech_dyson_sphere }
 		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 1000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_dyson_sphere
+		}
 	}
 
 	ai_weight = {
 		factor = @best_megastructure_ai_tech_factor
 
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			add = 2000000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_dyson_sphere
+		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 50
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_dyson_sphere
+		}
 	}
 
 	modifier = {	# ENIGMATIC: each level allows one more
@@ -695,10 +785,25 @@ tech_matter_decompressor = {
 
 	weight_modifier = {
 		factor = 0
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 1000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_matter_decompressor
+		}
 	}
 
 	ai_weight = {
 
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			add = 2000000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_matter_decompressor
+		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 50
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_matter_decompressor
+		}
 	}
 
 	modifier = {	# ENIGMATIC: each level allows one more
@@ -791,10 +896,25 @@ tech_mega_shipyard = {
 			script = technologies/rare_technologies_weight_modifiers
 			TECHNOLOGY = tech_mega_shipyard
 		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 1000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_mega_shipyard
+		}
 	}
 
 	ai_weight = {
 
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			add = 2000000
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_mega_shipyard
+		}
+		modifier = {	# ENIGMATIC: sticky repeatable (tools/make_sticky_repeatables.py)
+			factor = 50
+			is_ai = no
+			has_country_flag = enigmatic_sticky_tech_mega_shipyard
+		}
 	}
 
 	modifier = {	# ENIGMATIC: each level allows one more

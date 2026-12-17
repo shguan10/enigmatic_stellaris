@@ -26,6 +26,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_fe_building_grant.py` | `common/scripted_effects/zz_enigmatic_fe_building_grant.txt` (vanilla's `grant_random_fe_building` only, overriding it by key) |
 | `tools/make_fe_building_keep.py` | `common/buildings/zzz_enigmatic_fe_building_keep.txt` (every tech-gated fallen-empire building, from vanilla or from `zz_fallen_empire_buildings.txt` where the mod overrides it, and the unity buildings' conversion between owner types; rerun after editing that file too) |
 | `tools/make_system_query.py` | `common/scripted_effects/enigmatic_system_query_sums.txt`, `common/scripted_loc/enigmatic_system_query_resources_loc.txt`, `localisation/english/enigmatic_system_query_resources_l_english.yml` (not vanilla copies: one line per resource for the single-system report) |
+| `tools/make_sticky_repeatables.py` | `common/technology/00_phys_tech_repeatable.txt`, `00_soc_tech_repeatable.txt`, `00_eng_tech_repeatable.txt`, `common/scripted_effects/enigmatic_sticky_repeatable_effects.txt`; edits `common/technology/00_megastructures.txt` in place, so run it after `make_megastructure_caps.py`. Given the Giga fork's path as a third argument it also edits Giga's ordinary repeatables there and writes Giga's own event, effect and on_action for them |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
 techs, and produced `docs/tech-path-mega-engineering.md`.
@@ -117,6 +118,19 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-17
 
+- **Auto-research sticks to a repeatable.** In each area (physics, society, engineering), the
+  repeatable technology you researched last is always among the options, and auto-research
+  always picks it, ahead of new technologies. Picking a technology by hand still works:
+  auto-research only chooses for an idle area, so it goes back to the repeatable afterwards.
+  To switch, research a different repeatable of that area once; nothing turns it off
+  otherwise. Covers vanilla's repeatables, the capped ones too (a maxed one is simply no
+  longer offered, so the area goes back to normal picks), this mod's eight repeatable wonder
+  techs, and (in the Giga fork, branch `sticky-repeatables`) Giga's six ordinary repeatables;
+  the event-driven ones (L-Cluster clue, Cosmogenesis Thesis, Giga's Blokkat and EAWAF techs)
+  are left as they were. Any repeatable auto-research picks
+  on its own also becomes the sticky one, a first level included (a wonder's unlock, say):
+  Stellaris raises every auto-research weight below 1 up to 1, so no script can keep
+  auto-research off repeatables it was not told to take.
 - **Gestalts can get the fallen-empire trade building. AI too.** The Galactic Commerce Hub
   (and its Interstellar Commerce Nexus upgrade) was never offered to gestalt empires. Now it can
   come up in their research (`tech_fe_market_1`, same conditions as for everyone else) and as an
