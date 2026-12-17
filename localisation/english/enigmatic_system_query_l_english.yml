@@ -1,0 +1,36 @@
+﻿l_english:
+ # ENIGMATIC: the Ideal System Locator's report on one system (enigmatic_sq.1). The per-resource
+ # figures are in enigmatic_system_query_resources_l_english.yml (tools/make_system_query.py).
+ decision_enigmatic_system_query: "Assess This System"
+ decision_enigmatic_system_query_desc: "Shows what an $orbital_arc_furnace_4$, a $dyson_swarm_3$, a $sm_nanite_harvester$, a habitat and the other structures of the $decision_system_search$ would give this system."
+ decision_enigmatic_system_query_effect: "Opens the $decision_system_search$'s report on this system."
+
+ enigmatic_sq.1.name: "$decision_system_search$: [From.GetName]"
+ enigmatic_sq.1.desc: "What the §Y[From.GetName]§! system offers the structures the locator knows. Figures are the base output per month of the deposits each structure would draw on, before any modifier, the structure's own included.[From.EnigmaticSqArcFurnace][From.EnigmaticSqDysonSwarm][From.EnigmaticSqNaniteHarvester][From.EnigmaticSqHabitat][From.EnigmaticSqIceMining][From.EnigmaticSqCatapult]\n\n$sba_base_game_deposits_warning$"
+ enigmatic_sq.1.locator: "Open the $decision_system_search$"
+
+ enigmatic_sq_af_0: "\n\n§H$orbital_arc_furnace_4$§!: can be built here. Its §Y[solar_system.sba_arc_furnace_bodies]§! minable bodies have mining deposits of [solar_system.EnigmaticSqAfDeposits][solar_system.EnigmaticSqAfGrown]"
+ enigmatic_sq_af_1: "\n\n§H$orbital_arc_furnace_4$§!: this system has one. Its §Y[solar_system.sba_arc_furnace_bodies]§! minable bodies have mining deposits of [solar_system.EnigmaticSqAfDeposits][solar_system.EnigmaticSqAfGrown]"
+ enigmatic_sq_af_2: "\n\n§H$orbital_arc_furnace_4$§!: §Rcannot be built here, because the system has a Dyson Sphere.§!"
+ enigmatic_sq_af_3: "\n\n§H$orbital_arc_furnace_4$§!: §Rneeds a molten world, and this system has none.§!"
+ enigmatic_sq_none: "nothing."
+ enigmatic_sq_af_grown: "\nOnce their nanite deposits have grown as far as their sizes allow, their £nanites£ rise from §Y[solar_system.enigmatic_af_nanites]§! to §Y[solar_system.enigmatic_af_max]§!."
+
+ enigmatic_sq_ds_0: "\n\n§H$dyson_swarm_3$§!: can be built here. The star has deposits of [solar_system.EnigmaticSqDsDeposits]"
+ enigmatic_sq_ds_1: "\n\n§H$dyson_swarm_3$§!: this system has one. The star has deposits of [solar_system.EnigmaticSqDsDeposits]"
+ enigmatic_sq_ds_2: "\n\n§H$dyson_swarm_3$§!: §Rcannot be built around a binary or trinary star, a black hole, a neutron star or a pulsar.§!"
+ enigmatic_sq_ds_3: "\n\n§H$dyson_swarm_3$§!: §Rcannot be built, because the star already holds a megastructure or an anomaly.§!"
+ enigmatic_sq_ds_none: "nothing, so a swarm would give nothing."
+
+ enigmatic_sq_nh_0: "\n\n§H$sm_nanite_harvester$§!: £nanites£§Y[solar_system.enigmatic_nh_max]§! once fully grown, in ~§Y[solar_system.enigmatic_nh_exp_years]§! years (§Y[solar_system.enigmatic_nh_best_years]§! at best) from its completion.[solar_system.EnigmaticSqNhFinisher]"
+ enigmatic_sq_nh_1: "\n\n§H$sm_nanite_harvester$§!: this system has one. £nanites£§Y[solar_system.enigmatic_nh_max]§! once fully grown, in ~§Y[solar_system.enigmatic_nh_exp_years]§! more years (§Y[solar_system.enigmatic_nh_best_years]§! at best).[solar_system.EnigmaticSqNhFinisher]"
+ enigmatic_sq_nh_2: "\n\n§H$sm_nanite_harvester$§!: §Rthere is no body here for one to seed.§!"
+ enigmatic_sq_nh_no_finisher: " §RWe have not finished the Nanotech tradition, so the deposits will not grow yet.§!"
+
+ enigmatic_sq_hab_0: "\n\n§H$habitat_central_complex$§!: room for §Y[solar_system.sba_system_district_hab_any_max_var]§! $DISTRICTS$ (£job_technician£[solar_system.GetHabitatMaxEnergyDistrictsColor][solar_system.sba_system_district_hab_energy_max_var]§!, £job_miner£[solar_system.GetHabitatMaxMiningDistrictsColor][solar_system.sba_system_district_hab_mining_max_var]§!, £job_researcher£[solar_system.GetHabitatMaxScienceDistrictsColor][solar_system.sba_system_district_hab_science_max_var]§!)."
+ enigmatic_sq_hab_2: "\n\n§H$habitat_central_complex$§!: §Rcannot be built here.§!"
+
+ enigmatic_sq_ice_0: "\n\n§H$sm_ice_mining_station$§!: supports §Y[solar_system.enigmatic_sq_ice]§! £decision£$decision_expand_planetary_sea$ decisions (§Y[solar_system.enigmatic_sq_ice_frozen]§! frozen worlds, §Y[solar_system.enigmatic_sq_ice_asteroids]§! ice asteroids)."
+ enigmatic_sq_ice_1: "\n\n§H$sm_ice_mining_station$§!: this system has one, supporting §Y[solar_system.enigmatic_sq_ice]§! £decision£$decision_expand_planetary_sea$ decisions (§Y[solar_system.enigmatic_sq_ice_frozen]§! frozen worlds, §Y[solar_system.enigmatic_sq_ice_asteroids]§! ice asteroids)."
+
+ enigmatic_sq_qc_0: "\n\n§H$quantum_catapult_3$§!: can be built here, §Y[solar_system.enigmatic_sq_qc_distance]§! from our capital."

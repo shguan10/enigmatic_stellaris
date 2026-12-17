@@ -23,6 +23,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_tech_tiers.py` | `localisation/english/replace/enigmatic_tech_tiers_l_english.yml` (not a vanilla copy: every tech name with its tier, and the Research Record text), `common/scripted_effects/enigmatic_tech_tier_effects.txt` (one check per tech) |
 | `tools/make_nanite_locator_cdf.py` | `common/scripted_effects/enigmatic_nanite_locator_cdf.txt` (not a vanilla copy: the chance a Nanotech Deposit has finished growing after so many pulses, for the Nanite Harvester site search) |
 | `tools/make_nanite_pulse.py` | `events/machine_age_events_2.txt` |
+| `tools/make_system_query.py` | `common/scripted_effects/enigmatic_system_query_sums.txt`, `common/scripted_loc/enigmatic_system_query_resources_loc.txt`, `localisation/english/enigmatic_system_query_resources_l_english.yml` (not vanilla copies: one line per resource for the single-system report) |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
 techs, and produced `docs/tech-path-mega-engineering.md`.
@@ -113,6 +114,23 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ## Changelog
 
 ### 2026-12-17
+
+- **Ideal System Locator: report on one system. Human players.** Open any star or uncolonized
+  body of a system we own and take its **Assess This System** decision for a report on that
+  system:
+  - Arc Furnace: whether one can go here, and the base output of the mining deposits on the
+    bodies it would boost. With Nanotech, also their nanites now and once fully grown.
+  - Dyson Swarm: whether one can go here, and the base output of the star's deposits.
+  - Nanite Harvester (machine empires, as in the search): nanites once fully grown, and the
+    expected and best-case years.
+  - Habitat: districts by type.
+  - Ice Mining Station (Hydrocentric or aquatic empires): how many sea expansions it supports.
+  - Quantum Catapult: only where one could be built, with its distance from the capital.
+
+  Like the searches, figures are base deposit output, before any modifier, the structures' own
+  included. Trade deposits are left out, because nothing collects them. The engine offers
+  decisions only on planets in systems we own, so systems outside our borders cannot be
+  assessed. The locator's menu now mentions the decision.
 
 - **A colony taken over mid-colonization now finishes. All empires, AI included.** Vanilla
   completes a colony only if its new owner allows colonization with the colonists' species, so a

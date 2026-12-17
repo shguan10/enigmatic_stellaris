@@ -1,0 +1,44 @@
+# ENIGMATIC: open the Ideal System Locator's report on one system (enigmatic_sq.1).
+#
+# The engine offers a decision on a planet it does not own when owned_planets_only = no: the
+# decision's owner is then the system's owner (CDecision::CalcDecisionOwner), and the planet view
+# opens its decisions tab for any planet of a system the local player owns
+# (CPlanetView::CanOpenDecisionsTab -> NPlanetViewUtil::CheckSystemOwnership; 4.0.23). Only with
+# owned_planets_only (read into CDecision+0x63c, inferred from its one use) does
+# CDecision::IsPotential require an owned colony. So this appears on every uncolonized body and
+# star of a system we own, colonies being left alone. Not yet seen on screen.
+decision_enigmatic_system_query = {
+	owned_planets_only = no
+	sound = event_administrative_work
+	icon = decision_prospect
+
+	resources = {
+		category = decisions
+		cost = {}
+	}
+
+	potential = {
+		is_colony = no
+		exists = space_owner
+		space_owner = { is_ai = no }
+	}
+
+	allow = {}
+
+	effect = {
+		custom_tooltip = decision_enigmatic_system_query_effect
+		hidden_effect = {
+			solar_system = { save_event_target_as = enigmatic_sq_system }
+			space_owner = {
+				country_event = {
+					id = enigmatic_sq.1
+					scopes = { from = event_target:enigmatic_sq_system }
+				}
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}

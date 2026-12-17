@@ -1,0 +1,121 @@
+# ENIGMATIC: text of the single-system report (enigmatic_sq.1). All system scope ([From.X] in
+# the event), reading the variables enigmatic_sq_assess leaves on the system. Each section's text
+# starts with its own blank line, so a hidden section leaves no gap.
+
+defined_text = {
+	name = EnigmaticSqArcFurnace
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_af_state value = 0 } }
+		localization_key = enigmatic_sq_af_0
+	}
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_af_state value = 1 } }
+		localization_key = enigmatic_sq_af_1
+	}
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_af_state value = 2 } }
+		localization_key = enigmatic_sq_af_2
+	}
+	default = enigmatic_sq_af_3
+}
+
+defined_text = {
+	name = EnigmaticSqAfDeposits
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_af_total value > 0 } }
+		localization_key = enigmatic_sq_af_list
+	}
+	default = enigmatic_sq_none
+}
+
+defined_text = {
+	name = EnigmaticSqAfGrown
+	text = {
+		trigger = { check_variable = { which = enigmatic_af_max value > 0 } }
+		localization_key = enigmatic_sq_af_grown
+	}
+	default = BLANK_STRING
+}
+
+defined_text = {
+	name = EnigmaticSqDysonSwarm
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_ds_state value = 0 } }
+		localization_key = enigmatic_sq_ds_0
+	}
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_ds_state value = 1 } }
+		localization_key = enigmatic_sq_ds_1
+	}
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_ds_state value = 2 } }
+		localization_key = enigmatic_sq_ds_2
+	}
+	default = enigmatic_sq_ds_3
+}
+
+defined_text = {
+	name = EnigmaticSqDsDeposits
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_ds_total value > 0 } }
+		localization_key = enigmatic_sq_ds_list
+	}
+	default = enigmatic_sq_ds_none
+}
+
+defined_text = {
+	name = EnigmaticSqNaniteHarvester
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_nh_state value = 0 } }
+		localization_key = enigmatic_sq_nh_0
+	}
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_nh_state value = 1 } }
+		localization_key = enigmatic_sq_nh_1
+	}
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_nh_state value = 2 } }
+		localization_key = enigmatic_sq_nh_2
+	}
+	default = BLANK_STRING
+}
+
+defined_text = {
+	name = EnigmaticSqNhFinisher
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_nh_finisher value = 0 } }
+		localization_key = enigmatic_sq_nh_no_finisher
+	}
+	default = BLANK_STRING
+}
+
+defined_text = {
+	name = EnigmaticSqHabitat
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_hab_state value = 0 } }
+		localization_key = enigmatic_sq_hab_0
+	}
+	default = enigmatic_sq_hab_2
+}
+
+defined_text = {
+	name = EnigmaticSqIceMining
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_ice_state value = 0 } }
+		localization_key = enigmatic_sq_ice_0
+	}
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_ice_state value = 1 } }
+		localization_key = enigmatic_sq_ice_1
+	}
+	default = BLANK_STRING
+}
+
+defined_text = {
+	name = EnigmaticSqCatapult
+	text = {
+		trigger = { check_variable = { which = enigmatic_sq_qc_state value = 0 } }
+		localization_key = enigmatic_sq_qc_0
+	}
+	default = BLANK_STRING
+}
