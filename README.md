@@ -23,6 +23,8 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_tech_tiers.py` | `localisation/english/replace/enigmatic_tech_tiers_l_english.yml` (not a vanilla copy: every tech name with its tier, and the Research Record text), `common/scripted_effects/enigmatic_tech_tier_effects.txt` (one check per tech) |
 | `tools/make_nanite_locator_cdf.py` | `common/scripted_effects/enigmatic_nanite_locator_cdf.txt` (not a vanilla copy: the chance a Nanotech Deposit has finished growing after so many pulses, for the Nanite Harvester site search) |
 | `tools/make_nanite_pulse.py` | `events/machine_age_events_2.txt` |
+| `tools/make_fe_building_grant.py` | `common/scripted_effects/zz_enigmatic_fe_building_grant.txt` (vanilla's `grant_random_fe_building` only, overriding it by key) |
+| `tools/make_fe_building_keep.py` | `common/buildings/zzz_enigmatic_fe_building_keep.txt` (every tech-gated fallen-empire building, from vanilla or from `zz_fallen_empire_buildings.txt` where the mod overrides it; rerun after editing that file too) |
 | `tools/make_system_query.py` | `common/scripted_effects/enigmatic_system_query_sums.txt`, `common/scripted_loc/enigmatic_system_query_resources_loc.txt`, `localisation/english/enigmatic_system_query_resources_l_english.yml` (not vanilla copies: one line per resource for the single-system report) |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
@@ -115,6 +117,28 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-17
 
+- **Gestalts can get the fallen-empire trade building. AI too.** The Galactic Commerce Hub
+  (and its Interstellar Commerce Nexus upgrade) was never offered to gestalt empires. Now it can
+  come up in their research (`tech_fe_market_1`, same conditions as for everyone else) and as an
+  Ancient Relics / Biogenesis building reward. For a gestalt its jobs are logistics drones in
+  place of traders, as vanilla's job script already provides.
+- **Gestalt trade designations. AI too.** Hive minds and machine intelligences get a
+  Logistics Capital, Logistics Station (habitat) and Logistics Ring World, their versions of
+  the Trade Capital, Trade Station and Commercial Ring World that vanilla offers only to
+  regular empires. Each is the gestalt counterpart of the vanilla one, the way vanilla
+  pairs the farming habitat with a gestalt copy: +20% trade output for the habitat and ring
+  world (logistics drones count as traders in the automatic choice). The trade capitals
+  keep the hive or machine capital's bonuses but swap its +10% to all job output for +15%
+  trade, as vanilla's does; the machine one keeps the remaining +5% to all jobs, its stand-in
+  for the Adaptability finisher, which vanilla's trade capital also keeps. Like vanilla's, a trade capital is only ever chosen by hand, and an AI
+  needs 25 years and 5 planets first.
+- **Fallen-empire buildings survive a zone change. AI too.** On a conquered fallen-empire
+  planet, replacing a district's zone (Urban Expansion to Research, say) demolished every
+  fallen-empire building in it, even one the new zone accepts, such as an FE lab in a
+  research zone: the game re-checks each moved building's requirements, and an empire
+  without the building's tech or schematic fails them. A planet that already has the
+  building now passes. Buildings the new zone does not accept are still removed, and
+  building a new copy still needs the tech or a schematic.
 - **Ideal System Locator: report on one system. Human players.** Open any star or uncolonized
   body of a system we own and take its **Assess This System** decision for a report on that
   system:

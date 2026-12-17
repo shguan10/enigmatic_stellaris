@@ -1,0 +1,192 @@
+# Gestalt versions of vanilla's three gestalt-excluded trade designations (vanilla
+# 00_colony_types.txt: col_capital_trade, col_habitat_trade, col_ring_trade), as vanilla
+# itself pairs col_habitat_farming with col_habitat_gestalt_farming. AI too.
+# Their trade bonus reaches logistics drones: planet_jobs_trade_produces_mult covers jobs
+# tagged trade, as on the vanilla Hive and Nexus designations.
+
+# File-local in vanilla 00_colony_types.txt, so redefined here.
+@stickiness = 10
+@stickiness_low = 5
+@zone_rural = 10
+
+# Trade Capital, hive mind: col_capital_hive with vanilla col_capital_trade's swap
+# (the +10% output of all jobs becomes +15% trade output).
+col_capital_hive_trade = {
+	icon = GFX_colony_type_capital_trade
+
+	potential = {
+		is_capital = yes
+		exists = space_owner
+		space_owner = {
+			is_country_type = default
+			is_hive_empire = yes
+			is_wilderness_empire = no
+			OR = {
+				is_ai = no
+				AND = {
+					years_passed > 25
+					num_owned_planets >= 5
+				}
+			}
+		}
+	}
+
+	planet_modifier = {
+		planet_stability_add = 5
+		planet_amenities_no_happiness_add = 1000
+		planet_housing_add = 1000
+		planet_crime_no_happiness_add = -20
+		planet_jobs_trade_produces_mult = 0.15
+		planet_resettlement_unemployed_destination_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = { uses_district_set = ring_world }
+		logistic_growth_mult = 0.1
+		planet_pop_assembly_mult = 0.1
+		bonus_pop_growth_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = space_owner
+			space_owner = { has_tradition = tr_adaptability_finish }
+		}
+		modifier = {
+			planet_jobs_produces_mult = 0.05
+		}
+	}
+
+	weight_modifier = {
+		base = 0
+	}
+}
+
+# Trade Capital, machine intelligence: col_capital_machine with the same swap. Its +15% output
+# of all jobs is the others' +10% plus the +5% they get from finishing Adaptability, which
+# machines cannot take; vanilla's trade capital keeps that +5%, so this one keeps it too.
+col_capital_machine_trade = {
+	icon = GFX_colony_type_capital_trade
+
+	potential = {
+		is_capital = yes
+		exists = space_owner
+		space_owner = {
+			is_country_type = default
+			is_machine_empire = yes
+			OR = {
+				is_ai = no
+				AND = {
+					years_passed > 25
+					num_owned_planets >= 5
+				}
+			}
+		}
+	}
+
+	planet_modifier = {
+		planet_stability_add = 5
+		planet_amenities_no_happiness_add = 1000
+		planet_housing_add = 1000
+		planet_crime_no_happiness_add = -20
+		planet_jobs_trade_produces_mult = 0.15
+		planet_jobs_produces_mult = 0.05
+		planet_resettlement_unemployed_destination_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = { uses_district_set = ring_world }
+		logistic_growth_mult = 0.1
+		planet_pop_assembly_mult = 0.1
+		bonus_pop_growth_mult = 0.1
+	}
+
+	weight_modifier = {
+		base = 0
+	}
+}
+
+# Trade Station: col_habitat_trade for gestalts. Logistics drones stand in for traders in
+# the weight; gestalts have no merchants or numistic priests.
+col_habitat_gestalt_trade = {
+	icon = GFX_colony_type_habitat_trade
+	potential = {
+		uses_district_set = habitat
+		exists = space_owner
+		space_owner = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+		}
+		is_capital = no
+	}
+
+	planet_modifier = {
+		planet_jobs_trade_produces_mult = 0.20
+	}
+
+	weight_modifier = {
+		modifier = {
+			add = @stickiness
+			has_designation = col_habitat_gestalt_trade
+		}
+		complex_trigger_modifier = {
+			trigger = num_assigned_jobs
+			parameters = {
+				job = logistics_drone
+			}
+			mode = add
+			mult = 0.01
+		}
+		complex_trigger_modifier = {
+			trigger = num_districts
+			parameters = {
+				type = district_hab_housing
+			}
+			mode = add
+		}
+	}
+}
+
+# Commercial Ring World: col_ring_trade for gestalts.
+col_ring_gestalt_trade = {
+	icon = GFX_colony_type_urban
+
+	potential = {
+		uses_district_set = ring_world
+		exists = space_owner
+		space_owner = {
+			is_gestalt = yes
+			is_wilderness_empire = no
+		}
+		is_capital = no
+	}
+
+	planet_modifier = {
+		planet_jobs_trade_produces_mult = 0.2
+		logistic_growth_mult = 0.1
+		planet_pop_assembly_mult = 0.1
+		bonus_pop_growth_mult = 0.1
+	}
+
+	weight_modifier = {
+		modifier = {
+			add = @stickiness_low
+			has_designation = col_ring_gestalt_trade
+		}
+		modifier = {
+			num_zones = {
+				type = zone_trade
+				value > 0
+			}
+			add = @zone_rural # as vanilla: not a particularly great colony designation
+		}
+		complex_trigger_modifier = {
+			trigger = num_districts
+			parameters = {
+				type = district_rw_commercial
+			}
+			mode = add
+			mult = 10
+		}
+	}
+}
