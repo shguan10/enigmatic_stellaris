@@ -112,6 +112,17 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ## Changelog
 
+### 2026-12-17
+
+- **A colony taken over mid-colonization now finishes. All empires, AI included.** Vanilla
+  completes a colony only if its new owner allows colonization with the colonists' species, so a
+  colony conquered (or ceded or released) while still being colonized, e.g. by a Rogue Servitor
+  whose new bio-trophies have Colonization Forbidden, grew past 100 pops and stayed "colonizing"
+  forever. The colonist rule (`can_colonize_with_species`, in `zz_enigmatic_rules.txt`) now also
+  accepts a species while the empire owns such an inherited colony of it. The species' colonization
+  setting is unchanged; until that colony finishes, the empire's colony ships may carry it too.
+  Fixes existing saves: the stuck colony completes within about a month.
+
 ### 2026-12-16
 
 - **With Nanotech, the System Locator's Arc Furnace search puts nanite systems first.** Once the
