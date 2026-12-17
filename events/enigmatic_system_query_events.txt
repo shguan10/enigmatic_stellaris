@@ -1,0 +1,31 @@
+namespace = enigmatic_sq
+
+# ENIGMATIC: the Ideal System Locator's report on one system. FROM = the system, from the
+# decision decision_enigmatic_system_query. The work is enigmatic_sq_assess
+# (common/scripted_effects/enigmatic_system_query_effects.txt); the text is the system-scope
+# defined texts in common/scripted_loc/enigmatic_system_query_loc.txt.
+country_event = {
+	id = enigmatic_sq.1
+	title = "enigmatic_sq.1.name"
+	desc = "enigmatic_sq.1.desc"
+	picture = GFX_evt_star_chart
+	show_sound = event_sensor_ping
+	location = FROM
+
+	is_triggered_only = yes
+
+	immediate = {
+		from = { enigmatic_sq_assess = yes }
+	}
+
+	option = {
+		name = enigmatic_sq.1.locator
+		hidden_effect = {
+			country_event = { id = sba_system_search.10 }
+		}
+	}
+	option = {
+		name = DONE
+		default_hide_option = yes
+	}
+}

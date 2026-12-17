@@ -1,0 +1,32 @@
+# ENIGMATIC: country-scope gates for sections of the single-system report (enigmatic_sq.1),
+# copied from the conditions on the Ideal System Locator menu's options (sba_system_search.10),
+# so the report shows what the menu offers.
+
+enigmatic_sq_nanite_empire = {
+	OR = {
+		has_authority = auth_machine_intelligence
+		is_individual_machine = yes
+	}
+	is_natural_design_empire = no
+	NOR = {
+		has_tradition = tr_modularity_adopt
+		has_tradition = tr_virtuality_adopt
+	}
+}
+
+enigmatic_sq_ice_empire = {
+	OR = {
+		has_ascension_perk = ap_hydrocentric
+		has_trait = trait_aquatic
+		has_trait = trait_robot_aquatic
+	}
+}
+
+enigmatic_sq_catapult_empire = {
+	OR = {
+		has_overlord_dlc = yes
+		has_technology = "tech_quantum_catapult"
+		has_tech_option = "tech_quantum_catapult"
+		astral_rifts_completed >= 2
+	}
+}

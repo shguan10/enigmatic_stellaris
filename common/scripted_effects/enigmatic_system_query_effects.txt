@@ -1,0 +1,169 @@
+# ENIGMATIC: the Ideal System Locator's single-system report (enigmatic_sq.1), opened by the
+# decision decision_enigmatic_system_query on any uncolonized body or star of a system we own.
+#
+# System scope, ROOT = the querying country. Works out what each structure the locator knows
+# would do in this one system, reusing the searches' own code, and leaves it in variables on the
+# system for the report's text (common/scripted_loc/enigmatic_system_query_loc.txt). A state of 9
+# hides a section the country could not use, as the locator's menu (sba_system_search.10) hides it.
+enigmatic_sq_assess = {
+	# Base output per resource of the deposits an Arc Furnace and a Dyson Swarm would boost (generated).
+	enigmatic_sq_sum_resources = yes
+
+	# Arc Furnace: 0 buildable, 1 already here, 2 a Dyson Sphere blocks it, 3 no molten world.
+	# enigmatic_af_system_score is the Arc Furnace search's own scoring: bodies boosted, and with
+	# Nanotech their nanites now and once grown.
+	enigmatic_af_system_score = yes
+	if = {
+		limit = { system_has_arc_furnace = yes }
+		set_variable = { which = enigmatic_sq_af_state value = 1 }
+	}
+	else_if = {
+		limit = { sba_is_valid_arc_furnace_system = no }
+		set_variable = { which = enigmatic_sq_af_state value = 2 }
+	}
+	else_if = {
+		limit = {
+			NOT = { any_system_planet = { sba_is_valid_arc_furnace_planet = yes } }
+		}
+		set_variable = { which = enigmatic_sq_af_state value = 3 }
+	}
+	else = {
+		set_variable = { which = enigmatic_sq_af_state value = 0 }
+	}
+
+	# Dyson Swarm: 0 buildable, 1 already here, 2 wrong kind of star, 3 the star is taken.
+	if = {
+		limit = { system_has_dyson_swarm = yes }
+		set_variable = { which = enigmatic_sq_ds_state value = 1 }
+	}
+	else_if = {
+		limit = { sba_is_valid_dyson_swarm_system = no }
+		set_variable = { which = enigmatic_sq_ds_state value = 2 }
+	}
+	else_if = {
+		limit = {
+			NOT = {
+				any_system_planet = {
+					is_star = yes
+					NOT = { has_anomaly = yes }
+					NOR = {
+						has_planet_flag = megastructure
+						has_planet_flag = has_megastructure
+					}
+				}
+			}
+		}
+		set_variable = { which = enigmatic_sq_ds_state value = 3 }
+	}
+	else = {
+		set_variable = { which = enigmatic_sq_ds_state value = 0 }
+	}
+
+	# Nanite Harvester: 0 buildable, 1 already here, 2 no body it would seed, 9 hidden.
+	# The Nanite Harvester search's own model (enigmatic_nanite_locator_effects.txt).
+	if = {
+		limit = { root = { enigmatic_sq_nanite_empire = no } }
+		set_variable = { which = enigmatic_sq_nh_state value = 9 }
+	}
+	else = {
+		enigmatic_nh_system_score = yes
+		enigmatic_nh_system_years = yes
+		if = {
+			limit = {
+				exists = starbase
+				starbase = {
+					OR = {
+						has_starbase_building = nanite_harvester
+						is_starbase_building_building = nanite_harvester
+					}
+				}
+			}
+			set_variable = { which = enigmatic_sq_nh_state value = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { which = enigmatic_nh_max value <= 0 } }
+			set_variable = { which = enigmatic_sq_nh_state value = 2 }
+		}
+		else = {
+			set_variable = { which = enigmatic_sq_nh_state value = 0 }
+		}
+		set_variable = { which = enigmatic_sq_nh_finisher value = 0 }
+		if = {
+			limit = { root = { has_tradition = tr_nanotech_finish } }
+			set_variable = { which = enigmatic_sq_nh_finisher value = 1 }
+		}
+	}
+
+	# Habitat: 0 buildable, 2 not here. Districts as the habitat search counts them
+	# (sba_habitat_site_search_effect), into the same variables so its colour texts work.
+	if = {
+		limit = {
+			sba_is_valid_habitat_system = yes
+			any_system_planet = { sba_is_valid_habitat_planet = yes }
+		}
+		set_variable = { which = enigmatic_sq_hab_state value = 0 }
+		set_variable = { which = sba_system_district_hab_any_max_var value = value:sba_district_hab_any_max_value }
+		set_variable = { which = sba_system_district_hab_energy_max_var value = 0 }
+		set_variable = { which = sba_system_district_hab_mining_max_var value = 0 }
+		set_variable = { which = sba_system_district_hab_science_max_var value = 0 }
+		every_system_planet = {
+			limit = {
+				OR = {
+					has_deposit_for = shipclass_mining_station
+					has_deposit_for = shipclass_research_station
+				}
+			}
+			prev = {
+				change_variable = { which = sba_system_district_hab_energy_max_var value = prev.value:sba_district_hab_energy_max_value }
+				change_variable = { which = sba_system_district_hab_mining_max_var value = prev.value:sba_district_hab_mining_max_value }
+				change_variable = { which = sba_system_district_hab_science_max_var value = prev.value:sba_district_hab_science_max_value }
+			}
+		}
+	}
+	else = {
+		set_variable = { which = enigmatic_sq_hab_state value = 2 }
+	}
+
+	# Ice Mining Station: 0 buildable, 1 already here, 9 hidden (no use to us, or no ice).
+	if = {
+		limit = {
+			root = { enigmatic_sq_ice_empire = yes }
+			any_system_planet = { sba_is_valid_ice_mining_planet = yes }
+		}
+		set_variable = { which = enigmatic_sq_ice value = value:sba_ice_mining_value }
+		set_variable = { which = enigmatic_sq_ice_frozen value = value:sba_num_ice_mining_frozen_worlds }
+		set_variable = { which = enigmatic_sq_ice_asteroids value = value:sba_num_ice_mining_ice_asteroids }
+		if = {
+			limit = {
+				exists = starbase
+				starbase = {
+					OR = {
+						has_starbase_building = ice_mining_station
+						is_starbase_building_building = ice_mining_station
+					}
+				}
+			}
+			set_variable = { which = enigmatic_sq_ice_state value = 1 }
+		}
+		else = {
+			set_variable = { which = enigmatic_sq_ice_state value = 0 }
+		}
+	}
+	else = {
+		set_variable = { which = enigmatic_sq_ice_state value = 9 }
+	}
+
+	# Quantum Catapult: shown only where one can go (a neutron star or pulsar), as 0.
+	if = {
+		limit = {
+			root = { enigmatic_sq_catapult_empire = yes }
+			sba_is_valid_quantum_catapult_system = yes
+			any_system_planet = { sba_is_valid_quantum_catapult_planet = yes }
+		}
+		set_variable = { which = enigmatic_sq_qc_state value = 0 }
+		set_variable = { which = enigmatic_sq_qc_distance value = value:sba_distance_to_capital_value }
+	}
+	else = {
+		set_variable = { which = enigmatic_sq_qc_state value = 9 }
+	}
+}

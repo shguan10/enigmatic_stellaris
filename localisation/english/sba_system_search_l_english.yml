@@ -31,7 +31,7 @@
  sba_search_range_all: "Search Range: All Surveyed Systems"
 
  sba_system_search.10.name: "$decision_system_search$"
- sba_system_search.10.desc: "$orbital_arc_furnace_4$ capacity: $sba_arc_furnace_cap$\n$dyson_swarm_3$ capacity: $sba_dyson_swarm_cap$\n\nWhat do you want to find a good location for?"
+ sba_system_search.10.desc: "$orbital_arc_furnace_4$ capacity: $sba_arc_furnace_cap$\n$dyson_swarm_3$ capacity: $sba_dyson_swarm_cap$\n\nWhat do you want to find a good location for?\n\nTo look at one system instead, open any star or uncolonized body of a system we own and take its §Y$decision_enigmatic_system_query$§! decision."
 
 # Arc Furnace Site Locator
  sba_system_search.21.name: "$orbital_arc_furnace_4$ Sites Located"
