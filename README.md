@@ -122,14 +122,15 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
   come up in their research (`tech_fe_market_1`, same conditions as for everyone else) and as an
   Ancient Relics / Biogenesis building reward. For a gestalt its jobs are logistics drones in
   place of traders, as vanilla's job script already provides.
-- **Gestalt trade designations. AI too.** Hive minds and machine intelligences get their own
-  Trade Capital, Trade Station (habitat) and Commercial Ring World, which vanilla offers only
-  to regular empires. Each is the gestalt counterpart of the vanilla one, the way vanilla
+- **Gestalt trade designations. AI too.** Hive minds and machine intelligences get a
+  Logistics Capital, Logistics Station (habitat) and Logistics Ring World, their versions of
+  the Trade Capital, Trade Station and Commercial Ring World that vanilla offers only to
+  regular empires. Each is the gestalt counterpart of the vanilla one, the way vanilla
   pairs the farming habitat with a gestalt copy: +20% trade output for the habitat and ring
   world (logistics drones count as traders in the automatic choice). The trade capitals
-  keep the hive or machine capital's bonuses but swap its bonus to all job output for a
-  trade one: +15% for hive minds (as vanilla's swap), +20% for machines (whose capital bonus
-  is 5 points higher). Like vanilla's, a trade capital is only ever chosen by hand, and an AI
+  keep the hive or machine capital's bonuses but swap its +10% to all job output for +15%
+  trade, as vanilla's does; the machine one keeps the remaining +5% to all jobs, its stand-in
+  for the Adaptability finisher, which vanilla's trade capital also keeps. Like vanilla's, a trade capital is only ever chosen by hand, and an AI
   needs 25 years and 5 planets first.
 - **Fallen-empire buildings survive a zone change. AI too.** On a conquered fallen-empire
   planet, replacing a district's zone (Urban Expansion to Research, say) demolished every

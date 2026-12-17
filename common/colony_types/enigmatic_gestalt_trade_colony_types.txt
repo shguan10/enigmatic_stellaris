@@ -62,9 +62,9 @@ col_capital_hive_trade = {
 	}
 }
 
-# Trade Capital, machine intelligence: col_capital_machine with the same swap. The machine
-# capital's +15% output of all jobs is 5 points above the other capitals', so its trade
-# version keeps that edge: +20% trade output.
+# Trade Capital, machine intelligence: col_capital_machine with the same swap. Its +15% output
+# of all jobs is the others' +10% plus the +5% they get from finishing Adaptability, which
+# machines cannot take; vanilla's trade capital keeps that +5%, so this one keeps it too.
 col_capital_machine_trade = {
 	icon = GFX_colony_type_capital_trade
 
@@ -89,7 +89,8 @@ col_capital_machine_trade = {
 		planet_amenities_no_happiness_add = 1000
 		planet_housing_add = 1000
 		planet_crime_no_happiness_add = -20
-		planet_jobs_trade_produces_mult = 0.20
+		planet_jobs_trade_produces_mult = 0.15
+		planet_jobs_produces_mult = 0.05
 		planet_resettlement_unemployed_destination_mult = 0.1
 	}
 
