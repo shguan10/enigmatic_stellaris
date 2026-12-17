@@ -12,6 +12,7 @@ on_tech_increased = {
 		enigmatic.7	# Latent Individuality on researching a machine-uprising tech
 		enigmatic.13	# Research Record modifier: researched techs per tier (human players)
 		enigmatic.14	# Unlimited Arc Furnaces and Dyson Swarms (human players)
+		enigmatic.15	# Sticky repeatables: auto-research repeats the last one researched per area (human players)
 	}
 }
 
