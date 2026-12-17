@@ -23,6 +23,7 @@ script after a game update, or the copy keeps the old vanilla text:
 | `tools/make_tech_tiers.py` | `localisation/english/replace/enigmatic_tech_tiers_l_english.yml` (not a vanilla copy: every tech name with its tier, and the Research Record text), `common/scripted_effects/enigmatic_tech_tier_effects.txt` (one check per tech) |
 | `tools/make_nanite_locator_cdf.py` | `common/scripted_effects/enigmatic_nanite_locator_cdf.txt` (not a vanilla copy: the chance a Nanotech Deposit has finished growing after so many pulses, for the Nanite Harvester site search) |
 | `tools/make_nanite_pulse.py` | `events/machine_age_events_2.txt` |
+| `tools/make_fe_building_grant.py` | `common/scripted_effects/zz_enigmatic_fe_building_grant.txt` (vanilla's `grant_random_fe_building` only, overriding it by key) |
 | `tools/make_system_query.py` | `common/scripted_effects/enigmatic_system_query_sums.txt`, `common/scripted_loc/enigmatic_system_query_resources_loc.txt`, `localisation/english/enigmatic_system_query_resources_l_english.yml` (not vanilla copies: one line per resource for the single-system report) |
 
 `tools/tech_path.py` writes no mod file: it computes the cheapest vanilla research path to a set of
@@ -115,6 +116,11 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-17
 
+- **Gestalts can get the fallen-empire trade building. AI too.** The Galactic Commerce Hub
+  (and its Interstellar Commerce Nexus upgrade) was never offered to gestalt empires. Now it can
+  come up in their research (`tech_fe_market_1`, same conditions as for everyone else) and as an
+  Ancient Relics / Biogenesis building reward. For a gestalt its jobs are logistics drones in
+  place of traders, as vanilla's job script already provides.
 - **Ideal System Locator: report on one system. Human players.** Open any star or uncolonized
   body of a system we own and take its **Assess This System** decision for a report on that
   system:
