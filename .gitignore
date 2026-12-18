@@ -3,3 +3,4 @@
 
 # Bytecode from tools/ scripts importing tools/pdx_script.py.
 __pycache__/
+tools/battle_lab/*.out/

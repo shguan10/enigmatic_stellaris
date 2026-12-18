@@ -84,10 +84,19 @@ first). Fire an event when error.log matters.
 run. `--dump` also writes the whole gamestate as text (46 MB for a 2290 save; read it with
 `tools/pdx_script.py`), `--shot FILE` screenshots the game, `--keep` leaves it running.
 
+`tools/ingame.sh --new [console command]...` starts a new game instead of loading a save (about
+40 s to the first command). It is the game's own `-quick` start: the player gets a random empire
+in a galaxy made from the harness profile's `galaxy_config_sp` and the game's defaults (medium,
+elliptical, 9 empires, 2 fallen empires, grand admiral, when tried), and the commands run on
+2200.01.01, paused. Every run is a different galaxy. `STELLARIS_ARGS` adds to the game's
+command line.
+
 It uses its own user directory (`~/.local/share/Paradox Interactive/Stellaris-harness`), so the
 real profile's settings, saves and continue button are untouched, and it points that profile's mod
 at the checkout the script sits in (or `$STELLARIS_MOD`), so a worktree tests its own branch
-without switching the one the real game loads. It renders in an invisible Xvfb on the NVIDIA card
+without switching the one the real game loads. `STELLARIS_EXTRA_MODS=<dir>[:<dir>...]` loads
+more mods after the playset's, in that order, each from its own `descriptor.mod` (used to test
+the Gigastructures backport beside this mod). It renders in an invisible Xvfb on the NVIDIA card
 through VirtualGL's `vglrun` when both are installed (system.log then shows `OpenGL Version: 4.6.0
 NVIDIA`; ~40–50 s a run), otherwise in a Xephyr window with software rendering.
 
@@ -96,6 +105,9 @@ What the script relies on, from the 4.0.23 binary (`RunGame`, `CFrontEndIdler::U
 
 - `-igc=<command>` queues a console command; the queue runs once a loaded game starts rendering,
   still paused on the save's date. `-overnight` queues `overnight` and `game_paused false` the same way.
+- `-quick` with no argument sets `g_bQuickStart` and no save, and the front end then makes a human
+  player and a random empire design and starts a new game; `-igc` commands run in it as in a
+  loaded one.
 - `--continuelastsave` needs two dashes (one dash leaves the game at the main menu). It loads
   `continue_game.json`'s `title` (relative to the user directory, no `.sav`), which the game
   rewrites to point at every save or dump it writes.
@@ -107,8 +119,108 @@ What the script relies on, from the 4.0.23 binary (`RunGame`, `CFrontEndIdler::U
   `dump_harness`. To compare two moments, run twice.
 - Unused so far: `commands_at_date.txt` (read through the VFS when the game state is created;
   statements `<date> = "<command>"`, run on day ticks, not in multiplayer), `-quick=<save>`,
-  `rng_seed=`, the `run <file>` and `effect_file` console commands (a bare file name in the user
-  directory was not found).
+  the `run <file>` and `effect_file` console commands (a bare file name in the user directory
+  was not found).
+- `-rng_seed=<n>` does not make a run repeatable: two `--new` runs with the same seed made
+  different galaxies and different battle results (2026-12-18).
+
+## Battle lab
+
+`tools/battle_lab.py <scenario.json>` fights ship designs against each other in a new game with
+this mod loaded and prints who won each battle, every side's ships left and lost, and its ship
+count over time. The scenario format is in the script's docstring; `tools/battle_lab/example.json`
+runs one with `tools/battle_lab/example_designs.txt`. A scenario lists battles; each has a system
+filter (star class, nebula or not, planet count, or any system trigger), two or more sides, and
+`repeat` for copies. A side has fleets (design, count, distance and angle from the star, stance,
+an admiral with skill and traits), ship bonuses as `modifiers` (any modifier keys) and `techs`
+(given that many times, so repeatables stack), and `retreat`.
+
+```bash
+tools/battle_lab.py tools/battle_lab/example.json    # results in tools/battle_lab/example.out/
+```
+
+All battles of a scenario share one game, so a run takes about a minute however many there are,
+and copies of a battle are how to measure its spread: **combat is not repeatable** (20 T2 against
+20 T1 autocannon corvettes, to the death, left 15, 14, 13 and 13 T2 ships in four copies).
+Battles 300 apart in the examples were decided by day 20. Output: `<scenario>.out/` holds
+`results.json`, the gamestate dump and the harness log, and the generated mod.
+
+How a battle is set up, and why:
+
+- **Every side is a country of its own**, of type `battle_lab` (or `battle_lab_last_stand`
+  for `"retreat": false`), created on day one. The type has no AI, so nothing orders a fleet
+  away or splits it, and no difficulty bonuses. Its only modifier is the side's own (the script
+  warns about any other), and its 31 techs are the starting ones made for every new country,
+  none with a modifier (checked 2026-12-18), so a side's ships get exactly the scenario's
+  bonuses. The setup is one generated event (`battle_lab.1`), not console effects.
+- **Hostility is set per pair** with `set_faction_hostility`, so a side fights only the other
+  sides of its own battle: its relations show `hostile=yes` to those and to no one else. Three
+  sides each fight both others.
+- **`retreat: true` is a normal empire's ship disengagement, done by the engine:** a beaten fleet
+  either emergency-jumped out (MIA) or hopped by hyperlane to a neighbouring system, with no AI
+  running. Both count as leaving the field. `retreat: false` fights to the last ship.
+- **A battle's system** is empty: no starbase, no fleet of any kind, no owned planet. Star classes
+  bring their system effects (a pulsar's or neutron star's, for instance). A fleet's position is a
+  distance and an angle (degrees) from the star; ships form up around it.
+- **Losses** come from each country's relations: `killed_ships` there counts its own ships
+  destroyed by that country, and survives the fleet's deletion. The dump holds no combat reports.
+- **The timeline** is `battle_lab.2` logging each side's ship count every `interval` days. A
+  variable in a log text (`[This.bl_n]`) is written out from an event; the tick count in each
+  line keeps it distinct, since the game writes a given log text once.
+
+Reading a result: **winner** is the only side with ships left in the system that is not MIA.
+**Unresolved** means two sides are still there (frigates with a cowardly computer against
+corvettes, both to the death inside a nebula, were still in combat at day 60). A side whose first count is short of its ships has a
+wrong design name; the script warns about it, and error.log shows `invalid design for
+create_ship`. The harness exits 0 even when the game crashed, so the script compares the crash
+folder before and after and exits 1 on a new crash (untested: no run has crashed yet).
+
+Designs are global ship designs (`ship_design = { ... }`, `is_event_design = yes` in the
+examples) using any component template this mod or the game defines. The test content (country
+types, modifiers, designs, the event) is a mod generated into the output directory and loaded
+after this one through `STELLARIS_EXTRA_MODS`, so it never becomes part of the mod. A new game
+uses `galaxy_config_sp` from the harness profile, so a filter that is rare in that galaxy (a
+black hole, a nebula) may match no free system; the script then reports it.
+
+### Filming a battle
+
+`tools/battle_lab.py <scenario.json> --record [BATTLE...]` films one copy of each named battle
+(all of them with no name) into `<scenario>.out/<battle>.mp4`, each in a game of its own, instead
+of measuring. A film starts when the first fleet enters combat and stops three days after no fleet
+is in combat any more; it then prints each side's ships left. About a minute to start the game,
+then 15–35 s of film for the example battles.
+
+```bash
+tools/battle_lab.py tools/battle_lab/example.json --record "T2 vs T1 autocannon corvettes, to the death"
+```
+
+`--zoom N` is mouse-wheel steps in (default 4, which showed the whole example battles with the
+interface on; with `--no-gui` the same 4 steps came out close-up), `--speed slowest|slow|normal`
+the game speed while filming (default slowest, about 0.7 days a second against 2.3 at normal;
+`slow`, one step below normal, is untried),
+`--no-gui` hides the interface (the console's `nogui`), `--max-seconds` caps a film and the wait
+for combat (default 180).
+
+How it works, all tried on 4.0.23:
+
+- **The camera finds the battle by itself.** The console's `overnight` sets
+  `g_bCameraSearchForCombat`, and `CGameCamera::DbgMoveCameraToCombat` then moves the camera to
+  the first system (in galactic object order) with a fleet in combat, and keeps it there while
+  that combat lasts. Neither the console command list nor vanilla script has a way to move the
+  camera to a chosen system. So
+  `battle_lab.3` first deletes every fleet of every other country except starbases: without it
+  the camera filmed an empire's fight with something else. `overnight` also switches to observing
+  and sets `ticks_per_turn 300` (months in seconds); the script sets it back to 1 and unpauses
+  with the space key.
+- **The approach runs at normal speed, unfilmed**: the camera only arrives once combat starts.
+  `battle_lab.4` logs every side's ships and fleets in combat each day; when the first fleet is in
+  combat the script presses `-` for the speed and starts ffmpeg.
+- **Frames come from the harness's Xvfb display** (`ffmpeg -f x11grab`, cursor not drawn). The
+  game redraws without any input once it is running. The first second or two of the game itself
+  is a stale loading-screen frame, which a film never includes.
+- Wheel steps sent back to back right after the game starts are partly lost; the script waits a
+  second first and spaces them out. The pointer then rests on the empty outliner, away from the
+  screen edges, which scroll the map.
 
 ## Disassembly
 
