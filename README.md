@@ -182,6 +182,46 @@ after this one through `STELLARIS_EXTRA_MODS`, so it never becomes part of the m
 uses `galaxy_config_sp` from the harness profile, so a filter that is rare in that galaxy (a
 black hole, a nebula) may match no free system; the script then reports it.
 
+### Filming a battle
+
+`tools/battle_lab.py <scenario.json> --record [BATTLE...]` films one copy of each named battle
+(all of them with no name) into `<scenario>.out/<battle>.mp4`, each in a game of its own, instead
+of measuring. A film starts when the first fleet enters combat and stops three days after no fleet
+is in combat any more; it then prints each side's ships left. About a minute to start the game,
+then 15–35 s of film for the example battles.
+
+```bash
+tools/battle_lab.py tools/battle_lab/example.json --record "T2 vs T1 autocannon corvettes, to the death"
+```
+
+`--zoom N` is mouse-wheel steps in (default 4, which showed the whole example battles with the
+interface on; with `--no-gui` the same 4 steps came out close-up), `--speed slowest|slow|normal`
+the game speed while filming (default slowest, about 0.7 days a second against 2.3 at normal;
+`slow`, one step below normal, is untried),
+`--no-gui` hides the interface (the console's `nogui`), `--max-seconds` caps a film and the wait
+for combat (default 180).
+
+How it works, all tried on 4.0.23:
+
+- **The camera finds the battle by itself.** The console's `overnight` sets
+  `g_bCameraSearchForCombat`, and `CGameCamera::DbgMoveCameraToCombat` then moves the camera to
+  the first system (in galactic object order) with a fleet in combat, and keeps it there while
+  that combat lasts. Neither the console command list nor vanilla script has a way to move the
+  camera to a chosen system. So
+  `battle_lab.3` first deletes every fleet of every other country except starbases: without it
+  the camera filmed an empire's fight with something else. `overnight` also switches to observing
+  and sets `ticks_per_turn 300` (months in seconds); the script sets it back to 1 and unpauses
+  with the space key.
+- **The approach runs at normal speed, unfilmed**: the camera only arrives once combat starts.
+  `battle_lab.4` logs every side's ships and fleets in combat each day; when the first fleet is in
+  combat the script presses `-` for the speed and starts ffmpeg.
+- **Frames come from the harness's Xvfb display** (`ffmpeg -f x11grab`, cursor not drawn). The
+  game redraws without any input once it is running. The first second or two of the game itself
+  is a stale loading-screen frame, which a film never includes.
+- Wheel steps sent back to back right after the game starts are partly lost; the script waits a
+  second first and spaces them out. The pointer then rests on the empty outliner, away from the
+  screen edges, which scroll the map.
+
 ## Disassembly
 
 `disasm/` (gitignored) holds `stellaris-4.0.23.asm`, the game binary's disassembly, for answering

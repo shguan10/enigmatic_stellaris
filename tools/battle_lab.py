@@ -2,6 +2,7 @@
 """Fight ship designs against each other in a fresh game, with this mod loaded, and report who won.
 
     tools/battle_lab.py <scenario.json> [--out DIR] [--keep]
+    tools/battle_lab.py <scenario.json> --record [BATTLE...] [--zoom N] [--speed S] [--no-gui]
 
 One game is started (tools/ingame.sh --new), every battle of the scenario is set up in a system of
 its own on day one, time passes, and the gamestate dump is read. Each battle side is a country of
@@ -40,6 +41,8 @@ Scenario (JSON; paths relative to the scenario file):
   }]
 }
 
+--record films battles instead (see record()): one copy of each, in real time, into DIR/<battle>.mp4.
+
 Output: a table per battle copy, every side's ships at start / left / lost, hull left, whether a
 fleet is MIA (emergency FTL) or still in combat, and the ship-count timeline; also DIR/results.json.
 """
@@ -48,8 +51,10 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -176,7 +181,10 @@ def build(scn, base):
                     'if = { limit = { exists = event_target:%s } event_target:%s = { '
                     'set_variable = { which = bl_n value = 0 } '
                     'every_owned_ship = { prev = { change_variable = { which = bl_n value = 1 } } } '
-                    'log = "BL t [Root.bl_tick] %s [This.bl_n]" } }' % (ck, ck, ck))
+                    'set_variable = { which = bl_c value = 0 } '
+                    'every_owned_fleet = { limit = { is_in_combat = yes } '
+                    'prev = { change_variable = { which = bl_c value = 1 } } } '
+                    'log = "BL t [Root.bl_tick] %s [This.bl_n] [This.bl_c]" } }' % (ck, ck, ck))
     setup.append('log = "BL setup done"')
     files['common/static_modifiers/zz_battle_lab.txt'] = ''.join(modifiers)
     files['events/zz_battle_lab.txt'] = '''namespace = battle_lab
@@ -198,6 +206,32 @@ country_event = {
 	immediate = {
 		change_variable = { which = bl_tick value = 1 }
 		%s
+	}
+}
+# For a recording: remove every other fleet but starbases, so the battle is the only combat and the
+# combat-seeking camera of the `overnight` command finds it, then log the battle every day.
+country_event = {
+	id = battle_lab.3
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		every_country = {
+			limit = { NOT = { has_country_flag = battle_lab } }
+			every_owned_fleet = {
+				limit = { NOT = { is_ship_class = shipclass_starbase } }
+				delete_fleet = this
+			}
+		}
+		country_event = { id = battle_lab.4 }
+	}
+}
+country_event = {
+	id = battle_lab.4
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		country_event = { id = battle_lab.2 }
+		country_event = { id = battle_lab.4 days = 1 }
 	}
 }
 ''' % ('\n\t\t'.join(setup), '\n\t\t'.join(status))
@@ -265,16 +299,140 @@ def read_dump(path, instances):
     return date
 
 
+SPEED_DOWN = {'slowest': 4, 'slow': 1, 'normal': 0}   # presses of the game's "-" key from Normal
+
+
+def record(args, scn, base, out):
+    """Film one copy of each chosen battle, each in a game of its own, into <out>/<battle>.mp4.
+
+    The game runs in real time instead of fast_forward. The setup event clears every other fleet of
+    the galaxy (starbases excepted), so the battle is the only combat, and the console's `overnight`
+    turns on the camera that moves itself to a combat (CGameCamera::DbgMoveCameraToCombat: the
+    first system with a fleet in combat, kept while the combat lasts). The approach runs at normal
+    speed; when the first fleet enters combat the game is slowed and ffmpeg starts filming the
+    harness display; it stops a few days after no fleet is in combat any more.
+    """
+    gl = os.path.join(os.path.dirname(os.path.dirname(DUMP)), 'logs', 'game.log')
+    chosen = [b for b in scn['battles'] if not args.record or b['name'] in args.record]
+    missing = set(args.record) - {b['name'] for b in scn['battles']}
+    if missing:
+        sys.exit('battle_lab: no battle named %s' % ', '.join(sorted(missing)))
+    for bi, b in enumerate(chosen):
+        one = dict(scn, battles=[dict(b, repeat=1)])
+        mod = os.path.join(out, 'record_mod')
+        shutil.rmtree(mod, ignore_errors=True)
+        files, (inst,) = build(one, base)
+        for rel, text in files.items():
+            os.makedirs(os.path.dirname(os.path.join(mod, rel)), exist_ok=True)
+            open(os.path.join(mod, rel), 'w').write(text)
+        video = os.path.join(out, '%s.mp4' % (re.sub(r'[^\w.-]+', '_', b['name']).strip('_') or 'battle%d' % bi))
+        cmds = ['event battle_lab.1', 'event battle_lab.3', 'overnight', 'ticks_per_turn 1']
+        if args.no_gui:
+            cmds.append('nogui')
+        env = dict(os.environ, STELLARIS_EXTRA_MODS=mod)
+        r = subprocess.run([os.path.join(HERE, 'ingame.sh'), '--new', '--keep'] + cmds,
+                           env=env, capture_output=True, text=True)
+        open(os.path.join(out, 'record_harness.txt'), 'w').write(r.stdout + r.stderr)
+        m = re.search(r'DISPLAY=(\S+) \(session (\d+);', r.stdout)
+        if not m:
+            sys.stdout.write(r.stdout + r.stderr)
+            sys.exit('battle_lab: the game did not start (log in %s/record_harness.txt)' % out)
+        dpy, session = m.group(1), m.group(2)
+        xenv = dict(os.environ, DISPLAY=dpy)
+        x = lambda *a: subprocess.run(['xdotool'] + [str(v) for v in a], env=xenv)
+        ff = None
+        try:
+            if 'BL nosystem' in r.stdout:
+                print('%s: no system matched, nothing filmed' % b['name'])
+                continue
+            # Zoom in around the middle of the screen (the zoom stays when the camera moves), then
+            # park the pointer on the empty outliner, away from the edges that scroll the map.
+            x('mousemove', 640, 400)
+            time.sleep(1)                           # wheel steps sent at once are partly lost
+            for _ in range(args.zoom):
+                x('click', 4)
+                time.sleep(0.3)
+            time.sleep(0.5)
+            x('mousemove', 1150, 280)
+            x('key', 'space')                       # unpause, at normal speed
+            started = time.time()
+            ticks, combat_tick, quiet, last = {}, None, 0, 0
+            pos = 0
+            while True:
+                time.sleep(0.2)
+                with open(gl, encoding='utf-8', errors='replace') as f:
+                    f.seek(pos)
+                    new = f.read()
+                    pos = f.tell()
+                for t, ck, n, c in re.findall(r'BL t (\d+) (bl\d+_\w+) (\d+) (\d+)', new):
+                    ticks.setdefault(int(t), {})[ck] = (int(n), int(c))
+                done = [t for t in sorted(ticks) if t > last and len(ticks[t]) == len(inst['sides'])]
+                for t in done:
+                    last = t
+                    fighting = any(c for _, c in ticks[t].values())
+                    if combat_tick is None and fighting:
+                        combat_tick = t
+                        for _ in range(SPEED_DOWN[args.speed]):
+                            x('key', 'minus')
+                        ff = subprocess.Popen(
+                            ['ffmpeg', '-loglevel', 'error', '-y', '-f', 'x11grab', '-draw_mouse', '0',
+                             '-framerate', '30', '-video_size', '1280x720', '-i', dpy,
+                             '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', video],
+                            stdin=subprocess.DEVNULL)
+                        filming = time.time()
+                    elif combat_tick is not None:
+                        quiet = 0 if fighting else quiet + 1
+                if combat_tick is not None and quiet >= 3:
+                    end = 'the fighting stopped'
+                    break
+                if last >= scn.get('days', 120):
+                    end = 'day %d passed%s' % (last, '' if combat_tick else ' without combat')
+                    break
+                if time.time() - (filming if combat_tick else started) > args.max_seconds:
+                    end = '%d s passed' % args.max_seconds
+                    break
+            if ff:
+                time.sleep(1)
+                ff.send_signal(signal.SIGINT)        # ffmpeg finishes the file on SIGINT
+                ff.wait(30)
+            final = ticks.get(last, {})
+            print('%s: %s, day %s; %s' % (b['name'], end, last, ', '.join(
+                '%s %d ships' % (s['name'], final.get(s['country'], (0, 0))[0]) for s in inst['sides'])))
+            if ff:
+                print('  video: %s (%.0f s)' % (video, time.time() - filming))
+        finally:
+            if ff and ff.poll() is None:
+                ff.kill()
+            subprocess.run(['pkill', '-KILL', '-s', session])
+            # The harness refuses to start while any stellaris process exists, a dying one included.
+            for _ in range(60):
+                if subprocess.run(['pgrep', '-x', 'stellaris'], capture_output=True).returncode:
+                    break
+                time.sleep(0.5)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('scenario')
     ap.add_argument('--out', help='output directory (default: <scenario>.out next to it)')
     ap.add_argument('--keep', action='store_true', help='leave the game running (ingame.sh --keep)')
+    ap.add_argument('--record', nargs='*', metavar='BATTLE',
+                    help='film the named battles (all with no name) instead of measuring: one copy '
+                         'each, in real time, into <out>/<battle>.mp4')
+    ap.add_argument('--speed', choices=sorted(SPEED_DOWN), default='slowest',
+                    help='game speed while filming (default slowest, about 0.7 days a second)')
+    ap.add_argument('--zoom', type=int, default=4, help='mouse-wheel steps to zoom in (default 4: the whole battle in view; 6 is close-up)')
+    ap.add_argument('--no-gui', action='store_true', help='film without the game interface')
+    ap.add_argument('--max-seconds', type=int, default=180,
+                    help='longest a film runs, and longest to wait for combat (default 180)')
     args = ap.parse_args()
 
     scn = json.load(open(args.scenario))
     base = os.path.dirname(os.path.abspath(args.scenario))
     out = os.path.abspath(args.out or os.path.splitext(args.scenario)[0] + '.out')
+    os.makedirs(out, exist_ok=True)
+    if args.record is not None:
+        return record(args, scn, base, out)
     mod = os.path.join(out, 'mod')
     shutil.rmtree(mod, ignore_errors=True)
     files, instances = build(scn, base)
