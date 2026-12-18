@@ -84,6 +84,13 @@ first). Fire an event when error.log matters.
 run. `--dump` also writes the whole gamestate as text (46 MB for a 2290 save; read it with
 `tools/pdx_script.py`), `--shot FILE` screenshots the game, `--keep` leaves it running.
 
+`tools/ingame.sh --new [console command]...` starts a new game instead of loading a save (about
+40 s to the first command). It is the game's own `-quick` start: the player gets a random empire
+in a galaxy made from the harness profile's `galaxy_config_sp` and the game's defaults (medium,
+elliptical, 9 empires, 2 fallen empires, grand admiral, when tried), and the commands run on
+2200.01.01, paused. Every run is a different galaxy. `STELLARIS_ARGS` adds to the game's
+command line.
+
 It uses its own user directory (`~/.local/share/Paradox Interactive/Stellaris-harness`), so the
 real profile's settings, saves and continue button are untouched, and it points that profile's mod
 at the checkout the script sits in (or `$STELLARIS_MOD`), so a worktree tests its own branch
@@ -98,6 +105,9 @@ What the script relies on, from the 4.0.23 binary (`RunGame`, `CFrontEndIdler::U
 
 - `-igc=<command>` queues a console command; the queue runs once a loaded game starts rendering,
   still paused on the save's date. `-overnight` queues `overnight` and `game_paused false` the same way.
+- `-quick` with no argument sets `g_bQuickStart` and no save, and the front end then makes a human
+  player and a random empire design and starts a new game; `-igc` commands run in it as in a
+  loaded one.
 - `--continuelastsave` needs two dashes (one dash leaves the game at the main menu). It loads
   `continue_game.json`'s `title` (relative to the user directory, no `.sav`), which the game
   rewrites to point at every save or dump it writes.

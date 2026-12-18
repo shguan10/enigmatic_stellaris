@@ -2,6 +2,7 @@
 # Load a save in a private Stellaris instance, run console commands in it, print what they logged.
 #
 #   tools/ingame.sh [--keep] [--dump] [--shot FILE] [--timeout S] <save> [console command]...
+#   tools/ingame.sh [options] --new [console command]...
 #
 # <save> is a .sav path, absolute or relative to the real "save games/" directory. Each further
 # argument is one console command, run in order as soon as the save has loaded (the game is still
@@ -12,6 +13,8 @@
 #     'event enigmatic.11' \
 #     'effect every_subject = { if = { limit = { is_gestalt = yes } log = "gestalt [This.GetName]" } }'
 #
+# --new       start a new game instead of loading a save (the game's -quick start: default galaxy
+#             settings, a random empire; the commands run on 2200.01.01, paused)
 # --dump      after the commands, write the whole gamestate as text (path printed at the end)
 # --shot F    screenshot the game's display into F after the commands
 # --keep      leave the game running instead of killing it (to look at it, or take more shots)
@@ -20,7 +23,8 @@
 # logs and continue button are untouched, and it loads the mod from the checkout this script is in
 # (or $STELLARIS_MOD), so a worktree tests its own branch. STELLARIS_WITHOUT_MODS="mod/ugc_<id>.mod ..."
 # leaves those entries of the real playset out; $STELLARIS_EXTRA_MODS (directories, colon-separated)
-# loads more mods after the playset's. Display: Xvfb + VirtualGL on the NVIDIA card when both are
+# loads more mods after the playset's; $STELLARIS_ARGS is added to the game's command line.
+# Display: Xvfb + VirtualGL on the NVIDIA card when both are
 # installed (invisible, accelerated), else a Xephyr window (software rendering, ~40 s to load a
 # late-game save), else HARNESS_DISPLAY if set.
 set -u
@@ -31,24 +35,27 @@ UD=${STELLARIS_HARNESS_DIR:-$HOME/.local/share/Paradox Interactive/Stellaris-har
 MOD=${STELLARIS_MOD:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel)}
 DPY_NUM=55
 
-keep=0 dump=0 shot= timeout=300
+keep=0 dump=0 new=0 shot= timeout=300
 while [ $# -gt 0 ]; do
   case $1 in
     --keep) keep=1 ;;
     --dump) dump=1 ;;
+    --new) new=1 ;;
     --shot) shot=$2; shift ;;
     --timeout) timeout=$2; shift ;;
-    -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,29p' "$0"; exit 0 ;;
     --) shift; break ;;
     -*) echo "unknown option $1" >&2; exit 2 ;;
     *) break ;;
   esac
   shift
 done
-[ $# -ge 1 ] || { sed -n '2,25p' "$0"; exit 2; }
-save=$1; shift
-case $save in /*) ;; *) save="$REAL/save games/$save" ;; esac
-[ -f "$save" ] || { echo "no save at $save" >&2; exit 2; }
+if [ $new = 0 ]; then
+  [ $# -ge 1 ] || { sed -n '2,29p' "$0"; exit 2; }
+  save=$1; shift
+  case $save in /*) ;; *) save="$REAL/save games/$save" ;; esac
+  [ -f "$save" ] || { echo "no save at $save" >&2; exit 2; }
+fi
 
 if pgrep -x stellaris >/dev/null; then
   echo "a stellaris process is already running; the harness would compete with it for Steam" >&2
@@ -91,10 +98,16 @@ d["enabled_mods"].append(sys.argv[2]); json.dump(d, open(p, "w"), indent=2)' \
     "$UD/dlc_load.json" "mod/harness_extra_$n.mod"
 done
 
-cp "$save" "$UD/save games/harness/$(basename "$save")"
-# The game repoints continue_game.json at every save or dump it writes, so set it on every run.
-printf '{\n\t"title":\t"save games/harness/%s",\n\t"desc":\t"harness",\n\t"date":\t""\n}\n' \
-  "$(basename "$save" .sav)" >"$UD/continue_game.json"
+if [ $new = 0 ]; then
+  cp "$save" "$UD/save games/harness/$(basename "$save")"
+  # The game repoints continue_game.json at every save or dump it writes, so set it on every run.
+  printf '{\n\t"title":\t"save games/harness/%s",\n\t"desc":\t"harness",\n\t"date":\t""\n}\n' \
+    "$(basename "$save" .sav)" >"$UD/continue_game.json"
+  start=(--continuelastsave) what=$(basename "$save")
+else
+  # -quick with no save: the front end makes a human, a random empire design and the default galaxy.
+  start=(-quick) what="new game"
+fi
 rm -f "$UD/save games/dump_harness.sav.txt"
 
 # --- display -------------------------------------------------------------------------------
@@ -130,7 +143,7 @@ igc+=(-igc='effect log = "HARNESS_END"')
 
 rm -f "$UD/logs/game.log" "$UD/logs/error.log"
 cd "$GAME" || exit 1
-DISPLAY=$dpy setsid "${launch[@]}" ./stellaris -userdir="$UD" --continuelastsave "${igc[@]}" \
+DISPLAY=$dpy setsid "${launch[@]}" ./stellaris -userdir="$UD" "${start[@]}" ${STELLARIS_ARGS:-} "${igc[@]}" \
   >"$UD/stdout.txt" 2>&1 </dev/null &
 pid=$!
 t0=$(date +%s) status=timeout
@@ -139,7 +152,7 @@ while [ $(( $(date +%s) - t0 )) -lt "$timeout" ]; do
   kill -0 $pid 2>/dev/null || { status=exited; break; }
   sleep 1
 done
-echo "== $status after $(( $(date +%s) - t0 ))s ($(basename "$save"), mod at $MOD)"
+echo "== $status after $(( $(date +%s) - t0 ))s ($what, mod at $MOD)"
 
 # debug_dumpgamestate finishes writing after the commands after it have run: wait for the file to
 # appear and stop growing (killing the game first loses it).
@@ -166,7 +179,7 @@ fi
 
 echo "== log"
 sed -n '/HARNESS_BEGIN/,/HARNESS_END/p' "$UD/logs/game.log" | grep 'Log effect' \
-  | grep -v 'HARNESS_\(BEGIN\|END\)' | sed 's/^\[[0-9:]*\]\[effect_impl[^]]*\]: \(\[[0-9.]*\]\) Log effect, file:  *line: [0-9]*\. /\1 /'
+  | grep -v 'HARNESS_\(BEGIN\|END\)' | sed 's/^\[[0-9:]*\]\[effect_impl[^]]*\]: \(\[[0-9.]*\]\) Log effect, file: [^ ]* *line: [0-9]*\. /\1 /'
 begin=$(grep -m1 'HARNESS_BEGIN' "$UD/logs/game.log" | cut -c2-9)
 if [ -n "$begin" ]; then
   echo "== error.log since the save loaded"
