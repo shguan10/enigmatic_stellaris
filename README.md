@@ -217,39 +217,104 @@ whether they face away from it inside range R and toward it outside. Only the la
 (all of them with no name) into `<scenario>.out/<battle>.mp4`, each in a game of its own, instead
 of measuring. A film starts when the first fleet enters combat and stops three days after no fleet
 is in combat any more; it then prints each side's ships left. About a minute to start the game,
-then 15–35 s of film for the example battles.
+then 15–35 s of film for the example battles, plus the fit runs below (a minute or more each).
 
 ```bash
 tools/battle_lab.py tools/battle_lab/example.json --record "T2 vs T1 autocannon corvettes, to the death"
 ```
 
-`--zoom N` is mouse-wheel steps in (default 4, which showed the whole example battles with the
-interface on; with `--no-gui` the same 4 steps came out close-up), `--speed slowest|slow|normal`
-the game speed while filming (default slowest, about 0.7 days a second against 2.3 at normal;
-`slow`, one step below normal, is untried),
-`--no-gui` hides the interface (the console's `nogui`), `--max-seconds` caps a film and the wait
-for combat (default 180).
+The game is played as one side of the battle (`--play SIDE`, default the first), so the other
+sides show as hostile, and the camera looks straight down on the battle's system. With the
+interface on, that side's first fleet is selected, so its Fleet Combat window (both sides' ships,
+damage output) is in the film. The film's own interface mod shortens that window to each fleet's
+name and `--ship-rows N` ships (default 2; vanilla shows about four under an empty admiral
+portrait), so it covers the bottom-left 540 by 300 pixels instead of 540 by 510.
+
+A battle whose scenario names no `star_class` is fought at a yellow star (`sc_g`), or at any free
+star if no yellow one is free; this holds for measuring too. A star class can carry a combat
+modifier on 4.0.23 (pulsars `ship_shield_reduction = 1`, neutron stars halve speed, black holes
+change disengagement), and dim red stars and black holes film badly.
+
+The film is framed on the fight, not the star. With `--camera fixed` (default) the box of system space the ships are in goes in
+the middle of the clear part of the screen (right of the Fleet Combat window, or the whole screen
+without the interface), zoomed in as far as it fits with 10% to spare. `--fit auto` (default)
+measures the box first: it runs the battle headless, one game per sample day (`--fit-days
+D,D,...`, default 25%, 50% and 90% of the scenario's days), and takes the union of the boxes,
+each leaving out the outermost 1% of ships on every side so stragglers do not set the frame. It
+prints the box as a `--fit X0,X1,Y0,Y1` (system units, the star at 0,0), which can be given
+instead; `--fit whole` shows the whole system centred on the star. `--fit-only` measures and
+prints without filming, which is how to give two films the same frame: measure both, then film
+both with the union. Positions compare between games because each side spawns at the same
+distance and angle from the star; each sample day is a new game, so a film's battle can still
+spread further than the samples did. `--zoom N` is N steps further in (negative: out) than the
+fit chose; a step is 8%.
+
+`--camera follow` follows the played side's first fleet instead: the camera keeps the mean of
+its ships in the screen's middle, through zooming and combat, still looking straight down. The
+fit then measures every ship's offset from that mean and zooms in as far as leaves at most 2% of
+them off screen or under the interface in every sample (also printed per side, as a `--fit`
+relative to the fleet). It suits a fight that travels; a fight that stays put frames tighter
+fixed, because the fleet's mean sits in the middle of it and the Fleet Combat window covers the
+bottom-left quarter around it. In the 400-a-side kite battle (`kite/close400.json`), following
+either fleet gave 1.4–2.1 px a system unit and the fixed frame 2.8.
+`--speed slowest|slow|normal|fast|fastest` the game speed while filming (default slowest, about
+0.7 days a second against 2.3 at normal), `--no-gui` hides the
+interface (the console's `nogui`, and then no fleet window), `--max-seconds` caps a film and the
+wait for combat (default 180).
 
 How it works, all tried on 4.0.23:
 
-- **The camera finds the battle by itself.** The console's `overnight` sets
-  `g_bCameraSearchForCombat`, and `CGameCamera::DbgMoveCameraToCombat` then moves the camera to
-  the first system (in galactic object order) with a fleet in combat, and keeps it there while
-  that combat lasts. Neither the console command list nor vanilla script has a way to move the
-  camera to a chosen system. So
-  `battle_lab.3` first deletes every fleet of every other country except starbases: without it
-  the camera filmed an empire's fight with something else. `overnight` also switches to observing
-  and sets `ticks_per_turn 300` (months in seconds); the script sets it back to 1 and unpauses
-  with the space key.
-- **The approach runs at normal speed, unfilmed**: the camera only arrives once combat starts.
-  `battle_lab.4` logs every side's ships and fleets in combat each day; when the first fleet is in
-  combat the script presses `-` for the speed and starts ffmpeg.
+- **The view is the record mod's camera defines**: `NCamera` `SYSTEM_MIN_PITCH` and
+  `SYSTEM_MAX_PITCH` both 89 (the system camera's pitch is set to their mean on entering a
+  system and clamped between them, so this is top-down at every zoom; 90 would make the view
+  direction the up vector).
+- **Zoom is a ladder of 48 steps** instead of vanilla's 7. A system zoom step is a fraction of the
+  system's outer radius (`CGameCamera::RecalcSystemZoomStepArray` multiplies
+  `ZOOM_STEPS_SYSTEM_PERCENTAGES` by it and by `SYSTEM_SPACE_SCALE_MULT`), so the same step frames
+  every system differently, and vanilla's steps are 1.5–4 times apart. The record mod's steps are
+  0.025, 0.05, then 8% apart from 0.1 to 3.0; `ENTER_SYSTEM_ZOOM_STEP` and `FOCUS_START_ZOOM_STEP`
+  are the widest. `PLANET_SCALE_SYSTEM` (read by step index; `CPlanet::CalcCurrentEntityScale`
+  logs an error when its length differs), `ZOOM_STEPS_SHOW_FLEET_HEALTH_BARS` and
+  `SYSTEM_LINE_ALPHA_FADE_STEP` are generated to match. Measured against the dump's orbit radii,
+  the visible half-height is 0.3226 × step × outer radius system units (the camera height times
+  tan of half the 35° field of view), so the script, which reads the outer radius from the setup
+  dump, counts the wheel steps in from the widest one. Each step is one wheel click, none lost
+  when spaced 0.3 s apart, but the camera eases to it over a few seconds.
+- **The fit is measured from dumps.** A ship's `coordinate` in the gamestate has `origin=<system>`
+  and system-space x/y with the star at 0,0; x grows to the screen's left and y to its bottom. The `distance` trigger is no help: in ship scope it
+  is false for any bounds (`min_distance >= 0` included), with nothing in error.log.
+- **The camera is moved by driving the game's own interface.** Neither vanilla script nor the
+  console can send the camera to a chosen system. So the setup commands also write a gamestate
+  dump, from which the script reads the side's country id; it types `play <id>` into the console
+  (the backquote key opens it; `play` accepts a `playable = no` country), right-clicks the side's
+  first fleet in the outliner ("go to", which enters its system), taps the Up key, and types
+  `goto`. `goto x y` is `CGameCamera::ResetPosition(x, 0, y)` in the current view, in render
+  units (ten to a system unit; +x is the screen's left, +y its bottom), so in a system `goto 0 0`
+  puts the camera on the star, but only once the tap has ended the follow that going to a fleet
+  starts; while followed, the fleet wins. A followed fleet's camera point is the mean of its
+  ships (checked against a planet on screen); the fleet's own `coordinate` in a dump is no use,
+  as in combat it stays where it was (both fleets of a battle showed the same one).
+- **The Fleet Combat window is `interface/combat_view.gui`**, copied from the game and edited by
+  `combat_view_gui()`. A fleet's ships are rows of the fleet entry's own `ships_list` (51 px
+  apart), and the game sizes the entry to hold them, so shortening the entry does nothing; the
+  list moves up under the name line instead, and the portrait, orders and Retreat button move out
+  of the entry, which clips them. The window is anchored at its bottom, so shortening the lists
+  and the window by the same amount frees the screen above it.
+- **`overnight` is not used.** Its combat-seeking camera (`g_bCameraSearchForCombat`, the
+  `Camera.SearchForCombat` tweakable, which is not a console command) focuses on the fighting
+  fleet's own coordinate every frame, which pulls the view off the star. It has no off switch.
+  `battle_lab.3` still deletes every fleet of every other country except starbases, so nothing
+  else in the galaxy fights.
+- **The approach runs at whatever speed the game unpauses at, unfilmed.** That is not always
+  Normal: a `-quick` game came up at Fastest. `battle_lab.4` logs every side's ships and fleets in
+  combat each day; when the first fleet is in combat the script presses `-` four times, which
+  ends on Slowest from any speed, then `+` once per step up to `--speed`, and starts ffmpeg.
 - **Frames come from the harness's Xvfb display** (`ffmpeg -f x11grab`, cursor not drawn). The
   game redraws without any input once it is running. The first second or two of the game itself
   is a stale loading-screen frame, which a film never includes.
-- Wheel steps sent back to back right after the game starts are partly lost; the script waits a
-  second first and spaces them out. The pointer then rests on the empty outliner, away from the
-  screen edges, which scroll the map.
+- Input sent right after the game starts is partly lost, and so are wheel steps sent back to
+  back; the script waits a second first and spaces them out. The pointer then rests on the
+  outliner, away from the screen edges, which scroll the map.
 
 ## Disassembly
 
