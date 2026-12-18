@@ -56,13 +56,12 @@ multiplayer games are unaffected.
 
 `tools/patch_artillery_kite.py` (same flags, same caveats; needs `as` and `ld` to assemble
 `tools/patch_artillery_kite.s`) makes every ship whose behaviour attacks with
-`maintain_distance` (vanilla artillery and carrier computers, and cowardly artillery) target the
+`maintain_distance` (artillery and carrier computers) target the
 nearest hostile ship, run from it while it is within the ship's preferred range, and close in at
 full speed when no hostile is. Vanilla picks the target by size, evasion and a large random factor
 and retreats only once the target is inside 55% of the range, advancing between that and the
 range. Ships move the way they face, so a ship running away cannot fire weapons with a firing arc
-(energy torpedoes, every XL weapon) until it turns back. Cowardly artillery's numeric range of 1500
-means it now always runs. **AI too.** Measured with `tools/battle_lab/kite/probe.py` (10 energy
+(energy torpedoes, every XL weapon) until it turns back. **AI too.** Measured with `tools/battle_lab/kite/probe.py` (10 energy
 torpedo frigates against 20 T1 autocannon corvettes slowed to −30% speed, 6 battles a day sampled):
 from day 9 the nearest corvette stayed 90–113 from the frigates (torpedo range 120) against 51–55
 unpatched, and no frigate was lost by day 20 against 3–4 unpatched. A frigate's main target was
@@ -184,8 +183,8 @@ How a battle is set up, and why:
   line keeps it distinct, since the game writes a given log text once.
 
 Reading a result: **winner** is the only side with ships left in the system that is not MIA.
-**Unresolved** means two sides are still there (frigates with a cowardly computer against
-corvettes, both to the death inside a nebula, were still in combat at day 60). A side whose first count is short of its ships has a
+**Unresolved** means two sides are still there (frigates with the since-removed cowardly
+artillery computer against corvettes, both to the death inside a nebula, were still in combat at day 60). A side whose first count is short of its ships has a
 wrong design name; the script warns about it, and error.log shows `invalid design for
 create_ship`. The harness exits 0 even when the game crashed, so the script compares the crash
 folder before and after and exits 1 on a new crash (untested: no run has crashed yet).
@@ -330,8 +329,11 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-18
 
+- **Cowardly artillery computers removed,** with their ship behaviour: the artillery patch below
+  supersedes them. **Start a new game:** in a game saved with them, every design that used one
+  loads with no combat computer at all (tried on a 2304 save: 139 designs, 836 ships).
 - **Artillery kites the nearest enemy** (binary patch, `tools/patch_artillery_kite.py`; see
-  "Binary patch"; AI too). Artillery, carrier and cowardly artillery computers now target the
+  "Binary patch"; AI too). Artillery and carrier computers now target the
   nearest hostile, run from it while it is in range and close in when nothing is. In a battle
   lab test, energy torpedo frigates kept slightly slower autocannon corvettes at about twice the
   distance and lost no ships.

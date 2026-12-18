@@ -17,7 +17,7 @@ ship_design = {
 	required_component = "CORVETTE_COLD_FUSION_REACTOR"
 	required_component = "SENSOR_1"
 	required_component = "HYPER_DRIVE_1"
-	required_component = "COMBAT_COMPUTER_ARTILLERY_BASIC_COWARDLY"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_BASIC"
 }
 
 ship_design = {
@@ -82,5 +82,5 @@ ship_design = {
 	required_component = "CORVETTE_COLD_FUSION_REACTOR"
 	required_component = "SENSOR_1"
 	required_component = "HYPER_DRIVE_1"
-	required_component = "COMBAT_COMPUTER_ARTILLERY_ADVANCED_COWARDLY"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_ADVANCED"
 }
