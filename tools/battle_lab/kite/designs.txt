@@ -1,0 +1,43 @@
+# Energy-torpedo frigates for the artillery kiting tests (tools/battle_lab/kite/*.json).
+ship_design = {
+	name = "KITE_FRIGATE_ARTILLERY"
+	ship_size = frigate
+	is_event_design = yes
+	section = {
+		template = "CORVETTE_MID_M1S1"
+		slot = "mid"
+		component = { slot = "TORPEDO_01" template = "ENERGY_TORPEDO_1" }
+		component = { slot = "SMALL_UTILITY_1" template = "SMALL_SHIELD_1" }
+		component = { slot = "SMALL_UTILITY_2" template = "SMALL_SHIELD_1" }
+		component = { slot = "SMALL_UTILITY_3" template = "SMALL_ARMOR_1" }
+		component = { slot = "SMALL_UTILITY_4" template = "SMALL_ARMOR_1" }
+		component = { slot = "AUX_UTILITY_1" template = "FIRE_CONTROL_1" }
+	}
+	required_component = "SHIP_THRUSTER_1"
+	required_component = "CORVETTE_COLD_FUSION_REACTOR"
+	required_component = "SENSOR_1"
+	required_component = "HYPER_DRIVE_1"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_BASIC"
+}
+
+ship_design = {
+	name = "KITE_FRIGATE_COWARDLY"
+	ship_size = frigate
+	is_event_design = yes
+	section = {
+		template = "CORVETTE_MID_M1S1"
+		slot = "mid"
+		component = { slot = "TORPEDO_01" template = "ENERGY_TORPEDO_1" }
+		component = { slot = "SMALL_UTILITY_1" template = "SMALL_SHIELD_1" }
+		component = { slot = "SMALL_UTILITY_2" template = "SMALL_SHIELD_1" }
+		component = { slot = "SMALL_UTILITY_3" template = "SMALL_ARMOR_1" }
+		component = { slot = "SMALL_UTILITY_4" template = "SMALL_ARMOR_1" }
+		component = { slot = "AUX_UTILITY_1" template = "FIRE_CONTROL_1" }
+	}
+	required_component = "SHIP_THRUSTER_1"
+	required_component = "CORVETTE_COLD_FUSION_REACTOR"
+	required_component = "SENSOR_1"
+	required_component = "HYPER_DRIVE_1"
+	required_component = "COMBAT_COMPUTER_ARTILLERY_BASIC_COWARDLY"
+}
+
