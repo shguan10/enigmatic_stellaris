@@ -1,0 +1,32 @@
+{
+  "days": 90,
+  "interval": 10,
+  "designs": ["example_designs.txt"],
+  "battles": [
+    {
+      "name": "T2 vs T1 autocannon corvettes, to the death",
+      "repeat": 2,
+      "sides": [
+        {"name": "T2", "retreat": false,
+         "fleets": [{"design": "KITE_TEST_CORVETTE", "count": 20, "distance": 150, "angle": 0}]},
+        {"name": "T1", "retreat": false,
+         "fleets": [{"design": "KITE_TEST_CORVETTE_T1", "count": 20, "distance": 150, "angle": 180}]}
+      ]
+    },
+    {
+      "name": "T1 with +30% damage, an admiral and a pincer, at a pulsar",
+      "system": {"star_class": "sc_pulsar"},
+      "sides": [
+        {"name": "T2",
+         "fleets": [{"design": "KITE_TEST_CORVETTE", "count": 20, "distance": 100, "angle": 0}]},
+        {"name": "T1+",
+         "modifiers": {"ship_weapon_damage": 0.3, "ship_fire_rate_mult": 0.1},
+         "techs": {"tech_repeatable_weapon_type_kinetic_damage": 2},
+         "fleets": [
+           {"design": "KITE_TEST_CORVETTE_T1", "count": 10, "distance": 150, "angle": 90,
+            "admiral": {"skill": 5, "traits": ["leader_trait_aggressive"]}},
+           {"design": "KITE_TEST_CORVETTE_T1", "count": 10, "distance": 150, "angle": -90}]}
+      ]
+    }
+  ]
+}
