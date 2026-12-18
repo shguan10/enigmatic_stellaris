@@ -1,0 +1,20 @@
+{
+  "days": 60,
+  "interval": 5,
+  "designs": ["designs.txt", "../example_designs.txt"],
+  "battles": [
+    {"name": "close artillery", "repeat": 3,
+     "sides": [
+       {"name": "kiters", "retreat": false,
+        "fleets": [{"design": "KITE_FRIGATE_ARTILLERY", "count": 10, "distance": 150, "angle": 0}]},
+       {"name": "brawlers", "retreat": false, "modifiers": {"ship_speed_mult": -0.3},
+        "fleets": [{"design": "KITE_TEST_CORVETTE_T1", "count": 20, "distance": 150, "angle": 180}]}]},
+    {"name": "pincer artillery", "repeat": 3,
+     "sides": [
+       {"name": "kiters", "retreat": false,
+        "fleets": [{"design": "KITE_FRIGATE_ARTILLERY", "count": 10, "distance": 0, "angle": 0}]},
+       {"name": "brawlers", "retreat": false, "modifiers": {"ship_speed_mult": -0.3},
+        "fleets": [{"design": "KITE_TEST_CORVETTE_T1", "count": 10, "distance": 150, "angle": 90},
+                   {"design": "KITE_TEST_CORVETTE_T1", "count": 10, "distance": 150, "angle": -90}]}]}
+  ]
+}

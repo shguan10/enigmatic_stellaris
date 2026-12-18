@@ -54,6 +54,21 @@ area's tech changes, so a repeatable auto-research picks again keeps the previou
 the save is reloaded; the patch rebuilds the card on every update. Display only: AI empires and
 multiplayer games are unaffected.
 
+`tools/patch_artillery_kite.py` (same flags, same caveats; needs `as` and `ld` to assemble
+`tools/patch_artillery_kite.s`) makes every ship whose behaviour attacks with
+`maintain_distance` (vanilla artillery and carrier computers, and cowardly artillery) target the
+nearest hostile ship, run from it while it is within the ship's preferred range, and close in at
+full speed when no hostile is. Vanilla picks the target by size, evasion and a large random factor
+and retreats only once the target is inside 55% of the range, advancing between that and the
+range. Ships move the way they face, so a ship running away cannot fire weapons with a firing arc
+(energy torpedoes, every XL weapon) until it turns back. Cowardly artillery's numeric range of 1500
+means it now always runs. **AI too.** Measured with `tools/battle_lab/kite/probe.py` (10 energy
+torpedo frigates against 20 T1 autocannon corvettes slowed to −30% speed, 6 battles a day sampled):
+from day 9 the nearest corvette stayed 90–113 from the frigates (torpedo range 120) against 51–55
+unpatched, and no frigate was lost by day 20 against 3–4 unpatched. A frigate's main target was
+the nearest corvette or one within 7% of its distance (the engine's ×1.1 bonus for keeping a
+target).
+
 `common/technology/00_fallen_empire_tech.txt` is a hand-edited copy of the 2025 vanilla file
 and has no script, so it is out of date with vanilla. For example, current vanilla
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
@@ -182,6 +197,20 @@ after this one through `STELLARIS_EXTRA_MODS`, so it never becomes part of the m
 uses `galaxy_config_sp` from the harness profile, so a filter that is rare in that galaxy (a
 black hole, a nebula) may match no free system; the script then reports it.
 
+`STELLARIS_GAME=<dir>` runs another copy of the game, such as one with a test patch applied. The
+game refuses symlinked files ("symlinks are forbidden"), so make the copy with hard links and give
+it a binary of its own: `cp -al <steam>/Stellaris <dir> && rm <dir>/stellaris && cp
+<steam>/Stellaris/stellaris <dir>/` (removing the link first keeps a patch off Steam's binary).
+
+### Watching ships move
+
+`tools/battle_lab/kite/probe.py <scenario.json> --side NAME --range R [--at D,D,...]` reads ship
+positions, facing and main targets from gamestate dumps on the sample days and prints, per day,
+how far side NAME's ships keep the nearest enemy, how often their target is the nearest, and
+whether they face away from it inside range R and toward it outside. Only the last of several
+`debug_dumpgamestate` in one command sequence is written, so it starts one game per sample day
+(about a minute each). `tools/battle_lab/kite/` also holds the kiting scenarios and designs.
+
 ### Filming a battle
 
 `tools/battle_lab.py <scenario.json> --record [BATTLE...]` films one copy of each named battle
@@ -236,6 +265,11 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-18
 
+- **Artillery kites the nearest enemy** (binary patch, `tools/patch_artillery_kite.py`; see
+  "Binary patch"; AI too). Artillery, carrier and cowardly artillery computers now target the
+  nearest hostile, run from it while it is in range and close in when nothing is. In a battle
+  lab test, energy torpedo frigates kept slightly slower autocannon corvettes at about twice the
+  distance and lost no ships.
 - **The technology screen shows the right level of a repeatable picked again** (binary patch,
   `tools/patch_tech_card_refresh.py`; see "Binary patch"). When auto-research picked the same
   repeatable after finishing a level, its card kept the old numeral (Interstellar Assembly V
