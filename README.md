@@ -223,33 +223,47 @@ then 15–35 s of film for the example battles.
 tools/battle_lab.py tools/battle_lab/example.json --record "T2 vs T1 autocannon corvettes, to the death"
 ```
 
-`--zoom N` is mouse-wheel steps in (default 4, which showed the whole example battles with the
-interface on; with `--no-gui` the same 4 steps came out close-up), `--speed slowest|slow|normal`
-the game speed while filming (default slowest, about 0.7 days a second against 2.3 at normal;
-`slow`, one step below normal, is untried),
-`--no-gui` hides the interface (the console's `nogui`), `--max-seconds` caps a film and the wait
-for combat (default 180).
+The game is played as one side of the battle (`--play SIDE`, default the first), so the other
+sides show as hostile, and the camera looks straight down on the battle's system, centred on its
+star, with the whole system in view. With the interface on, that side's first fleet is selected,
+so its Fleet Combat window (both sides' ships, damage output) is in the film; it covers the left
+third of the screen. At the whole-system zoom a ship is a few pixels, so the fleets read mainly as
+their icons. `--zoom N` is mouse-wheel steps in towards the star (default 0),
+`--speed slowest|slow|normal` the game speed while filming (default slowest, about 0.7 days a
+second against 2.3 at normal; `slow`, one step below normal, is untried), `--no-gui` hides the
+interface (the console's `nogui`, and then no fleet window), `--max-seconds` caps a film and the
+wait for combat (default 180).
 
 How it works, all tried on 4.0.23:
 
-- **The camera finds the battle by itself.** The console's `overnight` sets
-  `g_bCameraSearchForCombat`, and `CGameCamera::DbgMoveCameraToCombat` then moves the camera to
-  the first system (in galactic object order) with a fleet in combat, and keeps it there while
-  that combat lasts. Neither the console command list nor vanilla script has a way to move the
-  camera to a chosen system. So
-  `battle_lab.3` first deletes every fleet of every other country except starbases: without it
-  the camera filmed an empire's fight with something else. `overnight` also switches to observing
-  and sets `ticks_per_turn 300` (months in seconds); the script sets it back to 1 and unpauses
-  with the space key.
-- **The approach runs at normal speed, unfilmed**: the camera only arrives once combat starts.
-  `battle_lab.4` logs every side's ships and fleets in combat each day; when the first fleet is in
-  combat the script presses `-` for the speed and starts ffmpeg.
+- **The view is the record mod's camera defines**: `NCamera` `SYSTEM_MIN_PITCH` and
+  `SYSTEM_MAX_PITCH` both 89 (the system camera's pitch is interpolated between the two, so this
+  is top-down at every zoom; 90 would make the view direction the up vector),
+  `FOCUS_START_ZOOM_STEP = 6`, so going to a fleet enters the system at the widest zoom step, and
+  `SHOW_FLEETS_ZOOM = 100000`, meant to draw ships instead of fleet icons at every height
+  (whether it does is unconfirmed: at this zoom both are a few pixels).
+- **The camera is moved by driving the game's own interface.** Neither vanilla script nor the
+  console can send the camera to a chosen system. So the setup commands also write a gamestate
+  dump, from which the script reads the side's country id; it types `play <id>` into the console
+  (the backquote key opens it; `play` accepts a `playable = no` country), right-clicks the side's
+  first fleet in the outliner ("go to", which enters its system), taps the Up key, and types
+  `goto 0 0`. `goto x y` is `CGameCamera::ResetPosition(x, 0, y)` in the current view, so in a
+  system it puts the camera on the star, but only once the tap has ended the follow that going to
+  a fleet starts; while followed, the fleet wins.
+- **`overnight` is not used.** Its combat-seeking camera (`g_bCameraSearchForCombat`, the
+  `Camera.SearchForCombat` tweakable, which is not a console command) focuses on the fighting
+  fleet's own coordinate every frame, which pulls the view off the star. It has no off switch.
+  `battle_lab.3` still deletes every fleet of every other country except starbases, so nothing
+  else in the galaxy fights.
+- **The approach runs at normal speed, unfilmed.** `battle_lab.4` logs every side's ships and
+  fleets in combat each day; when the first fleet is in combat the script presses `-` for the
+  speed and starts ffmpeg.
 - **Frames come from the harness's Xvfb display** (`ffmpeg -f x11grab`, cursor not drawn). The
   game redraws without any input once it is running. The first second or two of the game itself
   is a stale loading-screen frame, which a film never includes.
-- Wheel steps sent back to back right after the game starts are partly lost; the script waits a
-  second first and spaces them out. The pointer then rests on the empty outliner, away from the
-  screen edges, which scroll the map.
+- Input sent right after the game starts is partly lost, and so are wheel steps sent back to
+  back; the script waits a second first and spaces them out. The pointer then rests on the
+  outliner, away from the screen edges, which scroll the map.
 
 ## Disassembly
 

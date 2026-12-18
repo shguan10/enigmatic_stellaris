@@ -2,7 +2,7 @@
 """Fight ship designs against each other in a fresh game, with this mod loaded, and report who won.
 
     tools/battle_lab.py <scenario.json> [--out DIR] [--keep]
-    tools/battle_lab.py <scenario.json> --record [BATTLE...] [--zoom N] [--speed S] [--no-gui]
+    tools/battle_lab.py <scenario.json> --record [BATTLE...] [--play SIDE] [--zoom N] [--speed S] [--no-gui]
 
 One game is started (tools/ingame.sh --new), every battle of the scenario is set up in a system of
 its own on day one, time passes, and the gamestate dump is read. Each battle side is a country of
@@ -208,8 +208,8 @@ country_event = {
 		%s
 	}
 }
-# For a recording: remove every other fleet but starbases, so the battle is the only combat and the
-# combat-seeking camera of the `overnight` command finds it, then log the battle every day.
+# For a recording: remove every other fleet but starbases, so the battle is the only combat, then log
+# the battle every day.
 country_event = {
 	id = battle_lab.3
 	hide_window = yes
@@ -301,16 +301,46 @@ def read_dump(path, instances):
 
 SPEED_DOWN = {'slowest': 4, 'slow': 1, 'normal': 0}   # presses of the game's "-" key from Normal
 
+# A recording looks straight down on the system (89: at 90 the view direction is the up vector),
+# enters it at the widest zoom step (the last of ZOOM_STEPS_SYSTEM_PERCENTAGES), and is meant to draw
+# ships instead of one icon per fleet at every height (SHOW_FLEETS_ZOOM is that height, 300 in
+# vanilla; unconfirmed: at the widest zoom both are a few pixels).
+RECORD_DEFINES = """NCamera = {
+	SYSTEM_MIN_PITCH = 89.0
+	SYSTEM_MAX_PITCH = 89.0
+	FOCUS_START_ZOOM_STEP = 6
+	SHOW_FLEETS_ZOOM = 100000
+}
+"""
+
+
+def country_id(dump, key):
+    """The id of the country named `key` in a gamestate dump, or None."""
+    text = open(dump, encoding='utf-8', errors='replace').read()
+    start = text.find('\ncountry=\n')
+    i = text.find('\t\t\tkey="%s"' % key, start)
+    if start < 0 or i < 0:
+        return None
+    ids = re.findall(r'\n\t(\d+)=\n\t\{', text[start:i])
+    return int(ids[-1]) if ids else None
+
 
 def record(args, scn, base, out):
     """Film one copy of each chosen battle, each in a game of its own, into <out>/<battle>.mp4.
 
-    The game runs in real time instead of fast_forward. The setup event clears every other fleet of
-    the galaxy (starbases excepted), so the battle is the only combat, and the console's `overnight`
-    turns on the camera that moves itself to a combat (CGameCamera::DbgMoveCameraToCombat: the
-    first system with a fleet in combat, kept while the combat lasts). The approach runs at normal
-    speed; when the first fleet enters combat the game is slowed and ffmpeg starts filming the
-    harness display; it stops a few days after no fleet is in combat any more.
+    The game runs in real time instead of fast_forward, as one side of the battle (--play, default
+    the first), so the other sides show as hostile. The camera looks straight down on the battle's
+    system, centred on its star, from the widest zoom (the record mod's NCamera defines: system
+    pitch 89 degrees, focusing starts at the widest step).
+    Nothing in script or the console moves the camera to a chosen system, so the script drives the
+    game's own interface: `play <country id>` in the console (the id read from a gamestate dump
+    written at setup), a right-click on that side's first fleet in the outliner (go to it), a tap of
+    a pan key (going to a fleet follows it, and a followed fleet overrides the next command), then
+    `goto 0 0`, which puts the camera on the system's origin, the star. The setup event also clears
+    every other fleet of the galaxy (starbases excepted), so nothing else fights. The approach runs
+    at normal speed; when the first fleet enters combat the game is slowed and ffmpeg starts filming
+    the harness display; it stops a few days after no fleet is in combat any more. With the interface
+    on, that side's first fleet is selected, so its window and combat figures are in the film.
     """
     gl = os.path.join(os.path.dirname(os.path.dirname(DUMP)), 'logs', 'game.log')
     chosen = [b for b in scn['battles'] if not args.record or b['name'] in args.record]
@@ -322,15 +352,21 @@ def record(args, scn, base, out):
         mod = os.path.join(out, 'record_mod')
         shutil.rmtree(mod, ignore_errors=True)
         files, (inst,) = build(one, base)
+        files['common/defines/zz_battle_lab_record.txt'] = RECORD_DEFINES
         for rel, text in files.items():
             os.makedirs(os.path.dirname(os.path.join(mod, rel)), exist_ok=True)
             open(os.path.join(mod, rel), 'w').write(text)
         video = os.path.join(out, '%s.mp4' % (re.sub(r'[^\w.-]+', '_', b['name']).strip('_') or 'battle%d' % bi))
-        cmds = ['event battle_lab.1', 'event battle_lab.3', 'overnight', 'ticks_per_turn 1']
-        if args.no_gui:
-            cmds.append('nogui')
+        names = [s['name'] for s in inst['sides']]
+        play = args.play or names[0]
+        if play not in names:
+            sys.exit('battle_lab: battle %s has no side %s (sides: %s)' % (b['name'], play, ', '.join(names)))
+        ck = inst['sides'][names.index(play)]['country']
+        cmds = ['event battle_lab.1', 'event battle_lab.3']
         env = dict(os.environ, STELLARIS_EXTRA_MODS=mod)
-        r = subprocess.run([os.path.join(HERE, 'ingame.sh'), '--new', '--keep'] + cmds,
+        if os.path.exists(DUMP):
+            os.remove(DUMP)
+        r = subprocess.run([os.path.join(HERE, 'ingame.sh'), '--new', '--keep', '--dump'] + cmds,
                            env=env, capture_output=True, text=True)
         open(os.path.join(out, 'record_harness.txt'), 'w').write(r.stdout + r.stderr)
         m = re.search(r'DISPLAY=(\S+) \(session (\d+);', r.stdout)
@@ -345,15 +381,49 @@ def record(args, scn, base, out):
             if 'BL nosystem' in r.stdout:
                 print('%s: no system matched, nothing filmed' % b['name'])
                 continue
-            # Zoom in around the middle of the screen (the zoom stays when the camera moves), then
-            # park the pointer on the empty outliner, away from the edges that scroll the map.
-            x('mousemove', 640, 400)
-            time.sleep(1)                           # wheel steps sent at once are partly lost
-            for _ in range(args.zoom):
-                x('click', 4)
-                time.sleep(0.3)
+            cid = country_id(DUMP, ck)
+            if cid is None:
+                sys.exit('battle_lab: no country %s in %s' % (ck, DUMP))
+
+            def console(*lines):
+                x('mousemove', 640, 300)
+                x('key', 'grave')
+                time.sleep(0.7)
+                for line in lines:
+                    x('type', '--delay', 30, line)
+                    x('key', 'Return')
+                    time.sleep(0.5)
+                x('key', 'grave')
+                time.sleep(0.5)
+
+            time.sleep(1)                           # input sent right after the start is partly lost
+            console('play %d' % cid)
+            # The outliner now lists this side's fleets; right-click is "go to", which enters the
+            # system at the widest zoom (FOCUS_START_ZOOM_STEP) and follows the fleet.
+            x('mousemove', 1110, 245)
+            x('click', 3)
+            time.sleep(2)
+            x('keydown', 'Up')                      # a pan ends the follow
+            time.sleep(0.3)
+            x('keyup', 'Up')
+            console('goto 0 0')
+            # Zoom in around the star, then park the pointer on the outliner, away from the edges
+            # that scroll the map.
+            x('mousemove', 640, 360)
             time.sleep(0.5)
-            x('mousemove', 1150, 280)
+            for _ in range(args.zoom):
+                x('click', 4)                       # wheel steps sent at once are partly lost
+                time.sleep(0.3)
+            if args.no_gui:
+                console('nogui')                    # after the outliner is no longer needed
+            else:
+                # Select the fleet (left-click on its outliner row), so its window, with the live
+                # combat figures, is in the film.
+                x('mousemove', 1110, 245)
+                x('click', 1)
+                time.sleep(0.5)
+            x('mousemove', 1150, 450)
+            time.sleep(0.5)
             x('key', 'space')                       # unpause, at normal speed
             started = time.time()
             ticks, combat_tick, quiet, last = {}, None, 0, 0
@@ -396,7 +466,7 @@ def record(args, scn, base, out):
                 ff.send_signal(signal.SIGINT)        # ffmpeg finishes the file on SIGINT
                 ff.wait(30)
             final = ticks.get(last, {})
-            print('%s: %s, day %s; %s' % (b['name'], end, last, ', '.join(
+            print('%s (as %s): %s, day %s; %s' % (b['name'], play, end, last, ', '.join(
                 '%s %d ships' % (s['name'], final.get(s['country'], (0, 0))[0]) for s in inst['sides'])))
             if ff:
                 print('  video: %s (%.0f s)' % (video, time.time() - filming))
@@ -421,7 +491,10 @@ def main():
                          'each, in real time, into <out>/<battle>.mp4')
     ap.add_argument('--speed', choices=sorted(SPEED_DOWN), default='slowest',
                     help='game speed while filming (default slowest, about 0.7 days a second)')
-    ap.add_argument('--zoom', type=int, default=4, help='mouse-wheel steps to zoom in (default 4: the whole battle in view; 6 is close-up)')
+    ap.add_argument('--zoom', type=int, default=0,
+                    help='mouse-wheel steps to zoom in from the whole system (default 0)')
+    ap.add_argument('--play', metavar='SIDE',
+                    help='film as this side, so the others show as hostile (default: the first side)')
     ap.add_argument('--no-gui', action='store_true', help='film without the game interface')
     ap.add_argument('--max-seconds', type=int, default=180,
                     help='longest a film runs, and longest to wait for combat (default 180)')
