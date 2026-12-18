@@ -2,7 +2,8 @@
 """Fight ship designs against each other in a fresh game, with this mod loaded, and report who won.
 
     tools/battle_lab.py <scenario.json> [--out DIR] [--keep]
-    tools/battle_lab.py <scenario.json> --record [BATTLE...] [--play SIDE] [--zoom N] [--speed S] [--no-gui]
+    tools/battle_lab.py <scenario.json> --record [BATTLE...] [--play SIDE] [--camera fixed|follow] [--fit ...]
+        [--zoom N] [--speed S] [--ship-rows N] [--no-gui]
 
 One game is started (tools/ingame.sh --new), every battle of the scenario is set up in a system of
 its own on day one, time passes, and the gamestate dump is read. Each battle side is a country of
@@ -21,8 +22,8 @@ Scenario (JSON; paths relative to the scenario file):
   "battles": [{
     "name": "t2-vs-t1",
     "repeat": 3,               # this many copies, each in its own system and with its own countries
-    "system": {                # all optional; with none, any empty system
-      "star_class": ["sc_pulsar"],   # one of these classes
+    "system": {                # all optional; with none, any empty system with a yellow star
+      "star_class": ["sc_pulsar"],   # one of these classes (default sc_g, else any if none is free)
       "nebula": true,                # inside a nebula (false: outside)
       "min_planets": 4,
       "trigger": "..."               # raw trigger, system scope
@@ -82,6 +83,13 @@ COUNTRY_TYPE = '''{name} = {{
 '''
 
 
+# The star of a battle whose scenario names no star class. A star class can carry a combat modifier
+# (on 4.0.23 pulsars remove shields, neutron stars halve speed, black holes change disengagement),
+# so an unnamed one would be a confound; a yellow star has none, and it films well (dim red stars
+# and black holes leave the fight hard to see).
+DEFAULT_STAR = ['sc_g']
+
+
 def ident(s):
     return re.sub(r'\W', '_', s)
 
@@ -124,11 +132,17 @@ def build(scn, base):
             inst = {'battle': b['name'], 'copy': rep + 1, 'key': 'bl%d' % k, 'sides': []}
             instances.append(inst)
             sysk = 'bl%d_star' % k
-            setup.append(
-                'random_system = { limit = { %s } set_star_flag = battle_lab_used set_star_flag = %s_sys '
-                'log = "BL sys %s [This.GetName]" random_system_planet = { limit = { is_star = yes } '
-                'save_global_event_target_as = %s } }'
-                % (system_limit(b.get('system', {})), inst['key'], inst['key'], sysk))
+            spec = b.get('system', {})
+            pick = ('random_system = { limit = { %%s } set_star_flag = battle_lab_used set_star_flag = %s_sys '
+                    'log = "BL sys %s [This.GetName]" random_system_planet = { limit = { is_star = yes } '
+                    'save_global_event_target_as = %s } }' % (inst['key'], inst['key'], sysk))
+            if spec.get('star_class'):
+                setup.append(pick % system_limit(spec))
+            else:
+                # No star class asked for: a plain yellow star if there is one free (see DEFAULT_STAR).
+                setup.append(pick % system_limit(dict(spec, star_class=DEFAULT_STAR)))
+                setup.append('if = { limit = { NOT = { exists = event_target:%s } } %s }'
+                             % (sysk, pick % system_limit(spec)))
             setup.append('if = { limit = { NOT = { exists = event_target:%s } } log = "BL nosystem %s" }'
                          % (sysk, inst['key']))
             for si, s in enumerate(sides):
@@ -342,6 +356,49 @@ def record_defines():
            last, last, tenth, last, fmt(planet_scale(v) for v in ZOOM_LADDER)))
 
 
+GAME = os.environ.get('STELLARIS_GAME') or os.path.expanduser('~/.local/share/Steam/steamapps/common/Stellaris')
+# Rows of the Fleet Combat window's two lists: a fleet's entry, then its ships' rows.
+# Vanilla's lists are 377 px tall: the entry (138 px, mostly the admiral portrait and the Retreat
+# button) and about four ships. A film keeps the entry's name line and a couple of ships; the window
+# is anchored at its bottom, so the screen it frees is above it, where the fight can be seen.
+COMBAT_LIST_H = 377
+COMBAT_ENTRY_H = 36            # the entry's name line (it clips the rest)
+COMBAT_SHIP_PITCH = 51         # a ship row and the gap after it (measured on screen)
+
+
+def combat_view_gui(ships):
+    """The game's interface/combat_view.gui with each list cut to a fleet's name line and `ships`
+    ship rows. Returns (text, pixels cut from the window's height at gui scale 1)."""
+    text = open(os.path.join(GAME, 'interface', 'combat_view.gui'), encoding='utf-8-sig').read()
+    cut = COMBAT_LIST_H - (COMBAT_ENTRY_H + ships * COMBAT_SHIP_PITCH)
+
+    def sub(pat, new, count=1):
+        nonlocal text
+        text, n = re.subn(pat, new, text)
+        if n != count:
+            sys.exit('battle_lab: %r matched %d times in the game\'s combat_view.gui, not %d' % (pat, n, count))
+
+    sub(r'@frame_list_h = (\d+)', lambda m: '@frame_list_h = %d' % (int(m.group(1)) - cut))
+    sub(r'@list_h = (\d+)', lambda m: '@list_h = %d' % (int(m.group(1)) - cut))
+    sub(r'(name = "combat_view"\s*size = \{ width = \d+ height = )(\d+)',
+        lambda m: m.group(1) + str(int(m.group(2)) - cut))
+    # A fleet's ships are rows of the entry's own `ships_list` (at y 140, below the portrait), and
+    # the game sizes the entry to hold them. So that list moves up under the name line, and the
+    # portrait, orders, Retreat button and their background move far outside the entry, which clips.
+    for entry in ('combat_view_fleet_entry', 'combat_view_fleet_entry_expanded'):
+        start = text.index('name = "%s"' % entry)
+        end = text.index('\n\tcontainerWindowType', start)
+        block = text[start:end]
+        for name in ('bg', 'portrait_container', 'emergency_ftl', 'orders_hero_ship', 'ships_list'):
+            y = COMBAT_ENTRY_H if name == 'ships_list' else -2000
+            block, n = re.subn(r'(name = "%s"(?:(?!name =).)*?position = \{ x = -?\d+ y = )-?\d+' % name,
+                               lambda m: m.group(1) + str(y), block, count=1, flags=re.S)
+            if not n:
+                sys.exit('battle_lab: no %s position in %s of the game\'s combat_view.gui' % (name, entry))
+        text = text[:start] + block + text[end:]
+    return text, cut
+
+
 # The visible half-height, in system units, is VIEW_K * step fraction * the system's outer radius
 # (measured on 4.0.23 at 1280x720: orbit rings against the dump's orbit radii; it is the camera
 # height times tan of half the 35 degree field of view). System x grows to the screen's left and y
@@ -350,10 +407,29 @@ def record_defines():
 VIEW_K = 0.3226
 FIT_MARGIN = 1.1       # the frame is this much bigger than the fight
 FIT_TRIM = 0.01        # the share of ships left out on each side, so a few stragglers do not count
+FOLLOW_HIDDEN = 0.02   # following a fleet: the share of ships that may be off screen or under the interface
 # The part of the screen the fight goes in (x0, y0, x1, y1): with the interface, right of the Fleet
 # Combat window (which ends at x 535) and between the top bar and the bottom-right buttons.
 CLEAR_GUI = (545, 45, 1270, 620)
 CLEAR_NOGUI = (20, 20, 1260, 700)
+# With the interface, what covers the map (x0, y0, x1, y1 at 1280x720, gui scale 0.9): the side
+# bar, the situation buttons, the outliner, the system's name, the bottom-right buttons. The Fleet
+# Combat window is added by gui_cover(); its top depends on how many ship rows it shows.
+GUI_COVER = [(0, 0, 1280, 38), (0, 0, 32, 720), (285, 38, 535, 160), (1045, 135, 1280, 335),
+             (440, 665, 865, 720), (1080, 620, 1280, 720)]
+GUI_SCALE = 0.9
+
+
+def gui_cover(cut):
+    """GUI_COVER and the Fleet Combat window, `cut` px shorter than vanilla's 568 (at gui scale 1);
+    it is anchored 42 px above the screen's bottom-left."""
+    bottom = 720 - 42 * GUI_SCALE
+    return GUI_COVER + [(0, bottom - (568 - cut) * GUI_SCALE - 4, 540, 720)]
+
+
+def ppu_at(step, radius):
+    """Screen pixels per system unit at a zoom ladder step (720 px tall screen)."""
+    return 360.0 / (VIEW_K * ZOOM_LADDER[step] * radius)
 
 
 def battle_system(text, key):
@@ -369,29 +445,40 @@ def battle_system(text, key):
     return head.group(1), float(r[-1]) if r else None
 
 
-def ship_box(text, system):
-    """(x0, x1, y0, y1, ships): where the ships in `system` are, in system space (the star at 0,0),
-    leaving out FIT_TRIM of them on each side; None without ships."""
-    i = text.index('\nships=\n{')
-    pts = [(float(c.group(1)), float(c.group(2))) for c in re.finditer(
-        r'\n\t\tcoordinate=\n\t\t\{\n\t\t\tx=([-\d.]+)\n\t\t\ty=([-\d.]+)\n\t\t\torigin=(\d+)',
-        text[i:text.index('\n}\n', i)]) if c.group(3) == system]
-    if not pts:
-        return None
+def ships_in(text, system):
+    """{fleet name: [(x, y), ...]} for the ships in `system` (system space, the star at 0,0) of every
+    battle fleet (named bl<k>_<side>_f<n>)."""
+    names = {}
+    for fid, body in blocks(text, 'fleet').items():
+        m = re.search(r'\n\t\tname=\n\t\t\{\n\t\t\tkey="(bl\d+_\w+_f\d+)"', body)
+        if m:
+            names[fid] = m.group(1)
+    out = {}
+    for body in blocks(text, 'ships').values():
+        c = re.search(r'\n\t\tcoordinate=\n\t\t\{\n\t\t\tx=([-\d.]+)\n\t\t\ty=([-\d.]+)\n\t\t\torigin=(\d+)', body)
+        f = re.search(r'\n\t\tfleet=(\d+)', body)
+        if c and f and c.group(3) == system and f.group(1) in names:
+            out.setdefault(names[f.group(1)], []).append((float(c.group(1)), float(c.group(2))))
+    return out
+
+
+def trimmed_box(pts):
+    """(x0, x1, y0, y1) of `pts`, leaving out FIT_TRIM of them on each side."""
     k = int(len(pts) * FIT_TRIM)
     xs, ys = sorted(p[0] for p in pts), sorted(p[1] for p in pts)
-    return xs[k], xs[-1 - k], ys[k], ys[-1 - k], len(pts)
+    return xs[k], xs[-1 - k], ys[k], ys[-1 - k]
 
 
 def measure_fit(mod, inst, days, out):
-    """Where the battle happens: the union over sample days of the box its ships are in.
+    """Where the battle happens: one sample per day in `days`, each {fleet name: [(x, y), ...]} of
+    the ships in the battle's system.
 
     One headless game per sample day (of several dumps in one command sequence only the last is
     written), each a new galaxy, so the days are separate samples of the same battle. Positions are
     comparable between games because each side spawns at the same distance and angle from the star.
     """
     dumpdir = os.path.dirname(DUMP)
-    box = None
+    samples = []
     for day in days:
         f = os.path.join(dumpdir, 'dump_fit.sav.txt')
         if os.path.exists(f):
@@ -406,15 +493,62 @@ def measure_fit(mod, inst, days, out):
             sys.exit('battle_lab: the fit run for day %d wrote no dump (log in %s)' % (day, out))
         text = open(f, encoding='utf-8', errors='replace').read()
         sysinfo = battle_system(text, inst['key'])
-        b = ship_box(text, sysinfo[0]) if sysinfo else None
-        if not b:
+        ships = ships_in(text, sysinfo[0]) if sysinfo else {}
+        pts = [p for v in ships.values() for p in v]
+        if not pts:
             print('  fit: day %d, no ships in the battle system' % day, flush=True)
             continue
+        b = trimmed_box(pts)
         print('  fit: day %d, %d ships in x %.0f..%.0f, y %.0f..%.0f (system radius %s)'
-              % (day, b[4], b[0], b[1], b[2], b[3], sysinfo[1]), flush=True)
-        box = b[:4] if box is None else (min(box[0], b[0]), max(box[1], b[1]),
-                                         min(box[2], b[2]), max(box[3], b[3]))
+              % ((day, len(pts)) + b + (sysinfo[1],)), flush=True)
+        samples.append(ships)
+    return samples
+
+
+def fixed_box(samples):
+    """The union over samples of the box the ships are in, or None."""
+    box = None
+    for ships in samples:
+        b = trimmed_box([p for v in ships.values() for p in v])
+        box = b if box is None else (min(box[0], b[0]), max(box[1], b[1]), min(box[2], b[2]), max(box[3], b[3]))
     return box
+
+
+def follow_offsets(samples, fleet):
+    """Per sample, every ship's position relative to the mean of `fleet`'s ships, which is the
+    point a followed fleet's camera looks at (measured on 4.0.23 against a planet on screen)."""
+    out = []
+    for ships in samples:
+        own = ships.get(fleet)
+        if not own:
+            continue
+        mx, my = sum(p[0] for p in own) / len(own), sum(p[1] for p in own) / len(own)
+        out.append([(x - mx, y - my) for v in ships.values() for x, y in v])
+    return out
+
+
+def follow_frame(offsets, radius, cover, clear=(0, 0, 1280, 720)):
+    """(wheel steps in from the widest, step fraction, pixels per unit) for following a fleet: the
+    closest step at which, in every sample, at most FOLLOW_HIDDEN of the ships (FIT_MARGIN further
+    from the fleet than they were) are off the screen area `clear` or under a `cover` rectangle. The
+    followed fleet is at the screen's middle."""
+    last = len(ZOOM_LADDER) - 1
+    for i in range(len(ZOOM_LADDER)):
+        ppu = ppu_at(i, radius) / FIT_MARGIN
+        ok = True
+        for pts in offsets:
+            hidden = 0
+            for dx, dy in pts:
+                sx, sy = 640 - dx * ppu, 360 + dy * ppu
+                if not (clear[0] <= sx <= clear[2] and clear[1] <= sy <= clear[3]) or any(
+                        x0 <= sx <= x1 and y0 <= sy <= y1 for x0, y0, x1, y1 in cover):
+                    hidden += 1
+            if hidden > FOLLOW_HIDDEN * len(pts):
+                ok = False
+                break
+        if ok:
+            return last - i, ZOOM_LADDER[i], ppu_at(i, radius)
+    return 0, ZOOM_LADDER[last], ppu_at(last, radius)
 
 
 def frame(box, radius, clear):
@@ -426,7 +560,7 @@ def frame(box, radius, clear):
     ppu = min((cx1 - cx0) / w, (cy1 - cy0) / h)              # the most pixels per unit that fit
     need = 360.0 / (VIEW_K * radius * ppu)
     i = next((i for i, v in enumerate(ZOOM_LADDER) if v >= need), last)
-    ppu = 360.0 / (VIEW_K * ZOOM_LADDER[i] * radius)
+    ppu = ppu_at(i, radius)
     # The box's middle goes to the clear area's middle; the camera looks at the screen's middle.
     mx, my = (box[0] + box[1]) / 2, (box[2] + box[3]) / 2
     sx, sy = (cx0 + cx1) / 2, (cy0 + cy1) / 2
@@ -456,12 +590,13 @@ def record(args, scn, base, out):
     game's own interface: `play <country id>` in the console (the id read from a gamestate dump
     written at setup), a right-click on that side's first fleet in the outliner (go to it), a tap of
     a pan key (going to a fleet follows it, and a followed fleet overrides the next command), wheel
-    steps in, then `goto`, which puts the camera on a point of the system. The setup event also clears
+    steps in, then `goto`, which puts the camera on a point of the system. With --camera follow the
+    tap and `goto` are left out, so the camera keeps following the fleet. The setup event also clears
     every other fleet of the galaxy (starbases excepted), so nothing else fights. The approach runs
     at the speed the game unpauses at; when the first fleet enters combat the game is set to --speed
     and ffmpeg starts filming the harness display; it stops a few days after no fleet is in combat
-    any more. With the interface
-    on, that side's first fleet is selected, so its window and combat figures are in the film.
+    any more. With the interface on, that side's first fleet is selected, so its window and combat
+    figures are in the film, the window cut to --ship-rows ships (combat_view_gui()).
     """
     gl = os.path.join(os.path.dirname(os.path.dirname(DUMP)), 'logs', 'game.log')
     chosen = [b for b in scn['battles'] if not args.record or b['name'] in args.record]
@@ -474,6 +609,10 @@ def record(args, scn, base, out):
         shutil.rmtree(mod, ignore_errors=True)
         files, (inst,) = build(one, base)
         files['common/defines/zz_battle_lab_record.txt'] = record_defines()
+        cover = []
+        if not args.no_gui:
+            files['interface/combat_view.gui'], cut = combat_view_gui(args.ship_rows)
+            cover = gui_cover(cut)
         for rel, text in files.items():
             os.makedirs(os.path.dirname(os.path.join(mod, rel)), exist_ok=True)
             open(os.path.join(mod, rel), 'w').write(text)
@@ -483,17 +622,32 @@ def record(args, scn, base, out):
         if play not in names:
             sys.exit('battle_lab: battle %s has no side %s (sides: %s)' % (b['name'], play, ', '.join(names)))
         ck = inst['sides'][names.index(play)]['country']
+        followed = inst['sides'][names.index(play)]['fleets'][0]
+        follow = args.camera == 'follow'
+        box = offsets = None
         if args.fit == 'auto':
             days = args.fit_days or [max(1, round(scn.get('days', 120) * f)) for f in (0.25, 0.5, 0.9)]
-            box = measure_fit(mod, inst, days, out)
+            samples = measure_fit(mod, inst, days, out)
+            box = fixed_box(samples)
             if box:
-                print('%s: the fight is in --fit %.0f,%.0f,%.0f,%.0f' % ((b['name'],) + box), flush=True)
-        elif args.fit == 'whole':
-            box = None
-        else:
+                print('%s: the fight is in --camera fixed --fit %.0f,%.0f,%.0f,%.0f'
+                      % ((b['name'],) + box), flush=True)
+            for s in inst['sides']:
+                offs = follow_offsets(samples, s['fleets'][0])
+                if offs:
+                    rel = fixed_box([{'': o} for o in offs])
+                    print('%s: following %s, the fight is in --camera follow --fit %.0f,%.0f,%.0f,%.0f'
+                          % ((b['name'], s['name']) + rel), flush=True)
+                if s['fleets'][0] == followed:
+                    offsets = offs or None
+        elif args.fit != 'whole':
             box = tuple(float(v) for v in args.fit.split(','))
             if len(box) != 4:
                 sys.exit('battle_lab: --fit takes auto, whole or X0,X1,Y0,Y1')
+            # With --camera follow the box is relative to the followed fleet: its edges must show.
+            offsets = [[(box[i], box[j]) for i in (0, 1) for j in (2, 3)]
+                       + [((box[0] + box[1]) / 2, box[j]) for j in (2, 3)]
+                       + [(box[i], (box[2] + box[3]) / 2) for i in (0, 1)]]
         if args.fit_only:
             continue
         cmds = ['event battle_lab.1', 'event battle_lab.3']
@@ -521,15 +675,17 @@ def record(args, scn, base, out):
             setup = open(DUMP, encoding='utf-8', errors='replace').read()
             radius = (battle_system(setup, inst['key']) or (None, None))[1]
             last = len(ZOOM_LADDER) - 1
-            if box and radius:
+            clicks, frac, gx, gy = 0, ZOOM_LADDER[-1], 0, 0
+            if follow and offsets and radius:
+                clicks, frac, _ = follow_frame(offsets, radius, cover)
+            elif not follow and box and radius:
                 clicks, frac, gx, gy = frame(box, radius, CLEAR_NOGUI if args.no_gui else CLEAR_GUI)
-            else:
-                clicks, frac, gx, gy = 0, ZOOM_LADDER[-1], 0, 0
             if args.zoom:
                 clicks = max(0, min(last, clicks + args.zoom))
                 frac = ZOOM_LADDER[last - clicks]
-            print('%s: system radius %s, %d zoom steps in (fraction %.3f), camera at goto %d %d' % (
-                b['name'], radius, clicks, frac, gx, gy), flush=True)
+            print('%s: system radius %s, %d zoom steps in (fraction %.3f, %.2f px a unit), %s' % (
+                b['name'], radius, clicks, frac, ppu_at(last - clicks, radius) if radius else 0,
+                'following %s' % followed if follow else 'camera at goto %d %d' % (gx, gy)), flush=True)
 
             def console(*lines):
                 x('mousemove', 640, 300)
@@ -545,23 +701,26 @@ def record(args, scn, base, out):
             time.sleep(1)                           # input sent right after the start is partly lost
             console('play %d' % cid)
             # The outliner now lists this side's fleets; right-click is "go to", which enters the
-            # system at the widest zoom (FOCUS_START_ZOOM_STEP) and follows the fleet.
+            # system at the widest zoom (FOCUS_START_ZOOM_STEP) and follows the fleet: the camera
+            # keeps the mean of its ships in the screen's middle, through zooming and combat.
             x('mousemove', 1110, 245)
             x('click', 3)
             time.sleep(2)
-            x('keydown', 'Up')                      # a pan ends the follow
-            time.sleep(0.3)
-            x('keyup', 'Up')
-            console('goto 0 0')
-            # Zoom in around the star (the camera eases to each step, so wait before going on),
-            # then put the star where the view is clear.
+            if not follow:
+                x('keydown', 'Up')                  # a pan ends the follow
+                time.sleep(0.3)
+                x('keyup', 'Up')
+                console('goto 0 0')
+            # Zoom in (the camera eases to each step, so wait before going on), then, for a fixed
+            # camera, put the fight where the view is clear.
             x('mousemove', 640, 360)
             time.sleep(0.5)
             for _ in range(clicks):
                 x('click', 4)                       # wheel steps sent at once are partly lost
                 time.sleep(0.3)
             time.sleep(3)
-            console('goto %d %d' % (gx, gy))
+            if not follow:
+                console('goto %d %d' % (gx, gy))
             if args.no_gui:
                 console('nogui')                    # after the outliner is no longer needed
             else:
@@ -641,10 +800,15 @@ def main():
                          'each, in real time, into <out>/<battle>.mp4')
     ap.add_argument('--speed', choices=list(SPEED_UP), default='slowest',
                     help='game speed while filming (default slowest, about 0.7 days a second)')
+    ap.add_argument('--camera', choices=['fixed', 'follow'], default='fixed',
+                    help='hold the camera on the fight\'s box (default), or follow the played side\'s '
+                         'first fleet')
     ap.add_argument('--fit', default='auto', metavar='auto|whole|X0,X1,Y0,Y1',
-                    help='frame the film on this box of system space (the star at 0,0); auto '
-                         '(default) measures it first from headless runs of the battle; whole shows '
-                         'the whole system')
+                    help='zoom so this box of system space shows: relative to the followed fleet\'s '
+                         'ships\' mean with --camera follow, else with the star at 0,0; auto (default) '
+                         'measures it first from headless runs of the battle; whole shows the whole system')
+    ap.add_argument('--ship-rows', type=int, default=2,
+                    help='ships the Fleet Combat window lists per side (default 2; vanilla shows about 4)')
     ap.add_argument('--fit-days', type=lambda v: [int(d) for d in v.split(',')], metavar='D,D,...',
                     help='sample days for --fit auto (default 25%%, 50%% and 90%% of the scenario days)')
     ap.add_argument('--fit-only', action='store_true',

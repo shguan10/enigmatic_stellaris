@@ -226,9 +226,16 @@ tools/battle_lab.py tools/battle_lab/example.json --record "T2 vs T1 autocannon 
 The game is played as one side of the battle (`--play SIDE`, default the first), so the other
 sides show as hostile, and the camera looks straight down on the battle's system. With the
 interface on, that side's first fleet is selected, so its Fleet Combat window (both sides' ships,
-damage output) is in the film; it covers the left 535 pixels.
+damage output) is in the film. The film's own interface mod shortens that window to each fleet's
+name and `--ship-rows N` ships (default 2; vanilla shows about four under an empty admiral
+portrait), so it covers the bottom-left 540 by 300 pixels instead of 540 by 510.
 
-The film is framed on the fight, not the star: the box of system space the ships are in goes in
+A battle whose scenario names no `star_class` is fought at a yellow star (`sc_g`), or at any free
+star if no yellow one is free; this holds for measuring too. A star class can carry a combat
+modifier on 4.0.23 (pulsars `ship_shield_reduction = 1`, neutron stars halve speed, black holes
+change disengagement), and dim red stars and black holes film badly.
+
+The film is framed on the fight, not the star. With `--camera fixed` (default) the box of system space the ships are in goes in
 the middle of the clear part of the screen (right of the Fleet Combat window, or the whole screen
 without the interface), zoomed in as far as it fits with 10% to spare. `--fit auto` (default)
 measures the box first: it runs the battle headless, one game per sample day (`--fit-days
@@ -241,6 +248,15 @@ both with the union. Positions compare between games because each side spawns at
 distance and angle from the star; each sample day is a new game, so a film's battle can still
 spread further than the samples did. `--zoom N` is N steps further in (negative: out) than the
 fit chose; a step is 8%.
+
+`--camera follow` follows the played side's first fleet instead: the camera keeps the mean of
+its ships in the screen's middle, through zooming and combat, still looking straight down. The
+fit then measures every ship's offset from that mean and zooms in as far as leaves at most 2% of
+them off screen or under the interface in every sample (also printed per side, as a `--fit`
+relative to the fleet). It suits a fight that travels; a fight that stays put frames tighter
+fixed, because the fleet's mean sits in the middle of it and the Fleet Combat window covers the
+bottom-left quarter around it. In the 400-a-side kite battle (`kite/close400.json`), following
+either fleet gave 1.4–2.1 px a system unit and the fixed frame 2.8.
 `--speed slowest|slow|normal|fast|fastest` the game speed while filming (default slowest, about
 0.7 days a second against 2.3 at normal), `--no-gui` hides the
 interface (the console's `nogui`, and then no fleet window), `--max-seconds` caps a film and the
@@ -275,7 +291,15 @@ How it works, all tried on 4.0.23:
   `goto`. `goto x y` is `CGameCamera::ResetPosition(x, 0, y)` in the current view, in render
   units (ten to a system unit; +x is the screen's left, +y its bottom), so in a system `goto 0 0`
   puts the camera on the star, but only once the tap has ended the follow that going to a fleet
-  starts; while followed, the fleet wins.
+  starts; while followed, the fleet wins. A followed fleet's camera point is the mean of its
+  ships (checked against a planet on screen); the fleet's own `coordinate` in a dump is no use,
+  as in combat it stays where it was (both fleets of a battle showed the same one).
+- **The Fleet Combat window is `interface/combat_view.gui`**, copied from the game and edited by
+  `combat_view_gui()`. A fleet's ships are rows of the fleet entry's own `ships_list` (51 px
+  apart), and the game sizes the entry to hold them, so shortening the entry does nothing; the
+  list moves up under the name line instead, and the portrait, orders and Retreat button move out
+  of the entry, which clips them. The window is anchored at its bottom, so shortening the lists
+  and the window by the same amount frees the screen above it.
 - **`overnight` is not used.** Its combat-seeking camera (`g_bCameraSearchForCombat`, the
   `Camera.SearchForCombat` tweakable, which is not a console command) focuses on the fighting
   fleet's own coordinate every frame, which pulls the view off the star. It has no off switch.
