@@ -48,6 +48,12 @@ restores the original binary on every game update or file verification, so rerun
 whose bytes it does not recognise. The patch applies to AI empires too, and in multiplayer every
 player needs the same binary.
 
+`tools/patch_tech_card_refresh.py` (same flags, same caveats) makes the technology screen show
+the level actually being researched. The screen rebuilds a card's name and level only when the
+area's tech changes, so a repeatable auto-research picks again keeps the previous numeral until
+the save is reloaded; the patch rebuilds the card on every update. Display only: AI empires and
+multiplayer games are unaffected.
+
 `common/technology/00_fallen_empire_tech.txt` is a hand-edited copy of the 2025 vanilla file
 and has no script, so it is out of date with vanilla. For example, current vanilla
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
@@ -115,6 +121,14 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ```
 
 ## Changelog
+
+### 2026-12-18
+
+- **The technology screen shows the right level of a repeatable picked again** (binary patch,
+  `tools/patch_tech_card_refresh.py`; see "Binary patch"). When auto-research picked the same
+  repeatable after finishing a level, its card kept the old numeral (Interstellar Assembly V
+  while VI was being researched), although the progress, cost and research itself were right.
+  A Stellaris display cache, made common by sticky repeatables.
 
 ### 2026-12-17
 
