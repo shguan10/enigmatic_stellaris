@@ -68,6 +68,17 @@ unpatched, and no frigate was lost by day 20 against 3–4 unpatched. A frigate'
 the nearest corvette or one within 7% of its distance (the engine's ×1.1 bonus for keeping a
 target).
 
+`tools/patch_release_at_war.py` (same flags, same caveats) lets a human player release vassals
+while at war. "Must be at peace to release vassals." is an engine check in
+`CCountry::CanCreateVassal`, which the Release Vassal button and the release command both go
+through; the game rule `can_release_vassal` has no war test to edit. The patch skips that one
+check for a human-controlled country and leaves every other release rule alone. **Human only:**
+AI empires still need peace. In multiplayer every player needs the same binary. Tested under gdb
+on a 2259 save at war (calling the check for every sector of a country at war): unpatched, all
+four of the player's non-core sectors were refused; patched, all four were allowed, the core
+still refused, and the 14 AI sectors' verdicts were unchanged. One was then released mid-war; the
+game ran on, and the new vassal was not drawn into the war.
+
 `common/technology/00_fallen_empire_tech.txt` is a hand-edited copy of the 2025 vanilla file
 and has no script, so it is out of date with vanilla. For example, current vanilla
 `tech_fe_assembly_1` has a robomodding prerequisite that this copy lacks.
@@ -326,6 +337,11 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ```
 
 ## Changelog
+
+### 2026-12-19
+
+- **Release vassals while at war** (binary patch, `tools/patch_release_at_war.py`; see
+  "Binary patch"; human only). The Release Vassal button no longer requires peace for the player.
 
 ### 2026-12-18
 
