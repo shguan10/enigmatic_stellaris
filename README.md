@@ -12,6 +12,7 @@ script after a game update, or the copy keeps the old vanilla text:
 |---|---|
 | `tools/make_player_empire_modifier.py` | `common/static_modifiers/00_static_modifiers.txt` |
 | `tools/make_subjugation_cb.py` | `common/casus_belli/00_casus_belli.txt` |
+| `tools/make_emperor_conquest.py` | `common/war_goals/00_war_goals.txt` |
 | `tools/make_horror_stabilized.py` | `events/situation_events.txt` |
 | `tools/make_divination_fixes.py` | `events/overlord_enclaves_events.txt` |
 | `tools/make_commander_traits.py` | `common/traits/00_generic_leader_traits.txt`, `common/traits/00_admiral_traits.txt` |
@@ -337,6 +338,13 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 ```
 
 ## Changelog
+
+### 2026-12-20
+
+- **A Galactic Emperor may declare a Claims war on a member of the Imperium** (human only).
+  Vanilla hides the Conquest war goal whenever the Emperor targets a member, so once the Emperor
+  also claims every inhabited system of that member (which rules out Subjugation and Tribute),
+  Declare War has no war goal left and stays greyed out. Pax Galactica still forbids the war.
 
 ### 2026-12-19
 
