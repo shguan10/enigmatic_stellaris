@@ -311,3 +311,95 @@ country_event = {
 
 	immediate = { enigmatic_sticky_repeatable_update = yes }
 }
+
+# Pops stuck in a category they can never leave are released into the category vanilla resets
+# such pops to (neural_chip_unprocessing's targets). Two categories are locked
+# (can_change_category = no) and have no job to leave by: Xeno-Wards ("Primitives", from a
+# xenophile Fallen Empire's preserve) and assimilation. A job promotion obeys the lock (only a
+# demotion ignores it), so once a Xeno-Ward's owner is no longer a xenophile with a Xeno
+# Preserve, or an assimilation pop's species no longer has Assimilation rights (its
+# assimilation finished, or the planet changed hands), no job takes it: it sits unemployed,
+# paying upkeep, forever. All empires, AI too.
+# This = country
+country_event = {
+	id = enigmatic.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_owned_planet = {
+			limit = { NOT = { is_planet_class = pc_cosmogenesis_world } }
+			every_owned_pop_group = {
+				limit = {
+					is_sapient = yes
+					is_being_purged = no
+					OR = {
+						AND = {
+							is_pop_category = assimilation
+							NOT = { has_citizenship_type = { type = citizenship_assimilation country = owner } }
+						}
+						AND = {
+							is_pop_category = xeno_ward
+							NAND = {
+								owner = { is_xenophile = yes }
+								planet = { has_building = building_fe_xeno_zoo }
+							}
+						}
+					}
+				}
+				pop_group_event = { id = enigmatic.17 }
+			}
+		}
+	}
+}
+
+# This = pop group (pop_percentage_change_category reads the pop group from root).
+# Targets as vanilla's neural_chip_unprocessing: a regular empire's civilian (from which
+# vanilla's jobs move slaves on to slave work), a Rogue Servitor's bio-trophy, a wilderness
+# empire's heart strata. A gestalt's maintenance drone only where the pop could be a drone (vanilla
+# makes anyone one): a machine empire's machines (and a Driven Assimilator's cyborgs, which its
+# full citizenship accepts), a hive's Hive Mind species (what its full citizenship requires).
+# Any other pop is left as it is: vanilla purges it.
+pop_group_event = {
+	id = enigmatic.17
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { owner = { is_gestalt = no } }
+			pop_percentage_change_category = { CATEGORY = civilian PERCENTAGE = 1 }
+		}
+		else_if = {
+			limit = {
+				owner = { has_valid_civic = civic_machine_servitor }
+				is_robotic_species = no
+			}
+			pop_percentage_change_category = { CATEGORY = bio_trophy PERCENTAGE = 1 }
+		}
+		else_if = {
+			limit = { owner = { is_wilderness_empire = yes } }
+			pop_percentage_change_category = { CATEGORY = wilderness_heart_strata PERCENTAGE = 1 }
+		}
+		else_if = {
+			limit = {
+				owner = { is_machine_empire = yes }
+				OR = {
+					is_robotic_species = yes
+					AND = {
+						owner = { has_valid_civic = civic_machine_assimilator }
+						has_trait = trait_cybernetic
+					}
+				}
+			}
+			pop_percentage_change_category = { CATEGORY = maintenance_drone PERCENTAGE = 1 }
+		}
+		else_if = {
+			limit = {
+				owner = { is_hive_empire = yes }
+				has_trait = trait_hive_mind
+			}
+			pop_percentage_change_category = { CATEGORY = maintenance_drone PERCENTAGE = 1 }
+		}
+	}
+}

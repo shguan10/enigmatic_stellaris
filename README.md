@@ -339,6 +339,22 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ## Changelog
 
+### 2026-12-21
+
+- **Pops stuck as Primitives or in assimilation rejoin the ordinary strata** (all empires, AI
+  too; `enigmatic.16` on the monthly country pulse, `enigmatic.17` per pop group). Both categories
+  are locked (`can_change_category = no`), and a job can only move a pop out of a locked category
+  by demoting it, which no vanilla job does for these two. So Xeno-Wards ("Primitives" from a
+  xenophile Fallen Empire's preserve) whose owner is no longer a xenophile with a Xeno Preserve,
+  and assimilation pops whose species no longer has Assimilation rights (assimilation finished,
+  or the planet changed hands), sat unemployed forever, paying upkeep. Each month they move to the
+  category vanilla's neural-chip release uses: civilian in a regular empire (from there slaves
+  go on to slave work), bio-trophy under a Rogue Servitor (they fill Organic Sanctuary jobs),
+  wilderness heart strata in a wilderness empire. Another gestalt makes a pop a maintenance drone
+  only if it could be a drone: a machine empire's machines (and a Driven Assimilator's cyborgs),
+  a hive's Hive Mind species. Any other pop in a gestalt is left alone, as vanilla removes it.
+  A Fallen Empire's own preserve keeps its Xeno-Wards.
+
 ### 2026-12-20
 
 - **A Galactic Emperor may declare a Claims war on a member of the Imperium** (human only).
