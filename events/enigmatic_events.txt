@@ -358,7 +358,8 @@ country_event = {
 # vanilla's jobs move slaves on to slave work), a Rogue Servitor's bio-trophy, a wilderness
 # empire's heart strata. A gestalt's maintenance drone only where the pop could be a drone (vanilla
 # makes anyone one): a machine empire's machines (and a Driven Assimilator's cyborgs, which its
-# full citizenship accepts), a hive's own species. Any other pop is left as it is.
+# full citizenship accepts), a hive's Hive Mind species (what its full citizenship requires).
+# Any other pop is left as it is: vanilla purges it.
 pop_group_event = {
 	id = enigmatic.17
 	hide_window = yes
@@ -396,7 +397,7 @@ pop_group_event = {
 		else_if = {
 			limit = {
 				owner = { is_hive_empire = yes }
-				is_same_species = owner
+				has_trait = trait_hive_mind
 			}
 			pop_percentage_change_category = { CATEGORY = maintenance_drone PERCENTAGE = 1 }
 		}
