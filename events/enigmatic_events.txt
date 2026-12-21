@@ -354,9 +354,11 @@ country_event = {
 }
 
 # This = pop group (pop_percentage_change_category reads the pop group from root).
-# Same targets as vanilla's neural_chip_unprocessing: a regular empire's civilian (from which
-# vanilla's jobs move slaves on to slave work), a Rogue Servitor's bio-trophy, another
-# gestalt's maintenance drone.
+# Targets as vanilla's neural_chip_unprocessing: a regular empire's civilian (from which
+# vanilla's jobs move slaves on to slave work), a Rogue Servitor's bio-trophy, a wilderness
+# empire's heart strata. A gestalt's maintenance drone only where the pop could be a drone (vanilla
+# makes anyone one): a machine empire's machines (and a Driven Assimilator's cyborgs, which its
+# full citizenship accepts), a hive's own species. Any other pop is left as it is.
 pop_group_event = {
 	id = enigmatic.17
 	hide_window = yes
@@ -375,11 +377,28 @@ pop_group_event = {
 			pop_percentage_change_category = { CATEGORY = bio_trophy PERCENTAGE = 1 }
 		}
 		else_if = {
-			limit = { owner = { is_wilderness_empire = no } }
+			limit = { owner = { is_wilderness_empire = yes } }
+			pop_percentage_change_category = { CATEGORY = wilderness_heart_strata PERCENTAGE = 1 }
+		}
+		else_if = {
+			limit = {
+				owner = { is_machine_empire = yes }
+				OR = {
+					is_robotic_species = yes
+					AND = {
+						owner = { has_valid_civic = civic_machine_assimilator }
+						has_trait = trait_cybernetic
+					}
+				}
+			}
 			pop_percentage_change_category = { CATEGORY = maintenance_drone PERCENTAGE = 1 }
 		}
-		else = {
-			pop_percentage_change_category = { CATEGORY = wilderness_heart_strata PERCENTAGE = 1 }
+		else_if = {
+			limit = {
+				owner = { is_hive_empire = yes }
+				is_same_species = owner
+			}
+			pop_percentage_change_category = { CATEGORY = maintenance_drone PERCENTAGE = 1 }
 		}
 	}
 }
