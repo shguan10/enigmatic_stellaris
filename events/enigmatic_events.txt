@@ -311,3 +311,53 @@ country_event = {
 
 	immediate = { enigmatic_sticky_repeatable_update = yes }
 }
+
+# Rogue Servitor: pops stuck in a category that cannot change become bio-trophies.
+# Xeno-Wards ("Primitives", from a conquered xenophile Fallen Empire preserve) and pops whose
+# assimilation finished into an Organic Trophy species keep their category forever: both
+# categories have can_change_category = no, and vanilla's bio_trophy_processing job only
+# promotes (rank 0 -> 4), which that flag blocks. So they sit in the bio-trophy unemployment
+# job, paying upkeep and producing nothing, while bio-trophy jobs stay open. Conditions copy
+# bio_trophy_processing's, plus the citizenship the bio_trophy job itself requires. AI too.
+# This = country
+country_event = {
+	id = enigmatic.16
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = { has_valid_civic = civic_machine_servitor }
+
+	immediate = {
+		every_owned_planet = {
+			limit = { NOT = { is_planet_class = pc_cosmogenesis_world } }
+			every_owned_pop_group = {
+				limit = {
+					OR = {
+						is_pop_category = xeno_ward
+						is_pop_category = assimilation
+					}
+					is_sapient = yes
+					is_robotic_species = no
+					is_being_purged = no
+					is_being_assimilated = no
+					has_citizenship_type = { type = citizenship_organic_trophy country = owner }
+				}
+				pop_group_event = { id = enigmatic.17 }
+			}
+		}
+	}
+}
+
+# This = pop group (pop_percentage_change_category reads the pop group from root)
+pop_group_event = {
+	id = enigmatic.17
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		pop_percentage_change_category = {
+			CATEGORY = bio_trophy
+			PERCENTAGE = 1
+		}
+	}
+}

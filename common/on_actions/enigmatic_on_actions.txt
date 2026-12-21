@@ -86,3 +86,10 @@ on_planet_surveyed = {
 		nanites.13	# Nanite Sea deposit on a Nanite World (the L-Cluster's are spawned, not converted)
 	}
 }
+
+# This = country
+on_monthly_pulse_country = {
+	events = {
+		enigmatic.16	# Rogue Servitor: Xeno-Ward and leftover assimilation pops with trophy rights become bio-trophies (AI too)
+	}
+}

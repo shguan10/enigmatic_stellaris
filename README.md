@@ -339,6 +339,17 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ## Changelog
 
+### 2026-12-21
+
+- **Rogue Servitors turn stuck Primitives and assimilated pops into bio-trophies** (AI too;
+  `enigmatic.16` on the monthly country pulse, `enigmatic.17` per pop group). Xeno-Wards
+  ("Primitives" from a conquered xenophile Fallen Empire's preserve), and pops whose assimilation
+  finished into a species with Organic Trophy rights, keep their category forever: both categories
+  are locked (`can_change_category = no`), and vanilla's bio-trophy processing job only promotes,
+  which the lock blocks. They sat in bio-trophy unemployment paying upkeep while Organic Sanctuary
+  jobs stayed open. Each month, every such pop group of a servitor empire whose species has
+  Organic Trophy rights becomes bio-trophies and takes those jobs.
+
 ### 2026-12-20
 
 - **A Galactic Emperor may declare a Claims war on a member of the Imperium** (human only).
