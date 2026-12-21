@@ -341,14 +341,16 @@ objdump -d --no-show-raw-insn ~/.local/share/Steam/steamapps/common/Stellaris/st
 
 ### 2026-12-21
 
-- **Rogue Servitors turn stuck Primitives and assimilated pops into bio-trophies** (AI too;
-  `enigmatic.16` on the monthly country pulse, `enigmatic.17` per pop group). Xeno-Wards
-  ("Primitives" from a conquered xenophile Fallen Empire's preserve), and pops whose assimilation
-  finished into a species with Organic Trophy rights, keep their category forever: both categories
-  are locked (`can_change_category = no`), and vanilla's bio-trophy processing job only promotes,
-  which the lock blocks. They sat in bio-trophy unemployment paying upkeep while Organic Sanctuary
-  jobs stayed open. Each month, every such pop group of a servitor empire whose species has
-  Organic Trophy rights becomes bio-trophies and takes those jobs.
+- **Pops stuck as Primitives or in assimilation rejoin the ordinary strata** (all empires, AI
+  too; `enigmatic.16` on the monthly country pulse, `enigmatic.17` per pop group). Both categories
+  are locked (`can_change_category = no`), and a job can only move a pop out of a locked category
+  by demoting it, which no vanilla job does for these two. So Xeno-Wards ("Primitives" from a
+  xenophile Fallen Empire's preserve) whose owner is no longer a xenophile with a Xeno Preserve,
+  and assimilation pops whose species no longer has Assimilation rights (assimilation finished,
+  or the planet changed hands), sat unemployed forever, paying upkeep. Each month they move to the
+  category vanilla's neural-chip release uses: civilian in a regular empire (from there slaves
+  go on to slave work), bio-trophy under a Rogue Servitor (they fill Organic Sanctuary jobs),
+  maintenance drone in another gestalt. A Fallen Empire's own preserve keeps its Xeno-Wards.
 
 ### 2026-12-20
 

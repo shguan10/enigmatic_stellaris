@@ -90,6 +90,6 @@ on_planet_surveyed = {
 # This = country
 on_monthly_pulse_country = {
 	events = {
-		enigmatic.16	# Rogue Servitor: Xeno-Ward and leftover assimilation pops with trophy rights become bio-trophies (AI too)
+		enigmatic.16	# Xeno-Ward and assimilation pops that no job can take any more rejoin the ordinary strata (AI too)
 	}
 }
